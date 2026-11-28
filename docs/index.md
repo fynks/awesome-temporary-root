@@ -7,7 +7,7 @@ description: Community-maintained reference of temporary-root hardware reports, 
   <div class="atr-home-copy">
     <h1>Awesome Temporary Root</h1>
     <p class="atr-home-lead">
-      Temporary root on a locked Android bootloader, one boot at a time. This community-maintained reference documents hardware-tested temporary-root reports, kernel loaders, late-load modules, and safety rules, separating maintainer-verified results from user reports and unverified upstream profiles.
+      Temporary root gives an app or an ADB shell root access for the current boot only. The bootloader stays locked, no boot image is flashed, and a full reboot clears it.
     </p>
     <div class="atr-home-actions">
       <a class="atr-btn atr-btn-primary" href="/devices/">Browse Supported Devices</a>
@@ -21,11 +21,14 @@ description: Community-maintained reference of temporary-root hardware reports, 
   </picture>
 </div>
 
-> [!IMPORTANT]
-> **Project scope:** This repository accumulates temporary-root documentation, tools, modules, and hardware reports in one place. Porting temporary-root solutions to specific devices is out of scope. Use each loader's upstream project for porting and loader bugs.
+**You can:** get `su` in apps you approve, run root apps and modules for this session, and leave verified boot, the stock kernel, and recovery untouched.
+
+**You can't:** survive a reboot, unlock the bootloader, install a custom ROM or kernel, write a partition, or guarantee banking apps and Play Integrity.
 
 > [!WARNING]
-> **Match your exact build:** Temporary root runs privilege-escalation code in the kernel. A mismatched profile can panic or damage a device. Confirm the exact model code, firmware build, and full `uname -r` against the upstream project before running anything, and test only on hardware you own or are authorized to modify.
+> **Exact build matters.** This runs privilege-escalation code in the kernel. Confirm the model, firmware build, and full `uname -r` against the upstream loader before you run anything, back up data you cannot lose, and use only hardware you own or are authorized to modify. Porting requests belong in the upstream project, not here.
+
+[Read the full "What is temporary root?" explanation](./guide.md#what-is-temporary-root)
 
 ## Find your device
 
