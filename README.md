@@ -132,25 +132,9 @@ Match the full kernel release your phone reports. Two phones on the same Android
 
 ### Browse by brand
 
-Device tables, status definitions, and per-brand compatibility notes live on dedicated pages:
+Brand pages with uncollapsed hardware tables, status definitions, and per-brand notes are listed in [Supported Devices](docs/devices/index.md).
 
-| Brand / group | Loaders |
-| --- | --- |
-| [Samsung Galaxy](docs/devices/samsung.md) | Root My Galaxy, Root My Galaxy Next, Root My Galaxy Ultra, Root My Galaxy Extended, RootMyS24, GhostSam, SamTimer, GhostKey, GhostLock-Galaxy, UniRoot, ghostlock-a17, SM-A166W port |
-| [Google Pixel](docs/devices/pixel.md) | Root My Pixel, TimerRoot, LSPromise |
-| [OnePlus](docs/devices/oneplus.md) | ghostlock-oneplus, Anchor, Root My Device (tqmane), Shark, OnePlus 16 PYB110 kit |
-| [OPPO](docs/devices/oppo.md) | ghostlock-oneplus, Root My Device (Witaqua), Shark, CVE-2025-21479-FX5P |
-| [Realme](docs/devices/realme.md) | ghostlock-rmx5085, DirtyFrag, Shark |
-| [vivo and iQOO](docs/devices/vivo.md) | RootMyVivo, DirtyFalg-vr, yuehong-privilege-assistant, GhostLock-X200, DirtyFrag, DFRoot, iQOO Z9 / vivo T3 port, Adreno port |
-| [Xiaomi and Redmi](docs/devices/xiaomi.md) | ghostlock-oneplus, Root My Device (Witaqua), DirtyFrag, GhostLock App, DFRoot, TimerRoot, Shark, CVE-2026-43499-popsicle |
-| [ASUS](docs/devices/asus.md) | zenfone9-ghostlock |
-| [Nothing](docs/devices/nothing.md) | Root My Device (tqmane), GhostLock App |
-| [Honor](docs/devices/honor.md) | ANB Root, CVE-2026-98260-BRM-AN00 |
-| [HMD and Nokia](docs/devices/nokia.md) | DFRoot |
-| [Other brands](docs/devices/other-brands.md) | Huawei, Motorola, Lenovo, Sony, TECNO, Infinix, RedMagic, Sharp, and Boox ports plus GhostLock App kernel profiles |
-| [Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL](docs/devices/other.md) | R0rt1z2/GhostLock, GhostLock NVIDIA Shield, Root My Device (Witaqua), Meizu 20 Pro / 21, Rokid RV101 GhostLock |
-
-See the [Supported Devices overview](docs/devices/index.md) for all brand pages in one index.
+- [Samsung Galaxy](docs/devices/samsung.md) · [Google Pixel](docs/devices/pixel.md) · [OnePlus](docs/devices/oneplus.md) · [OPPO](docs/devices/oppo.md) · [Realme](docs/devices/realme.md) · [vivo and iQOO](docs/devices/vivo.md) · [Xiaomi and Redmi](docs/devices/xiaomi.md) · [ASUS](docs/devices/asus.md) · [Nothing](docs/devices/nothing.md) · [Honor](docs/devices/honor.md) · [HMD and Nokia](docs/devices/nokia.md) · [Other brands](docs/devices/other-brands.md) · [Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL](docs/devices/other.md)
 
 ---
 

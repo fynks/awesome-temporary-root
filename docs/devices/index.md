@@ -33,7 +33,7 @@ Match the full kernel release your phone reports (`uname -r`). Two phones on the
 | [vivo and iQOO](./vivo.md) | RootMyVivo, DirtyFalg-vr, yuehong-privilege-assistant, GhostLock-X200, DirtyFrag, DFRoot, iQOO Z9 / vivo T3 port, Adreno port |
 | [Xiaomi and Redmi](./xiaomi.md) | ghostlock-oneplus, Root My Device (Witaqua), DirtyFrag, GhostLock App, DFRoot, TimerRoot, Shark, CVE-2026-43499-popsicle |
 | [ASUS](./asus.md) | zenfone9-ghostlock |
-| [Nothing](./nothing.md) | Root My Device (tqmane) |
+| [Nothing](./nothing.md) | Root My Device (tqmane), GhostLock App |
 | [Honor](./honor.md) | ANB Root, CVE-2026-98260-BRM-AN00 |
 | [HMD and Nokia](./nokia.md) | DFRoot |
 | [Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL](./other.md) | R0rt1z2/GhostLock, GhostLock NVIDIA Shield, Root My Device (Witaqua), Meizu 20 Pro / 21, Rokid RV101 GhostLock, Fire TV one-tap ports |
