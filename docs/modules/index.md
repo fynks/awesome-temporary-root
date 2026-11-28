@@ -50,7 +50,6 @@ Entries are User Reported unless marked Maintainer Verified.
 | [Device Spoof Labs](https://github.com/yubunus/DeviceSpoofLab-Magisk) | Hiding | Device-dependent | One UI 9: disable spoofing first if soft reboots occur. |
 | [DeviceSpoofLab-Hooks](https://github.com/yubunus/DeviceSpoofLab-Hooks) | Hiding | Working | |
 | [HMA-OSS (Hide My Applist)](https://github.com/frknkrc44/HMA-OSS) | Hiding | Working | Often enough for hiding. No banking or Play Integrity guarantee. |
-| [KernelNoSu](https://github.com/backslashxx/kernelnosu) | Hiding | Working | |
 | [pairipfix](https://github.com/ahmedmani/pairipfix) | Hiding | Working | |
 | [Play Integrity Fix](https://github.com/KOWX712/PlayIntegrityFix) | Hiding | Working | |
 | [Play Integrity Fork](https://github.com/osm0sis/PlayIntegrityFork) | Hiding | Working | |
@@ -87,7 +86,6 @@ Entries are User Reported unless marked Maintainer Verified.
 | [KernelSU Grant Toast](https://github.com/NativeStar/KernelSUGrantToast) | Patches and tools | Device-dependent | |
 | [KernelSU Toolkit](https://github.com/rifsxd/ksu_toolkit) | Patches and tools | Working | |
 | [KsuWebUI](https://github.com/adivenxnataly/KsuWebUI) | Patches and tools | Working | |
-| [Simple Flag Secure](https://github.com/ShivamXD6/Simple-Flag-Secure) | Patches and tools | Working | FLAG_SECURE bypass. |
 | [QuickSwitch](https://github.com/skittles9823/QuickSwitch) | Patches and tools | Needs testing | |
 | [ih8SecureLock](https://github.com/j-hc/ih8SecureLock) | Patches and tools | Needs testing | Zygisk `FLAG_SECURE` bypass replacing archived `FlagSecurePatcher`; Android 10 to 17. |
 | [TrustAnyCert](https://github.com/gorkemgun/TrustAnyCert) | Patches and tools | Needs testing | Installing CA certificates changes trust. |
@@ -127,8 +125,6 @@ Entries are User Reported unless marked Maintainer Verified.
 | [Scene](https://omarea.com/#/) | Patches and tools | Working | Avoid kernel or voltage changes on locked devices. |
 | [Update Locker](https://github.com/Xposed-Modules-Repo/ru.mike.updatelocker) | Patches and tools | Working | |
 | [Zygisk Detach (app)](https://github.com/j-hc/zygisk-detach-app) | Patches and tools | Working | |
-| [ColorOS_Control_Center](https://github.com/Mods-Center/ColorOS_Control_Center) | HyperOS / MIUI | Device-dependent | |
-| [FreeStyle-Control-Center](https://github.com/Mods-Center/FreeStyle-Control-Center) | HyperOS / MIUI | Device-dependent | |
 | [HyperBackground](https://github.com/Solomonstery/HyperBackground) | HyperOS / MIUI | Working | |
 | [HyperCeiler](https://github.com/ReChronoRain/HyperCeiler) | HyperOS / MIUI | Working | Disable "Icon in Settings"; a bug can multiply the icon (up to 1021 copies) and crash Settings, and the change is not reverted. |
 | [HyperControl](https://github.com/Orynnx/HyperControl) | HyperOS / MIUI | Working | |
@@ -140,13 +136,9 @@ Entries are User Reported unless marked Maintainer Verified.
 | [HyperLight](https://github.com/KiminonawaResa/HyperLight) | HyperOS / MIUI | Working | Disable "Icon in Settings"; same icon-multiplication bug as HyperCeiler. |
 | [HyperLock](https://github.com/LXRylex/HyperLock) | HyperOS / MIUI | Working | Requires HyperDuo. |
 | [HyperLyric](https://github.com/limczhh/HyperLyric) | HyperOS / MIUI | Working | |
-| [HyperOS-AOD](https://github.com/Mods-Center/HyperOS-AOD) | HyperOS / MIUI | Device-dependent | |
-| [HyperOS-App-Vault](https://github.com/Mods-Center/HyperOS-App-Vault) | HyperOS / MIUI | Device-dependent | |
 | [HyperStack](https://github.com/cramqin/HyperStack) | HyperOS / MIUI | Working | |
 | [HyperUnlocked](https://github.com/ukriu/HyperUnlocked) | HyperOS / MIUI | Working | |
-| [iOS-Control-Center-HyperOS](https://github.com/Mods-Center/iOS-Control-Center-HyperOS) | HyperOS / MIUI | Device-dependent | Install Core Patch N first. Blur and jelly animations are the usual source of soft-reboot problems. |
 | [MeowPower](https://github.com/Xposed-Modules-Repo/io.github.yuhj319.meowpower) | HyperOS / MIUI | Working | |
-| [Modded HyperOS Launcher](https://github.com/Mods-Center/HyperOS-Launcher) | HyperOS / MIUI | Device-dependent | Keep a backup launcher. Fossify Launcher is suggested. |
 | [PigLauncher](https://github.com/dinopig1219/PigLauncher) | HyperOS / MIUI | Working | POCO exclusive. |
 | [XApps](https://github.com/Leekin2/XApps) | HyperOS / MIUI | Working | |
 | [APPLock-R](https://github.com/1812z/APPLock-R) | HyperOS / MIUI | Working | |
