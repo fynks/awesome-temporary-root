@@ -132,9 +132,25 @@ Match the full kernel release your phone reports. Two phones on the same Android
 
 ### Browse by brand
 
-Brand pages with uncollapsed hardware tables, status definitions, and per-brand notes are listed in [Supported Devices](docs/devices/index.md).
+Device tables, status definitions, and per-brand compatibility notes live on dedicated pages:
 
-- [Samsung Galaxy](docs/devices/samsung.md) · [Google Pixel](docs/devices/pixel.md) · [OnePlus](docs/devices/oneplus.md) · [OPPO](docs/devices/oppo.md) · [Realme](docs/devices/realme.md) · [vivo and iQOO](docs/devices/vivo.md) · [Xiaomi and Redmi](docs/devices/xiaomi.md) · [ASUS](docs/devices/asus.md) · [Nothing](docs/devices/nothing.md) · [Honor](docs/devices/honor.md) · [HMD and Nokia](docs/devices/nokia.md) · [Other brands](docs/devices/other-brands.md) · [Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL](docs/devices/other.md)
+| Brand / group | Loaders |
+| --- | --- |
+| [Samsung Galaxy](docs/devices/samsung.md) | Root My Galaxy, Root My Galaxy Next, Root My Galaxy Ultra, Root My Galaxy Extended, RootMyS24, GhostSam, SamTimer, GhostKey, GhostLock-Galaxy, UniRoot, ghostlock-a17, SM-A166W port |
+| [Google Pixel](docs/devices/pixel.md) | Root My Pixel, TimerRoot, LSPromise |
+| [OnePlus](docs/devices/oneplus.md) | ghostlock-oneplus, Anchor, Root My Device (tqmane), Shark, OnePlus 16 PYB110 kit |
+| [OPPO](docs/devices/oppo.md) | ghostlock-oneplus, Root My Device (Witaqua), Shark, CVE-2025-21479-FX5P |
+| [Realme](docs/devices/realme.md) | ghostlock-rmx5085, DirtyFrag, Shark |
+| [vivo and iQOO](docs/devices/vivo.md) | RootMyVivo, DirtyFalg-vr, yuehong-privilege-assistant, GhostLock-X200, DirtyFrag, DFRoot, iQOO Z9 / vivo T3 port, Adreno port |
+| [Xiaomi and Redmi](docs/devices/xiaomi.md) | ghostlock-oneplus, Root My Device (Witaqua), DirtyFrag, GhostLock App, DFRoot, TimerRoot, Shark, CVE-2026-43499-popsicle |
+| [ASUS](docs/devices/asus.md) | zenfone9-ghostlock |
+| [Nothing](docs/devices/nothing.md) | Root My Device (tqmane), GhostLock App |
+| [Honor](docs/devices/honor.md) | ANB Root, CVE-2026-98260-BRM-AN00 |
+| [HMD and Nokia](docs/devices/nokia.md) | DFRoot |
+| [Other brands](docs/devices/other-brands.md) | Huawei, Motorola, Lenovo, Sony, TECNO, Infinix, RedMagic, Sharp, and Boox ports plus GhostLock App kernel profiles |
+| [Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL](docs/devices/other.md) | R0rt1z2/GhostLock, GhostLock NVIDIA Shield, Root My Device (Witaqua), Meizu 20 Pro / 21, Rokid RV101 GhostLock, Fire TV one-tap ports |
+
+See the [Supported Devices overview](docs/devices/index.md) for all brand pages in one index.
 
 ---
 
@@ -178,56 +194,56 @@ A temporary root setup needs a loader, a KernelSU-compatible manager, and whatev
 
 ### Exploit loaders and device-specific ports
 
-| Tool / latest version | Method | Coverage / note |
+| Tool | Method | Coverage / note |
 | --- | --- | --- |
-| [DirtyFrag](https://github.com/mitschud/DirtyFrag) / [Latest version](https://github.com/mitschud/DirtyFrag/releases) | DirtyFrag | Samsung-focused; other vulnerable devices/KMIs may work, on-device; no Shizuku required |
-| [DirtyFalg-vr](https://github.com/DONGDERS/DirtyFalg-vr) / [Latest version](https://github.com/DONGDERS/DirtyFalg-vr/releases) | DirtyFrag | Hardened DirtyFrag fork for vivo/iQOO (`vr.ko` tracepoint disarm via BTF or Rust `libvrext.so` boot/OTA extraction, `W1c` verification, `fsync` kmsg log, 8 LKMs `5.10` to `6.18`), on-device; no Shizuku required |
-| [DFRoot](https://github.com/diabl0w/DFRoot) / [Latest version](https://github.com/diabl0w/DFRoot/releases) | DirtyFrag | Broad, manager-agnostic, on-device |
-| [DFReroot](https://github.com/polygraphene/DFReroot) / [Latest version](https://github.com/polygraphene/DFReroot/releases) | DirtyFrag (second-stage) | Persists a system-UID app in `packages.xml` after an initial temporary root so subsequent boots run DirtyFrag directly; tested Galaxy S26 One UI 8.5; author recommends DFRoot for simpler use |
+| [DirtyFrag](https://github.com/mitschud/DirtyFrag) | DirtyFrag | Samsung-focused; other vulnerable devices/KMIs may work, on-device; no Shizuku required |
+| [DirtyFalg-vr](https://github.com/DONGDERS/DirtyFalg-vr) | DirtyFrag | Hardened DirtyFrag fork for vivo/iQOO (`vr.ko` tracepoint disarm via BTF or Rust `libvrext.so` boot/OTA extraction, `W1c` verification, `fsync` kmsg log, 8 LKMs `5.10` to `6.18`), on-device; no Shizuku required |
+| [DFRoot](https://github.com/diabl0w/DFRoot) | DirtyFrag | Broad, manager-agnostic, on-device |
+| [DFReroot](https://github.com/polygraphene/DFReroot) | DirtyFrag (second-stage) | Persists a system-UID app in `packages.xml` after an initial temporary root so subsequent boots run DirtyFrag directly; tested Galaxy S26 One UI 8.5; author recommends DFRoot for simpler use |
 | [LSPromise](https://github.com/LSPosed/LSPromise) | `CVE-2026-49881` + DirtyFrag | Android 17 `untrusted_app` -> KernelSU chain without Shizuku; Pixel 10 initial Android 17 release tested (pre-`2026-09-01` SPL); fails on Pixel 6a / `6.1.xxx-android14` |
-| [yuehong-privilege-assistant](https://github.com/qq2070006042-create/yuehong-privilege-assistant) / [Latest version](https://github.com/qq2070006042-create/yuehong-privilege-assistant/releases) | Multi-method | Multi-method launcher (`roro.stellar.yuehong`, Android 10+, arm64) integrating Stellar wireless debugging, `DirtyFalg-vr`, GhostLock, GhostKey, and vivo/iQOO wired OTG mode |
+| [yuehong-privilege-assistant](https://github.com/qq2070006042-create/yuehong-privilege-assistant) | Multi-method | Multi-method launcher (`roro.stellar.yuehong`, Android 10+, arm64) integrating Stellar wireless debugging, `DirtyFalg-vr`, GhostLock, GhostKey, and vivo/iQOO wired OTG mode |
 | [Shark (kpgc10kai fork)](https://github.com/kpgc10kai/Shark) / [Upstream releases](https://github.com/Yunnijian/Shark-Releases) | 98260 UAF | One-tap temp root + hot manager switching (seven managers: KernelSU, KernelSU-Next, BakaSU, SukiSU Ultra, SukiSU Nova, YukiSU, FinaSU) across five current chains (`6.6.118`, `6.12.38`, `6.12.58`, `6.12.69`, `6.18.21`) for OnePlus, OPPO, Realme, and Xiaomi targets; Xiaomi 18 Fold, Pad 7S Pro, and Pad 9 Pro Max are experimental. Shizuku/Stellar, plus experimental wireless ADB pairing. Upstream v2.6.26 adds Xiaomi 17 and `6.1.157` profiles, not yet ported to the fork |
-| [UniRoot](https://github.com/kuuky29/UniRoot) / [Latest version](https://github.com/kuuky29/UniRoot/releases) | DirtyFrag + GhostLock | Samsung Galaxy, on-device; V5 is DirtyFrag-first with an in-app `ksud` patcher and no Shizuku, while the classic GhostLock path is retained; Galaxy A15 4G confirmed |
-| [GhostSam](https://github.com/snothin/GhostSam) / [Latest version](https://github.com/snothin/GhostSam/releases) | Both | Galaxy S22, S26, Z Fold8, ADB; the upstream repository is `snothin/GhostSam`, and `MocLG/GhostSam` is a fork with the same description |
-| [GalaxyCrash](https://github.com/RemiPelloux/GalaxyCrash) / [Latest version](https://github.com/RemiPelloux/GalaxyCrash/releases) | DirtyFrag | Stability fork of DirtyFrag for Galaxy devices; one `SM-S948B` build verified, reboot clears root |
-| [Samsung Root Kit](https://github.com/shangu2003/SamsungRootKit) / [Latest version](https://github.com/shangu2003/SamsungRootKit/releases) | DirtyFrag + GhostLock | Offline Samsung toolbox: DirtyFrag first, GhostLock fallback, then DFReroot persistence; per-model firmware counts, no hardware run claimed |
+| [UniRoot](https://github.com/kuuky29/UniRoot) | DirtyFrag + GhostLock | Samsung Galaxy, on-device; V5 is DirtyFrag-first with an in-app `ksud` patcher and no Shizuku, while the classic GhostLock path is retained; Galaxy A15 4G confirmed |
+| [GhostSam](https://github.com/snothin/GhostSam) | Both | Galaxy S22, S26, Z Fold8, ADB; the upstream repository is `snothin/GhostSam`, and `MocLG/GhostSam` is a fork with the same description |
+| [GalaxyCrash](https://github.com/RemiPelloux/GalaxyCrash) | DirtyFrag | Stability fork of DirtyFrag for Galaxy devices; one `SM-S948B` build verified, reboot clears root |
+| [Samsung Root Kit](https://github.com/shangu2003/SamsungRootKit) | DirtyFrag + GhostLock | Offline Samsung toolbox: DirtyFrag first, GhostLock fallback, then DFReroot persistence; per-model firmware counts, no hardware run claimed |
 | [Samsung Root Managers](https://github.com/thecaticorn01/Samsung-Root-Managers) | KernelSU-Next + BakaSU | Continuously rebuilt Samsung managers with `ksud` and `.ko` for LKM late-load on `SM-S948U1` |
-| [root-my-s23](https://github.com/zxsos/root-my-s23) / [Latest version](https://github.com/zxsos/root-my-s23/releases) | GhostLock | Galaxy S23 (`SM-S9110`) boot-time re-arm: re-runs `CVE-2026-43499` and the KernelSU late-load without a PC |
-| [Time-My-Galaxy](https://github.com/MocLG/Time-My-Galaxy) / [Latest version](https://github.com/MocLG/Time-My-Galaxy/releases) | 98260 UAF | Samsung `CVE-2026-98260` Shizuku launcher that downloads a signed per-build bundle keyed on `ro.build.version.incremental` |
-| [galaxyxr-root](https://github.com/booinspace/galaxyxr-root) / [Latest version](https://github.com/booinspace/galaxyxr-root/releases) | DirtyFrag | Galaxy XR (`SM-I610`) AZJ2 build with a locally built DirtyFrag helper and KernelSU GXR manager |
-| [KsuLateLoad](https://github.com/NanoTurtle1145/KsuLateLoad) / [Latest version](https://github.com/NanoTurtle1145/KsuLateLoad/releases) | 98260 UAF | One-tap KernelSU late-load helper over Shizuku |
-| [oppo-jailbreak](https://github.com/tw0m8/oppo-jailbreak) / [Latest version](https://github.com/tw0m8/oppo-jailbreak/releases) | GhostLock | App `RootNow`; field-tested on a retail OPPO Find X8s (`PKT110`, ColorOS 17) |
-| [findn2-ksu-chain](https://github.com/pubglite55/findn2-ksu-chain) / [Latest version](https://github.com/pubglite55/findn2-ksu-chain/releases) | GhostLock | OPPO Find N2 (`PGU110`, `5.10.236`/`5.10.246`): futex-PI write, cred overwrite, self-built KernelSU LKM, SELinux stays Enforcing |
-| [infinitylock-app](https://github.com/kailashrs/infinitylock-app) / [Latest version](https://github.com/kailashrs/infinitylock-app/releases) | 98260 UAF | vivo X200 Ultra (`V2454A` / `PD2454`) Shizuku launcher with firmware+kernel pairing and an optional one-attempt-per-boot mode |
+| [root-my-s23](https://github.com/zxsos/root-my-s23) | GhostLock | Galaxy S23 (`SM-S9110`) boot-time re-arm: re-runs `CVE-2026-43499` and the KernelSU late-load without a PC |
+| [Time-My-Galaxy](https://github.com/MocLG/Time-My-Galaxy) | 98260 UAF | Samsung `CVE-2026-98260` Shizuku launcher that downloads a signed per-build bundle keyed on `ro.build.version.incremental` |
+| [galaxyxr-root](https://github.com/booinspace/galaxyxr-root) | DirtyFrag | Galaxy XR (`SM-I610`) AZJ2 build with a locally built DirtyFrag helper and KernelSU GXR manager |
+| [KsuLateLoad](https://github.com/NanoTurtle1145/KsuLateLoad) | 98260 UAF | One-tap KernelSU late-load helper over Shizuku |
+| [oppo-jailbreak](https://github.com/tw0m8/oppo-jailbreak) | GhostLock | App `RootNow`; field-tested on a retail OPPO Find X8s (`PKT110`, ColorOS 17) |
+| [findn2-ksu-chain](https://github.com/pubglite55/findn2-ksu-chain) | GhostLock | OPPO Find N2 (`PGU110`, `5.10.236`/`5.10.246`): futex-PI write, cred overwrite, self-built KernelSU LKM, SELinux stays Enforcing |
+| [infinitylock-app](https://github.com/kailashrs/infinitylock-app) | 98260 UAF | vivo X200 Ultra (`V2454A` / `PD2454`) Shizuku launcher with firmware+kernel pairing and an optional one-attempt-per-boot mode |
 | [CVE-2026-98260-Asteroids](https://github.com/arkylin/CVE-2026-98260-Asteroids) | 98260 UAF | Nothing Phone (3a) / (3a) Pro on `6.1.172`; patches KernelSU `.ko` symbols before `finit_module` |
-| [Shark-Moto](https://github.com/CYB3R0ID694/Shark-Moto) / [Latest version](https://github.com/CYB3R0ID694/Shark-Moto/releases) | 98260 UAF | Multi-brand Shark fork with the kernel-chain table extended to Motorola |
-| [cve-2026-64560-rmx6699](https://github.com/totsiaw/cve-2026-64560-rmx6699) / [Latest version](https://github.com/totsiaw/cve-2026-64560-rmx6699/releases) | `CVE-2026-64560` UAF | realme RMX6699 (`6.6.118`, Android 17); another POSIX CPU timer use-after-free |
-| [GhostLock App](https://github.com/YuKongA/ghostlock-app) / [Latest version](https://github.com/YuKongA/ghostlock-app/tags) | GhostLock | Multi-brand `uname -r` profiles, on-device/Shizuku<br>User-reported success on the Redmi Note 14 4G with v1.2 |
-| [Root My Galaxy](https://github.com/BuSung-dev/Root-My-Galaxy) / [Latest version](https://github.com/BuSung-dev/Root-My-Galaxy/releases) | GhostLock | Selected Galaxy builds, on-device/Shizuku |
-| [Root My Galaxy Next](https://github.com/rushiranpise/Root-My-Galaxy-Next) / [Latest version](https://github.com/rushiranpise/Root-My-Galaxy-Next/releases) | GhostLock + DirtyFrag | Independent fork of Root My Galaxy; KernelSU, KernelSU-Next, and BakaSU (ReSukiSU) payload flavours, on-device/wireless ADB/Shizuku |
-| [Root My Galaxy Ultra](https://github.com/xorpix/Root-My-Galaxy-Ultra) / [Latest version](https://github.com/xorpix/Root-My-Galaxy-Ultra/releases) | GhostLock + DirtyFrag | Fork of Root My Galaxy Next for Galaxy S26 Ultra (`m3q`), on-device/Shizuku; KernelSU, KernelSU-Next, BakaSU, and KowSU managers |
-| [Root My Galaxy Extended](https://github.com/igorcv88/Root-My-Galaxy-Extended) / [Latest version](https://github.com/igorcv88/Root-My-Galaxy-Extended/releases) | GhostLock + 98260 UAF | Fork of Root My Galaxy for Galaxy S25 series (`SM-S931B`, `SM-S936B` unvalidated, `SM-S937B` `CZF1`, `SM-S938B` `CZG3`/`CZZI4` One UI 9 beta), on-device/Shizuku |
+| [Shark-Moto](https://github.com/CYB3R0ID694/Shark-Moto) | 98260 UAF | Multi-brand Shark fork with the kernel-chain table extended to Motorola |
+| [cve-2026-64560-rmx6699](https://github.com/totsiaw/cve-2026-64560-rmx6699) | `CVE-2026-64560` UAF | realme RMX6699 (`6.6.118`, Android 17); another POSIX CPU timer use-after-free |
+| [GhostLock App](https://github.com/YuKongA/ghostlock-app) | GhostLock | Multi-brand `uname -r` profiles, on-device/Shizuku<br>User-reported success on the Redmi Note 14 4G with v1.2 |
+| [Root My Galaxy](https://github.com/BuSung-dev/Root-My-Galaxy) | GhostLock | Selected Galaxy builds, on-device/Shizuku |
+| [Root My Galaxy Next](https://github.com/rushiranpise/Root-My-Galaxy-Next) | GhostLock + DirtyFrag | Independent fork of Root My Galaxy; KernelSU, KernelSU-Next, and BakaSU (ReSukiSU) payload flavours, on-device/wireless ADB/Shizuku |
+| [Root My Galaxy Ultra](https://github.com/xorpix/Root-My-Galaxy-Ultra) | GhostLock + DirtyFrag | Fork of Root My Galaxy Next for Galaxy S26 Ultra (`m3q`), on-device/Shizuku; KernelSU, KernelSU-Next, BakaSU, and KowSU managers |
+| [Root My Galaxy Extended](https://github.com/igorcv88/Root-My-Galaxy-Extended) | GhostLock + 98260 UAF | Fork of Root My Galaxy for Galaxy S25 series (`SM-S931B`, `SM-S936B` unvalidated, `SM-S937B` `CZF1`, `SM-S938B` `CZG3`/`CZZI4` One UI 9 beta), on-device/Shizuku |
 | [SamTimer](https://github.com/Leo141212/SamTimer) | 98260 UAF | Samsung Galaxy `CVE-2026-98260` Shizuku app -> KernelSU-Next 3.4.2 (`ksud-next-generic-kdp`), auto-root + safe-boot module disabler; tested `SM-S921N` (`6.1.162`, One UI 9) |
 | [GhostKey](https://github.com/Feiman55/CVE-2026-98260-GhostKey) | 98260 UAF | `CVE-2026-98260` Shizuku + NDK app, version `1.1.5`, with exact-`uname -r` built-in profiles, `boot.img` profile parsing, and KernelSU staging; no GitHub Releases and no documented Samsung run |
-| [Root My Pixel](https://github.com/alex193a/Root-My-Pixel) / [Latest version](https://github.com/alex193a/Root-My-Pixel/releases) | GhostLock | Pixel 6 to 11, Shizuku; retries common |
-| [TimerRoot](https://github.com/MVN123123123123123/TimerRoot) / [Latest version](https://github.com/MVN123123123123123/TimerRoot/releases) | 98260 UAF | Pixel 6 to 11 (4 KB and 16 KB profiles), Samsung mode, and selected Xiaomi/Redmi/OPPO/realme/Meizu kernels, Shizuku; Pixel 7a and 9a have documented hardware runs, most other profiles are QEMU-only; exact `uname -r`, page size, and on Samsung the model, are required. Rolling `beta` assets were refreshed 2026-11-24; post-2026-11-22 work sits on the unmerged `beta-test` branch |
-| [RootMyVivo](https://github.com/zenyxx-xd/RootMyVivo) / [Latest version](https://github.com/zenyxx-xd/RootMyVivo/releases) | GhostLock + DirtyFrag | vivo/iQOO GhostLock and DirtyFrag targets, Shizuku/ADB |
-| [Root My Device (Witaqua)](https://github.com/WitAqua-tools/Root-My-Device) / [Latest version](https://github.com/WitAqua-tools/Root-My-Device/releases) | GhostLock | Xiaomi 17T Pro, 14T Japan, Quest 3, on-device |
-| [Root My Device (tqmane)](https://github.com/tqmane/Root-My-Device) / [Latest version](https://github.com/tqmane/Root-My-Device/releases) | GhostLock | Nothing Phone (3a), OnePlus Pad 3, Shizuku |
-| [RootMyS24](https://github.com/NanoTurtle1145/root-my-s24) / [Latest version](https://github.com/NanoTurtle1145/root-my-s24/releases) | GhostLock + 98260 UAF | Selected Galaxy S24/S24 Ultra, Z Flip6, Z Fold6 CN builds, Shizuku/ADB; see exact target notes |
-| [GhostLock-Galaxy](https://github.com/wxxsfxyzm/GhostLock-Galaxy) / [Latest version](https://github.com/wxxsfxyzm/GhostLock-Galaxy/commits/main) | GhostLock | Galaxy Z Fold6 SM-F9560, ADB/Shizuku |
-| [ghostlock-oneplus](https://github.com/JoinChang/ghostlock-oneplus) / [Latest version](https://github.com/JoinChang/ghostlock-oneplus/commits/main) | GhostLock | OnePlus, Xiaomi, OPPO, ADB |
-| [GhostLock-for-OnePlus](https://github.com/p2p3p/GhostLock-for-OnePlus) / [Latest version](https://github.com/p2p3p/GhostLock-for-OnePlus/tags) | GhostLock | Ace 6T, OnePlus 15 PLK110, ADB |
-| [ghostlock-a17](https://github.com/mobilehackinglab/ghostlock-a17) / [Latest version](https://github.com/mobilehackinglab/ghostlock-a17/commits/main) | GhostLock | Galaxy A17 SM-A175F, ADB; shell only |
-| [R0rt1z2/GhostLock](https://github.com/R0rt1z2/GhostLock) / [Latest version](https://github.com/R0rt1z2/GhostLock/branches) | GhostLock | Amazon Fire devices and TCL T653T02, ADB; 4.14 is the default branch, with 5.4, 4.4, 5.10, and 5.15 branches for other targets; choose the exact kernel branch |
-| [GhostLock NVIDIA Shield](https://github.com/cyberbalsa/GhostLock-NVIDIA-Shield-9.2.4) / [Latest version](https://github.com/cyberbalsa/GhostLock-NVIDIA-Shield-9.2.4/releases) | GhostLock | Shield TV Pro 2019, ADB; no `su` |
-| [cve-2025-21479_iqooneo8](https://github.com/Qingizi7/cve-2025-21479_iqooneo8) / [Latest version](https://github.com/Qingizi7/cve-2025-21479_iqooneo8/commits/main) | Adreno GPU | iQOO Neo8 SM8475 on `5.10.198`, ADB; pre-Jun-2025 GPU |
-| [GhostLock-X200](https://github.com/xiaohj233/ghostlock-x200-root) / [Latest version](https://github.com/xiaohj233/ghostlock-x200-root/releases) | GhostLock | vivo X200 PD2415 b57, PC or companion app |
-| [ANB Root](https://github.com/Chuniex-0631/honor-anb-an00-root) / [Latest version](https://github.com/Chuniex-0631/honor-anb-an00-root/releases) | GhostLock | HONOR 80 Pro Flat ANB-AN00, Shizuku; single MagicOS build; signing-key migration |
-| [Redmi K70 Pro temp root](https://github.com/Berge520/redmik70pro) / [Latest version](https://github.com/Berge520/redmik70pro/releases) | MIUI service | Redmi K70 Pro (manet), HyperOS 3/Android 16, PC + ADB/fastboot |
-| [ghostlock-s26](https://github.com/snothin/ghostlock-s26) / [Latest version](https://github.com/snothin/ghostlock-s26/releases) | GhostLock | Galaxy S26 series, ADB; merged into GhostSam |
-| [IonStackQuest3](https://github.com/F-19-F/IonStackQuest3) / [Latest version](https://github.com/F-19-F/IonStackQuest3/releases) | GhostLock | Quest 3 listed incrementals, ADB; newer builds patched |
-| [DirtyInit](https://github.com/combeng6th/DirtyInit) / [Latest version](https://github.com/combeng6th/DirtyInit/releases) | DirtyFrag | Samsung devices with the page-cache write bug, ADB; hooks `init` (`u:r:init:s0`) for a `dirtyinit` socket shell, not KernelSU/`su` |
+| [Root My Pixel](https://github.com/alex193a/Root-My-Pixel) | GhostLock | Pixel 6 to 11, Shizuku; retries common |
+| [TimerRoot](https://github.com/MVN123123123123123/TimerRoot) | 98260 UAF | Pixel 6 to 11 (4 KB and 16 KB profiles), Samsung mode, and selected Xiaomi/Redmi/OPPO/realme/Meizu kernels, Shizuku; Pixel 7a and 9a have documented hardware runs, most other profiles are QEMU-only; exact `uname -r`, page size, and on Samsung the model, are required. Rolling `beta` assets were refreshed 2026-11-24; post-2026-11-22 work sits on the unmerged `beta-test` branch |
+| [RootMyVivo](https://github.com/zenyxx-xd/RootMyVivo) | GhostLock + DirtyFrag | vivo/iQOO GhostLock and DirtyFrag targets, Shizuku/ADB |
+| [Root My Device (Witaqua)](https://github.com/WitAqua-tools/Root-My-Device) | GhostLock | Xiaomi 17T Pro, 14T Japan, Quest 3, on-device |
+| [Root My Device (tqmane)](https://github.com/tqmane/Root-My-Device) | GhostLock | Nothing Phone (3a), OnePlus Pad 3, Shizuku |
+| [RootMyS24](https://github.com/NanoTurtle1145/root-my-s24) | GhostLock + 98260 UAF | Selected Galaxy S24/S24 Ultra, Z Flip6, Z Fold6 CN builds, Shizuku/ADB; see exact target notes |
+| [GhostLock-Galaxy](https://github.com/wxxsfxyzm/GhostLock-Galaxy) | GhostLock | Galaxy Z Fold6 SM-F9560, ADB/Shizuku |
+| [ghostlock-oneplus](https://github.com/JoinChang/ghostlock-oneplus) | GhostLock | OnePlus, Xiaomi, OPPO, ADB |
+| [GhostLock-for-OnePlus](https://github.com/p2p3p/GhostLock-for-OnePlus) | GhostLock | Ace 6T, OnePlus 15 PLK110, ADB |
+| [ghostlock-a17](https://github.com/mobilehackinglab/ghostlock-a17) | GhostLock | Galaxy A17 SM-A175F, ADB; shell only |
+| [R0rt1z2/GhostLock](https://github.com/R0rt1z2/GhostLock) | GhostLock | Amazon Fire devices and TCL T653T02, ADB; 4.14 is the default branch, with 5.4, 4.4, 5.10, and 5.15 branches for other targets; choose the exact kernel branch |
+| [GhostLock NVIDIA Shield](https://github.com/cyberbalsa/GhostLock-NVIDIA-Shield-9.2.4) | GhostLock | Shield TV Pro 2019, ADB; no `su` |
+| [cve-2025-21479_iqooneo8](https://github.com/Qingizi7/cve-2025-21479_iqooneo8) | Adreno GPU | iQOO Neo8 SM8475 on `5.10.198`, ADB; pre-Jun-2025 GPU |
+| [GhostLock-X200](https://github.com/xiaohj233/ghostlock-x200-root) | GhostLock | vivo X200 PD2415 b57, PC or companion app |
+| [ANB Root](https://github.com/Chuniex-0631/honor-anb-an00-root) | GhostLock | HONOR 80 Pro Flat ANB-AN00, Shizuku; single MagicOS build; signing-key migration |
+| [Redmi K70 Pro temp root](https://github.com/Berge520/redmik70pro) | MIUI service | Redmi K70 Pro (manet), HyperOS 3/Android 16, PC + ADB/fastboot |
+| [ghostlock-s26](https://github.com/snothin/ghostlock-s26) | GhostLock | Galaxy S26 series, ADB; merged into GhostSam |
+| [IonStackQuest3](https://github.com/F-19-F/IonStackQuest3) | GhostLock | Quest 3 listed incrementals, ADB; newer builds patched |
+| [DirtyInit](https://github.com/combeng6th/DirtyInit) | DirtyFrag | Samsung devices with the page-cache write bug, ADB; hooks `init` (`u:r:init:s0`) for a `dirtyinit` socket shell, not KernelSU/`su` |
 
 DirtyFrag's latest checked release is [v1.18](https://github.com/mitschud/DirtyFrag/releases/tag/v1.18). It stages `ksud` from the selected manager's `libksud.so`. Samsung requires diabl0w's KernelSU build. Other devices can use the managers upstream names. Since v1.17, LKM selection uses the kernel's GKI level and vendor Android release rather than the marketing Android version. Read the run log and stop if the kernel has no supported module.
 

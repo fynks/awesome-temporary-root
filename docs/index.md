@@ -32,9 +32,25 @@ description: Community-maintained reference of temporary-root hardware reports, 
 
 ## Find your device
 
-Brand pages hold the expanded hardware tables, status definitions, and per-brand notes. Start with [Supported Devices](./devices/index.md), then pick your brand:
+Brand pages hold the expanded hardware tables, status definitions, and per-brand notes. Pick your brand:
 
-- [Samsung Galaxy](./devices/samsung.md) · [Google Pixel](./devices/pixel.md) · [OnePlus](./devices/oneplus.md) · [OPPO](./devices/oppo.md) · [Realme](./devices/realme.md) · [vivo and iQOO](./devices/vivo.md) · [Xiaomi and Redmi](./devices/xiaomi.md) · [ASUS](./devices/asus.md) · [Nothing](./devices/nothing.md) · [Honor](./devices/honor.md) · [HMD and Nokia](./devices/nokia.md) · [Other brands](./devices/other-brands.md) · [Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL](./devices/other.md)
+| Brand / group | Loaders covered |
+| --- | --- |
+| [Samsung Galaxy](./devices/samsung.md) | Root My Galaxy, Root My Galaxy Next, Root My Galaxy Ultra, Root My Galaxy Extended, RootMyS24, GhostSam, SamTimer, GhostKey, GhostLock-Galaxy, UniRoot, ghostlock-a17, SM-A166W port |
+| [Google Pixel](./devices/pixel.md) | Root My Pixel, TimerRoot, LSPromise |
+| [OnePlus](./devices/oneplus.md) | ghostlock-oneplus, Anchor, Root My Device (tqmane), Shark, OnePlus 16 PYB110 kit |
+| [OPPO](./devices/oppo.md) | ghostlock-oneplus, Root My Device (Witaqua), Shark, CVE-2025-21479-FX5P |
+| [Realme](./devices/realme.md) | ghostlock-rmx5085, DirtyFrag, Shark |
+| [vivo and iQOO](./devices/vivo.md) | RootMyVivo, DirtyFalg-vr, yuehong-privilege-assistant, GhostLock-X200, DirtyFrag, DFRoot, iQOO Z9 / vivo T3 port, Adreno port |
+| [Xiaomi and Redmi](./devices/xiaomi.md) | ghostlock-oneplus, Root My Device (Witaqua), DirtyFrag, GhostLock App, DFRoot, TimerRoot, Shark, CVE-2026-43499-popsicle |
+| [ASUS](./devices/asus.md) | zenfone9-ghostlock |
+| [Nothing](./devices/nothing.md) | Root My Device (tqmane), GhostLock App |
+| [Honor](./devices/honor.md) | ANB Root, CVE-2026-98260-BRM-AN00 |
+| [HMD and Nokia](./devices/nokia.md) | DFRoot |
+| [Other brands](./devices/other-brands.md) | Huawei, Motorola, Lenovo, Sony, TECNO, Infinix, RedMagic, Sharp, and Boox ports plus GhostLock App kernel profiles |
+| [Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL](./devices/other.md) | R0rt1z2/GhostLock, GhostLock NVIDIA Shield, Root My Device (Witaqua), Meizu 20 Pro / 21, Rokid RV101 GhostLock, Fire TV one-tap ports |
+
+See [Supported Devices](./devices/index.md) for status badge definitions and live upstream support catalogs.
 
 ## Guide and compatibility pages
 
