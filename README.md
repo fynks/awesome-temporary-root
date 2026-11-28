@@ -29,8 +29,22 @@
 
 </div>
 
+## Temporary root in 30 seconds
+
+Temporary root gives an app or an ADB shell root access for the **current boot only**. It exploits a kernel bug, starts a root daemon, and late-loads a KernelSU module. A full reboot clears it. The bootloader stays locked and the boot image stays stock.
+
+**You can:** get `su` in apps you approve, run root apps and modules for this session, and leave verified boot, the stock kernel, and recovery untouched.
+
+**You can't:** survive a reboot, unlock the bootloader, install a custom ROM or kernel, write a partition, or guarantee banking apps and Play Integrity.
+
+> [!WARNING]
+> This runs privilege-escalation code in the kernel. Match the exact model, firmware build, and `uname -r`, back up data you cannot lose, and use only hardware you own or are authorized to modify.
+
+**Start here:** [find your device](docs/devices/index.md) · [quick start](#quick-start) · [full contents](#contents)
+
 ## Contents
 
+- [Temporary root in 30 seconds](#temporary-root-in-30-seconds)
 - [What is temporary root?](#what-is-temporary-root)
 - [Supported devices](#supported-devices)
   - [Browse by brand](#browse-by-brand)
@@ -45,7 +59,7 @@
 - [Sources](#sources)
 
 > [!TIP]
-> New here? Read [What is temporary root?](#what-is-temporary-root) first, find your exact model in [Supported devices](#supported-devices), then follow [Quick start](#quick-start). If your build is not listed, do not try the closest one.
+> New here? Read [Temporary root in 30 seconds](#temporary-root-in-30-seconds) first, find your exact model in [Supported devices](#supported-devices), then follow [Quick start](#quick-start). If your build is not listed, do not try the closest one.
 
 > [!IMPORTANT]
 > This project is only for accumulating all knowledge, tools, modules, and other resources relating to temporary rooting in one place.
@@ -97,21 +111,6 @@ Vendors backport fixes out of order and sometimes change a kernel without changi
 The 5.4 line needs a separate qualification. Public DirtyFrag research calls the upstream PoC infeasible there because the UDP zero-copy path needs `MSG_SPLICE_PAGES`, which arrived in 6.5. A [labelled 5.4-qgki research report](https://github.com/Jean7z/temporary-root-samsung-5.4-research) ([correction #42](https://github.com/fynks/awesome-temporary-root/issues/42)) instead records one observed `uid=0` session on an exact locked Galaxy S21 Ultra build using a hardened DFRoot fork with a userspace `crash_dump64` `splicehelper`. That is a User Reported, Experimental result on one build: it does not make the upstream PoC feasible on 5.4, does not mean the fork is upstream-supported, and does not generalize to other 5.4 kernels. The report itself leaves the mechanism unverified.
 
 </details>
-
-It enables:
-
-- `su` for apps you approve, through a KernelSU-compatible manager.
-- A root shell while the bootloader stays locked and the boot image stays stock.
-- Modules that mount files or hook apps at runtime, for the current boot.
-- A session that leaves the verified-boot chain, the stock kernel, and the recovery partitions untouched.
-
-It does not:
-
-- Survive a full reboot.
-- Unlock the bootloader or allow unsigned images, custom ROMs, kernels, or recoveries.
-- Run modules that need to start before Android, replace boot scripts, or write a partition.
-- Guarantee Play Integrity, banking apps, or recovery from a bad module.
-- Cover every device. A profile is built for a specific model and kernel layout.
 
 A soft reboot restarts Android's interface and system services, not the kernel, so root and module mounts stay. A full reboot loads the stock kernel again and clears root. Files under `/data/adb` can remain, but nothing loads them. Do not delete that directory blindly to "unroot". It also holds module files and data other root tools rely on.
 
