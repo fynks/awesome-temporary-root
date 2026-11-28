@@ -17,7 +17,7 @@ description: Temporary-root basics, safety, supported devices, tools, modules, q
 
 **Temporary root on a locked Android bootloader, one boot at a time.**
 
-Curated compatibility index for DirtyFrag, GhostLock, POSIX CPU timer, Adreno GPU loaders, KernelSU late-load managers, and runtime modules.
+<small> Curated compatibility index for DirtyFrag, GhostLock, POSIX CPU timer, Adreno GPU loaders, KernelSU late-load managers, and runtime modules. </small>
 
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
@@ -29,8 +29,22 @@ Curated compatibility index for DirtyFrag, GhostLock, POSIX CPU timer, Adreno GP
 
 </div>
 
+## Temporary root in 30 seconds
+
+Temporary root gives an app or an ADB shell root access for the **current boot only**. It exploits a kernel bug, starts a root daemon, and late-loads a KernelSU module. A full reboot clears it. The bootloader stays locked and the boot image stays stock.
+
+**You can:** get `su` in apps you approve, run root apps and modules for this session, and leave verified boot, the stock kernel, and recovery untouched.
+
+**You can't:** survive a reboot, unlock the bootloader, install a custom ROM or kernel, write a partition, or guarantee banking apps and Play Integrity.
+
+> [!WARNING]
+> This runs privilege-escalation code in the kernel. Match the exact model, firmware build, and `uname -r`, back up data you cannot lose, and use only hardware you own or are authorized to modify.
+
+**Start here:** [find your device](devices/index.md) · [quick start](#quick-start) · [full contents](#contents)
+
 ## Contents
 
+- [Temporary root in 30 seconds](#temporary-root-in-30-seconds)
 - [What is temporary root?](#what-is-temporary-root)
 - [Supported devices](#supported-devices)
   - [Browse by brand](#browse-by-brand)
@@ -45,7 +59,7 @@ Curated compatibility index for DirtyFrag, GhostLock, POSIX CPU timer, Adreno GP
 - [Sources](#sources)
 
 > [!TIP]
-> New here? Read [What is temporary root?](#what-is-temporary-root) first, find your exact model in [Supported devices](#supported-devices), then follow [Quick start](#quick-start). If your build is not listed, do not try the closest one.
+> New here? Read [Temporary root in 30 seconds](#temporary-root-in-30-seconds) first, find your exact model in [Supported devices](#supported-devices), then follow [Quick start](#quick-start). If your build is not listed, do not try the closest one.
 
 > [!IMPORTANT]
 > This project is only for accumulating all knowledge, tools, modules, and other resources relating to temporary rooting in one place.
@@ -98,21 +112,6 @@ The 5.4 line needs a separate qualification. Public DirtyFrag research calls the
 
 </details>
 
-It enables:
-
-- `su` for apps you approve, through a KernelSU-compatible manager.
-- A root shell while the bootloader stays locked and the boot image stays stock.
-- Modules that mount files or hook apps at runtime, for the current boot.
-- A session that leaves the verified-boot chain, the stock kernel, and the recovery partitions untouched.
-
-It does not:
-
-- Survive a full reboot.
-- Unlock the bootloader or allow unsigned images, custom ROMs, kernels, or recoveries.
-- Run modules that need to start before Android, replace boot scripts, or write a partition.
-- Guarantee Play Integrity, banking apps, or recovery from a bad module.
-- Cover every device. A profile is built for a specific model and kernel layout.
-
 A soft reboot restarts Android's interface and system services, not the kernel, so root and module mounts stay. A full reboot loads the stock kernel again and clears root. Files under `/data/adb` can remain, but nothing loads them. Do not delete that directory blindly to "unroot". It also holds module files and data other root tools rely on.
 
 Shizuku runs a service as the shell user through ADB and is not root, though several loaders use it as a transport. `adb root` works only on builds that allow it. Virtual-root apps (dual-space and parallel-space tools) sandbox selected apps and never grant UID 0. Magisk, KernelSU, and APatch boot-image installs are permanent and need an unlocked bootloader. KernelSU's late-load mode is a component of temporary root, not a root method by itself.
@@ -133,25 +132,9 @@ Match the full kernel release your phone reports. Two phones on the same Android
 
 ### Browse by brand
 
-Device tables, status definitions, and per-brand compatibility notes live on dedicated pages:
+Brand pages with uncollapsed hardware tables, status definitions, and per-brand notes are listed in [Supported Devices](devices/index.md).
 
-| Brand / group | Loaders |
-| --- | --- |
-| [Samsung Galaxy](devices/samsung.md) | Root My Galaxy, Root My Galaxy Next, Root My Galaxy Ultra, Root My Galaxy Extended, RootMyS24, GhostSam, SamTimer, GhostKey, GhostLock-Galaxy, UniRoot, ghostlock-a17, SM-A166W port |
-| [Google Pixel](devices/pixel.md) | Root My Pixel, TimerRoot, LSPromise |
-| [OnePlus](devices/oneplus.md) | ghostlock-oneplus, Anchor, Root My Device (tqmane), Shark, OnePlus 16 PYB110 kit |
-| [OPPO](devices/oppo.md) | ghostlock-oneplus, Root My Device (Witaqua), Shark, CVE-2025-21479-FX5P |
-| [Realme](devices/realme.md) | ghostlock-rmx5085, DirtyFrag, Shark |
-| [vivo and iQOO](devices/vivo.md) | RootMyVivo, DirtyFalg-vr, yuehong-privilege-assistant, GhostLock-X200, DirtyFrag, DFRoot, iQOO Z9 / vivo T3 port, Adreno port |
-| [Xiaomi and Redmi](devices/xiaomi.md) | ghostlock-oneplus, Root My Device (Witaqua), DirtyFrag, GhostLock App, DFRoot, TimerRoot, Shark, CVE-2026-43499-popsicle |
-| [ASUS](devices/asus.md) | zenfone9-ghostlock |
-| [Nothing](devices/nothing.md) | Root My Device (tqmane), GhostLock App |
-| [Honor](devices/honor.md) | ANB Root, CVE-2026-98260-BRM-AN00 |
-| [HMD and Nokia](devices/nokia.md) | DFRoot |
-| [Other brands](devices/other-brands.md) | Huawei, Motorola, Lenovo, Sony, TECNO, Infinix, RedMagic, Sharp, and Boox ports plus GhostLock App kernel profiles |
-| [Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL](devices/other.md) | R0rt1z2/GhostLock, GhostLock NVIDIA Shield, Root My Device (Witaqua), Meizu 20 Pro / 21, Rokid RV101 GhostLock |
-
-See the [Supported Devices overview](devices/index.md) for all brand pages in one index.
+- [Samsung Galaxy](devices/samsung.md) · [Google Pixel](devices/pixel.md) · [OnePlus](devices/oneplus.md) · [OPPO](devices/oppo.md) · [Realme](devices/realme.md) · [vivo and iQOO](devices/vivo.md) · [Xiaomi and Redmi](devices/xiaomi.md) · [ASUS](devices/asus.md) · [Nothing](devices/nothing.md) · [Honor](devices/honor.md) · [HMD and Nokia](devices/nokia.md) · [Other brands](devices/other-brands.md) · [Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL](devices/other.md)
 
 ---
 
@@ -413,11 +396,11 @@ Temporary root does not replace recovery or flash a boot image. Device-specific 
 
 | Resource | What it provides | Notes |
 | --- | --- | --- |
-| [Bifrost](https://github.com/zacharee/Bifrost) | Cross-platform Samsung firmware downloader by model/CSC | Community download tool, not a flashing tool; availability depends on Samsung's servers. The former SamsungFirmware/Server link is unavailable. |
+| [Bifrost](https://github.com/zacharee/Bifrost) | Cross-platform Samsung firmware downloader by model/CSC | Community download tool, not a flashing tool; availability depends on Samsung's servers. |
 | [Odin (unofficial mirror)](https://odindownload.com/) | Samsung flash tool | Verify the download's provenance; restore only signed stock firmware for the exact model/region if download mode works |
 | [Google Pixel factory images](https://developers.google.com/android/images) | Official Pixel factory images | Boot.img for Pixel KMI/offset derivation |
 | [vivo kernel/target references](https://github.com/zenyxx-xd/RootMyVivo-Payloads) | RootMyVivo payload catalog | Exact kernel builds and payload references per vivo/iQOO model; not a boot-image mirror |
-| [NVIDIA Shield firmware](https://developer.nvidia.com/shield-download) | Shield Experience images | mdarcy 9.2.4 target image |
+| [NVIDIA Shield firmware](https://developer.nvidia.com/shield-developer-os-images) | Shield Experience images | mdarcy 9.2.4 target image |
 
 > Firmware images are proprietary. Download them only from the vendor or the project that distributes them, and only for devices you own. This site does not host or mirror any firmware, boot image, or APK.
 
