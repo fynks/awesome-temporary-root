@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 112" width="560" height="112" role="img" aria-labelledby="card-light-title card-light-desc">
+  <title id="card-light-title">Open the Web App</title>
+  <desc id="card-light-desc">Card linking to the Awesome Temporary Root web app for device lookup, hardware tables, module tables, and offline reading.</desc>
+  <defs>
+    <mask id="card-light-cutouts" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <rect width="128" height="128" fill="white"/>
+      <rect x="39" y="45" width="13" height="19" rx="6.5" fill="black"/>
+      <rect x="76" y="45" width="13" height="19" rx="6.5" fill="black"/>
+      <rect x="58" y="73" width="5" height="27" fill="black"/>
+      <rect x="65" y="73" width="5" height="27" fill="black"/>
+      <rect x="52" y="80" width="24" height="5" fill="black"/>
+      <rect x="52" y="89" width="24" height="5" fill="black"/>
+    </mask>
+  </defs>
+  <rect x="0.5" y="0.5" width="559" height="111" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <g transform="translate(20 28) scale(0.42)">
+    <path d="M16 112V60C16 33.5 37.5 12 64 12s48 21.5 48 48v52q-12 10-24 0-12 10-24 0-12 10-24 0-12 10-24 0z" fill="#0f766e" mask="url(#card-light-cutouts)"/>
+  </g>
+  <text x="88" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#0f172a">Open the Web App</text>
+  <text x="88" y="65" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" fill="#475569">Search devices, browse uncollapsed hardware and module tables,</text>
+  <text x="88" y="82" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" fill="#475569">and read offline.</text>
+  <text x="88" y="99" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0f766e">awesome-temporary-root.pages.dev</text>
+</svg>
