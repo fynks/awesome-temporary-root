@@ -12,7 +12,7 @@
       <rect x="52" y="89" width="24" height="5" fill="black"/>
     </mask>
   </defs>
-  <rect x="0.5" y="0.5" width="559" height="111" rx="8" fill="#111827" stroke="#334155"/>
+  <rect x="0.5" y="0.5" width="559" height="111" rx="8" fill="#111827" stroke="#64748b"/>
   <g transform="translate(20 28) scale(0.42)">
     <path d="M16 112V60C16 33.5 37.5 12 64 12s48 21.5 48 48v52q-12 10-24 0-12 10-24 0-12 10-24 0-12 10-24 0z" fill="#2dd4bf" mask="url(#card-dark-cutouts)"/>
   </g>

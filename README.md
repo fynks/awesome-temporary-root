@@ -8,19 +8,18 @@
 
 # Awesome Temporary Root
 
-**Temporary root on a locked Android bootloader, one boot at a time.**
-
 <small> Curated compatibility index for DirtyFrag, GhostLock, POSIX CPU timer, Adreno GPU loaders, KernelSU late-load managers, and runtime modules. </small>
 
 <!-- web-app-link:start -->
-<h3><a href="https://awesome-temporary-root.pages.dev">Open the Web App (awesome-temporary-root.pages.dev)</a></h3>
-<p>Search devices, browse uncollapsed hardware and module tables, and read offline.</p>
+<a href="https://awesome-temporary-root.pages.dev" aria-label="Open the Awesome Temporary Root web app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/public/images/web-app-card-dark.svg">
+    <img src="docs/public/images/web-app-card-light.svg" alt="Open the Web App. Search devices, browse uncollapsed hardware and module tables, and read offline." width="560" height="112">
+  </picture>
+</a>
 <!-- web-app-link:end -->
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
-<!-- web-app-link:start -->
-[![Web App](https://img.shields.io/badge/web_app-awesome--temporary--root.pages.dev-0f766e?style=flat-square)](https://awesome-temporary-root.pages.dev)
-<!-- web-app-link:end -->
 [![Kernels](https://img.shields.io/badge/kernels-4.4--6.18-informational?style=flat-square)](#supported-devices)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/fynks/awesome-temporary-root?style=flat-square)](https://github.com/fynks/awesome-temporary-root/stargazers)
@@ -57,9 +56,6 @@ Temporary root gives an app or an ADB shell root access for the **current boot o
 - [Troubleshooting and FAQ](#troubleshooting-and-faq)
 - [Contributing and disclaimer](#contributing-and-disclaimer)
 - [Sources](#sources)
-
-> [!TIP]
-> New here? Read [Temporary root in 30 seconds](#temporary-root-in-30-seconds) first, find your exact model in [Supported devices](#supported-devices), then follow [Quick start](#quick-start). If your build is not listed, do not try the closest one.
 
 > [!IMPORTANT]
 > This project is only for accumulating all knowledge, tools, modules, and other resources relating to temporary rooting in one place.
@@ -158,6 +154,9 @@ See the [Supported Devices overview](docs/devices/index.md) for all brand pages 
 
 These tables are maintained upstream and change more often than this README. Check your exact model, build, and `uname -r`. If they differ from this page, use the upstream table.
 
+
+<details><summary>Click to show <strong>upstream loader tables</strong></summary>
+
 | Project | Devices | Live support data |
 | --- | --- | --- |
 | [Root My Galaxy](https://github.com/BuSung-dev/Root-My-Galaxy-Payloads) | Samsung Galaxy | [Payload list](https://github.com/BuSung-dev/Root-My-Galaxy-Payloads#supported-payloads), [JSON](https://github.com/BuSung-dev/Root-My-Galaxy-Payloads/blob/main/support/targets-v3.json) |
@@ -184,7 +183,7 @@ These tables are maintained upstream and change more often than this README. Che
 | [R0rt1z2/GhostLock](https://github.com/R0rt1z2/GhostLock) | Amazon Fire devices, TCL T653T02 | [4.14 default branch](https://github.com/R0rt1z2/GhostLock/tree/4.14), [5.4](https://github.com/R0rt1z2/GhostLock/tree/5.4), [4.4](https://github.com/R0rt1z2/GhostLock/tree/4.4), [5.10](https://github.com/R0rt1z2/GhostLock/tree/5.10), [5.15 TCL profiles](https://github.com/R0rt1z2/GhostLock/tree/5.15) |
 | [GhostLock App](https://github.com/YuKongA/ghostlock-app) | Multi-brand `uname -r` profiles | [Profile list](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) |
 
-[Back to contents](#contents)
+</details>
 
 ---
 
