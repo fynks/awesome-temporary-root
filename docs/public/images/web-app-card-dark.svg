@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 112" width="560" height="112" role="img" aria-labelledby="card-dark-title card-dark-desc">
-  <title id="card-dark-title">Open the Web App</title>
-  <desc id="card-dark-desc">Card linking to the Awesome Temporary Root web app for device lookup, hardware tables, module tables, and offline reading.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" width="300" height="72" role="img" aria-labelledby="card-dark-title card-dark-desc">
+  <title id="card-dark-title">Open the web app</title>
+  <desc id="card-dark-desc">Card linking to the Awesome Temporary Root web app for devices, modules, and guides.</desc>
   <defs>
     <mask id="card-dark-cutouts" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
       <rect width="128" height="128" fill="white"/>
@@ -12,12 +12,10 @@
       <rect x="52" y="89" width="24" height="5" fill="black"/>
     </mask>
   </defs>
-  <rect x="0.5" y="0.5" width="559" height="111" rx="8" fill="#111827" stroke="#64748b"/>
-  <g transform="translate(20 28) scale(0.42)">
+  <rect x="0.5" y="0.5" width="299" height="71" rx="8" fill="#111827" stroke="#64748b"/>
+  <g transform="translate(12 18) scale(0.28)">
     <path d="M16 112V60C16 33.5 37.5 12 64 12s48 21.5 48 48v52q-12 10-24 0-12 10-24 0-12 10-24 0-12 10-24 0z" fill="#2dd4bf" mask="url(#card-dark-cutouts)"/>
   </g>
-  <text x="88" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">Open the Web App</text>
-  <text x="88" y="65" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" fill="#cbd5e1">Search devices, browse uncollapsed hardware and module tables,</text>
-  <text x="88" y="82" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" fill="#cbd5e1">and read offline.</text>
-  <text x="88" y="99" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#2dd4bf">awesome-temporary-root.pages.dev</text>
+  <text x="58" y="31" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#f8fafc">Open the web app</text>
+  <text x="58" y="52" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#cbd5e1">search devices, modules &amp; guides</text>
 </svg>

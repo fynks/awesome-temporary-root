@@ -14,7 +14,7 @@
 <a href="https://awesome-temporary-root.pages.dev" aria-label="Open the Awesome Temporary Root web app">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/public/images/web-app-card-dark.svg">
-    <img src="docs/public/images/web-app-card-light.svg" alt="Open the Web App. Search devices, browse uncollapsed hardware and module tables, and read offline." width="560" height="112">
+    <img src="docs/public/images/web-app-card-light.svg" alt="Open the web app. Search devices, modules and guides." width="300" height="72">
   </picture>
 </a>
 <!-- web-app-link:end -->
