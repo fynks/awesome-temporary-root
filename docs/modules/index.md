@@ -21,9 +21,6 @@ Late-loaded KernelSU has no `init.rc` injection, module `preinit`, `post-fs-data
 
 Entries are User Reported unless marked Maintainer Verified.
 
-> [!IMPORTANT]
-> Install Core Patch N before Modded HyperOS Launcher, FreeStyle-Control-Center, ColorOS_Control_Center, HyperOS-App-Vault, HyperOS-AOD, and iOS-Control-Center-HyperOS. These generally work on Xiaomi and Redmi devices, but may have issues on some POCO devices. Keep a backup launcher before trying Modded HyperOS Launcher.
-
 ## Module list
 
 | Name | Category | Status | Notes |
