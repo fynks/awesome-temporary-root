@@ -1,6 +1,6 @@
 import { resolve } from 'node:path'
 import { withPwa } from '@vite-pwa/vitepress'
-import { defineConfig, type DefaultTheme } from 'vitepress'
+import { defineConfig, type DefaultTheme, type HeadConfig } from 'vitepress'
 import llmstxt, { copyOrDownloadAsMarkdownButtons } from 'vitepress-plugin-llms'
 
 const site = {
@@ -10,6 +10,14 @@ const site = {
   hostname: 'https://awesome-temporary-root.pages.dev',
   themeColor: '#0f766e',
 } as const
+
+const socialImagePath = '/images/og-card.png'
+
+const canonicalUrl = (page: string): string => {
+  const path = page.replace(/\.(html|md)$/, '')
+  const cleanPath = path === 'index' || path.endsWith('/index') ? path.replace(/(?:^|\/)index$/, '') : path
+  return `${site.hostname}/${cleanPath}`
+}
 
 const devicePages = [
   { text: 'Samsung Galaxy', link: '/devices/samsung' },
@@ -80,6 +88,7 @@ export default withPwa(
     // The offline service worker already caches the site; avoid additional
     // viewport-driven requests for every visible sidebar and brand link.
     router: { prefetchLinks: false },
+    srcExclude: ['superpowers/**'],
     outDir: resolve(import.meta.dirname, '../../dist'),
     sitemap: {
       hostname: site.hostname,
@@ -87,8 +96,6 @@ export default withPwa(
     head: [
       ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
       ['link', { rel: 'icon', href: '/favicon.ico', sizes: 'any' }],
-      ['meta', { property: 'og:title', content: site.title }],
-      ['meta', { property: 'og:description', content: site.description }],
       [
         'meta',
         {
@@ -97,6 +104,29 @@ export default withPwa(
         },
       ],
     ],
+    transformHead(ctx): HeadConfig[] {
+      const url = canonicalUrl(ctx.page)
+      const title = ctx.title || site.title
+      const description = ctx.description || site.description
+      const image = `${site.hostname}${socialImagePath}`
+      const imageAlt = `${site.title} social card`
+      return [
+        ['meta', { property: 'og:type', content: 'website' }],
+        ['meta', { property: 'og:site_name', content: site.title }],
+        ['meta', { property: 'og:url', content: url }],
+        ['meta', { property: 'og:title', content: title }],
+        ['meta', { property: 'og:description', content: description }],
+        ['meta', { property: 'og:image', content: image }],
+        ['meta', { property: 'og:image:alt', content: imageAlt }],
+        ['meta', { property: 'og:image:width', content: '1200' }],
+        ['meta', { property: 'og:image:height', content: '630' }],
+        ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+        ['meta', { name: 'twitter:title', content: title }],
+        ['meta', { name: 'twitter:description', content: description }],
+        ['meta', { name: 'twitter:image', content: image }],
+        ['meta', { name: 'twitter:image:alt', content: imageAlt }],
+      ]
+    },
     markdown: {
       config(md) {
         md.use(copyOrDownloadAsMarkdownButtons)

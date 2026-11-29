@@ -17,7 +17,8 @@
 - `docs/guide.md` is generated from `README.md`; never edit it manually.
 - Do not hardcode listed device or module entry counts.
 - Never self-assign `Maintainer Verified`; preserve exact kernel and build uncertainty.
-- `cleanUrls: true`: output paths map as `index.html` → `/`, `devices/realme.html` → `/devices/realme`.
+- `cleanUrls: true`: page paths map as `index.md` → `/`, `devices/realme.md` → `/devices/realme`.
+- Internal spec and plan files under `docs/superpowers` must stay out of the published site.
 - All card URLs are absolute HTTPS URLs rooted at `https://awesome-temporary-root.pages.dev`.
 
 ## Review Focus
@@ -76,7 +77,7 @@ Expected: FAIL on `og:image`, because only `og:title` and `og:description` are e
 
 - [ ] **Step 2: Wire the build hook**
 
-In `docs/.vitepress/config.ts`: import `type HeadConfig` from `vitepress`; remove the two static `og:*` entries from the `head` array; add a `transformHead(ctx)` property alongside `head` that returns a `HeadConfig[]`. Derive the canonical URL from `ctx.page` by stripping a trailing `.html`, mapping `index` and trailing `/index` to the empty path, and prefixing `site.hostname`. Use `ctx.title` for both title tags, `ctx.description || site.description` for both description tags, and the Task 1 image path for both image tags. Set `og:type` to `website`, `og:site_name` to `site.title`, card dimensions to `1200` and `630`, and `twitter:card` to `summary_large_image`.
+In `docs/.vitepress/config.ts`: import `type HeadConfig` from `vitepress`; remove the two static `og:*` entries from the `head` array; add a `transformHead(ctx)` property alongside `head` that returns a `HeadConfig[]`. Derive the canonical URL from `ctx.page` by stripping a trailing `.html` or `.md`, mapping `index` and trailing `/index` to the empty path, and prefixing `site.hostname`. Add `srcExclude: ['superpowers/**']` so internal planning docs are not published. Use `ctx.title` for both title tags, `ctx.description || site.description` for both description tags, and the Task 1 image path for both image tags. Set `og:type` to `website`, `og:site_name` to `site.title`, card dimensions to `1200` and `630`, and `twitter:card` to `summary_large_image`.
 
 - [ ] **Step 3: Verify build output**
 
