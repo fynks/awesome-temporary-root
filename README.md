@@ -8,6 +8,11 @@
 
 # Awesome Temporary Root
 
+[![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
+[![Kernels](https://img.shields.io/badge/kernels-4.4--6.18-informational?style=flat-square)](#supported-devices)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/fynks/awesome-temporary-root?style=flat-square)](https://github.com/fynks/awesome-temporary-root/stargazers)
+
 <small> Curated compatibility index for DirtyFrag, GhostLock, POSIX CPU timer, Adreno GPU loaders, KernelSU late-load managers, and runtime modules. </small>
 
 <!-- web-app-link:start -->
@@ -16,34 +21,18 @@
     <source media="(prefers-color-scheme: dark)" srcset="docs/public/images/web-app-card-dark.svg">
     <img src="docs/public/images/web-app-card-light.svg" alt="Open the web app. Search devices, modules and guides." width="260" height="72">
   </picture>
-</a>
-<!-- web-app-link:end -->
+</a><br>
 
-[![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
-[![Kernels](https://img.shields.io/badge/kernels-4.4--6.18-informational?style=flat-square)](#supported-devices)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/fynks/awesome-temporary-root?style=flat-square)](https://github.com/fynks/awesome-temporary-root/stargazers)
+<!-- web-app-link:end -->
 
 **[Supported devices](docs/devices/index.md)** · **[Tools and managers](#tools-and-managers)** · **[Modules and apps](docs/modules/index.md)** · **[Quick start](#quick-start)** · **[FAQ](#troubleshooting-and-faq)**
 
 </div>
 
-## Temporary root in 30 seconds
-
-Temporary root gives an app or an ADB shell root access for the **current boot only**. It exploits a kernel bug, starts a root daemon, and late-loads a KernelSU module. A full reboot clears it. The bootloader stays locked and the boot image stays stock.
-
-**You can:** get `su` in apps you approve, run root apps and modules for this session, and leave verified boot, the stock kernel, and recovery untouched.
-
-**You can't:** survive a reboot, unlock the bootloader, install a custom ROM or kernel, write a partition, or guarantee banking apps and Play Integrity.
-
-> [!WARNING]
-> This runs privilege-escalation code in the kernel. Match the exact model, firmware build, and `uname -r`, back up data you cannot lose, and use only hardware you own or are authorized to modify.
-
-**Start here:** [find your device](docs/devices/index.md) · [quick start](#quick-start) · [full contents](#contents)
+<details><summary>👉 Click to show complete <strong>Table of Contents</strong></summary>
 
 ## Contents
 
-- [Temporary root in 30 seconds](#temporary-root-in-30-seconds)
 - [What is temporary root?](#what-is-temporary-root)
 - [Supported devices](#supported-devices)
   - [Browse by brand](#browse-by-brand)
@@ -57,6 +46,8 @@ Temporary root gives an app or an ADB shell root access for the **current boot o
 - [Contributing and disclaimer](#contributing-and-disclaimer)
 - [Sources](#sources)
 
+</details><br>
+
 > [!IMPORTANT]
 > This project is only for accumulating all knowledge, tools, modules, and other resources relating to temporary rooting in one place.
 > Unfortunately, porting temporary solutions to specific devices is out of scope of this project.
@@ -65,7 +56,12 @@ Temporary root gives an app or an ADB shell root access for the **current boot o
 
 ## What is temporary root?
 
-Temporary root gives an app or an ADB shell UID 0 on the current boot without unlocking the bootloader or flashing a boot image. A loader exploits a kernel bug, starts a root daemon, and late-loads a KernelSU kernel module. A KernelSU-compatible manager can then grant `su`. A full reboot unloads the module and ends the session.
+
+Temporary root gives an app or an ADB shell root access for the **current boot only**. It exploits a kernel bug, starts a root daemon, and late-loads a KernelSU module. A full reboot clears it. The bootloader stays locked and the boot image stays stock.
+
+**You can:** get `su` in apps you approve, run root apps and modules for this session, and leave verified boot, the stock kernel, and recovery untouched.
+
+**You can't:** survive a reboot, unlock the bootloader, install a custom ROM or kernel, write a partition, or guarantee banking apps and Play Integrity.
 
 The loader that works depends on the device, its firmware build, and its kernel. Match all three.
 
@@ -74,23 +70,24 @@ The loader that works depends on the device, its firmware build, and its kernel.
 
 <br>
 
-The loaders use one of these kernel bugs:
+Loaders use one of these privilege-escalation routes:
 
-- DirtyFrag (CVE-2026-43284) is a page-cache write bug in ESP-in-UDP decryption. A run either works or stops with an error, and the loader needs a kernel module built for the device's KMI.
-- DirtyFrag forks: [DirtyFalg-vr](https://github.com/DONGDERS/DirtyFalg-vr) disarms vivo/iQOO `vr.ko` tracepoint hooks (`__tracepoint_sys_exit`); [DFReroot](https://github.com/polygraphene/DFReroot) persists a system-UID app for later boots; [LSPromise](https://github.com/LSPosed/LSPromise) chains `CVE-2026-49881` into DirtyFrag without Shizuku.
-- GhostLock (CVE-2026-43499) is a futex priority-inheritance use-after-free that gives a controlled kernel write. It is a race, so retries and kernel panics are normal. A working payload depends on the exact kernel layout.
-- The Adreno GPU route (CVE-2025-21479) is a GPU command-packet defect that lets the GPU overwrite its own page tables for physical read/write. RootMyVivo, [CVE-2025-21479-FX5P](https://github.com/diyiqiuye/CVE-2025-21479-FX5P), and Quest `cheese` ports ship it for vulnerable Snapdragon devices whose GPU firmware predates Qualcomm's June 2025 fix.
+| Route | Bug or feature | Main limitation |
+| --- | --- | --- |
+| DirtyFrag | [CVE-2026-43284](https://www.cve.org/CVERecord?id=CVE-2026-43284), ESP-in-UDP page-cache write | Requires a KMI-matched kernel module; success or explicit failure |
+| DirtyFalg-vr | DirtyFrag fork for vivo/iQOO `vr.ko` | Disarms `__tracepoint_sys_exit`; may require LKM extraction |
+| DFReroot | DirtyFrag second stage | Persists a system-UID app for later boots |
+| LSPromise | `CVE-2026-49881` + DirtyFrag | Android 17-to-KernelSU chain; no Shizuku |
+| GhostLock | CVE-2026-43499 futex use-after-free | Race-based; retries and kernel panics are possible |
+| Adreno GPU | CVE-2025-21479 GPU command-packet defect | Snapdragon devices with firmware before Qualcomm's June 2025 fix |
+| POSIX CPU timer | CVE-2026-98260 use-after-free | Used by timer and device-specific ports |
+| Vendor / boot-chain | Vendor service, permissive fastboot command, or bootloader bypass | Device-specific; bootloader bypasses can factory-reset or brick |
 
-A few ports use other device-specific routes, such as a vendor service on MIUI or Honor, or a fastboot-issued permissive command line. Their table row says so.
+For CVE-2026-98260, upstream fixed stable branches are `6.1.191`, `6.6.158`, `6.12.112`, `6.18.54`, and `7.2.8`; `7.3` is unaffected. Vendor backports may differ.
 
-POSIX CPU timers (`CVE-2026-98260`, a use-after-free on non-leader `exec()` fixed upstream in Linux commit `acb03d388181`) underpin `RootMyS24`, `TimerRoot`, `SamTimer`, `GhostKey`, `Shark`, and single-target `6.18.21` ports for OnePlus 16 (`PYB110`) and HONOR Win2 (`BRM-AN00`). Its [CVE record](https://www.cve.org/CVERecord?id=CVE-2026-98260) lists fixed stable releases `6.1.191`, `6.6.158`, `6.12.112`, `6.18.54`, and `7.2.8`, with `7.3` also marked unaffected. The same vendor-backport caveat applies.
+Other names use limited privilege escalation rather than KernelSU root: CVE-2024-31317 Zygote injection, CVE-2026-49881 `TLPE`, and DirtyInit's `u:r:init:s0` ADB shell. These are not bootloader unlock methods.
 
-Non-kernel privilege escalation and bootloader-unlock tools sit outside RAM-only temporary root:
-
-- **Limited / non-kernel privilege escalation (not KernelSU root):** `CVE-2024-31317` (Zygote injection on pre-`2024-06-01` SPL reaching UID `1000` / app UIDs), `CVE-2026-49881` (`TLPE`, Android 17 Telecom -> `system_server`, fixed in SPL `2026-09-01`), and `DirtyInit` (`u:r:init:s0` ADB shell via `CVE-2026-43284` without `su` or KernelSU).
-- **Bootloader unlock bypasses and boot-chain tools:** Separate from temporary root; they modify partitions, AVB state, or unlock fastboot and carry factory-reset or brick risks.
-
-CVE records give these patch floors. DirtyFrag and GhostLock affect older branches than the ones listed.
+CVE records give the patch floors below. DirtyFrag and GhostLock also affect older branches.
 
 | Kernel | DirtyFrag fixed | GhostLock fixed |
 | --- | --- | --- |
@@ -104,27 +101,28 @@ CVE records give these patch floors. DirtyFrag and GhostLock affect older branch
 
 Vendors backport fixes out of order and sometimes change a kernel without changing the version string, so treat these numbers as a hint. The loader's own vulnerability check decides.
 
-The 5.4 line needs a separate qualification. Public DirtyFrag research calls the upstream PoC infeasible there because the UDP zero-copy path needs `MSG_SPLICE_PAGES`, which arrived in 6.5. A [labelled 5.4-qgki research report](https://github.com/Jean7z/temporary-root-samsung-5.4-research) ([correction #42](https://github.com/fynks/awesome-temporary-root/issues/42)) instead records one observed `uid=0` session on an exact locked Galaxy S21 Ultra build using a hardened DFRoot fork with a userspace `crash_dump64` `splicehelper`. That is a User Reported, Experimental result on one build: it does not make the upstream PoC feasible on 5.4, does not mean the fork is upstream-supported, and does not generalize to other 5.4 kernels. The report itself leaves the mechanism unverified.
+For 5.4 kernels, public upstream DirtyFrag research is considered infeasible because `MSG_SPLICE_PAGES` arrived in 6.5. One [5.4-qgki research report](https://github.com/Jean7z/temporary-root-samsung-5.4-research) ([correction #42](https://github.com/fynks/awesome-temporary-root/issues/42)) observed `uid=0` on one exact Galaxy S21 Ultra build with a hardened fork. It is User Reported, Experimental and does not establish general 5.4 support or an upstream-supported mechanism.
 
 </details>
 
-A soft reboot restarts Android's interface and system services, not the kernel, so root and module mounts stay. A full reboot loads the stock kernel again and clears root. Files under `/data/adb` can remain, but nothing loads them. Do not delete that directory blindly to "unroot". It also holds module files and data other root tools rely on.
-
-Shizuku runs a service as the shell user through ADB and is not root, though several loaders use it as a transport. `adb root` works only on builds that allow it. Virtual-root apps (dual-space and parallel-space tools) sandbox selected apps and never grant UID 0. Magisk, KernelSU, and APatch boot-image installs are permanent and need an unlocked bootloader. KernelSU's late-load mode is a component of temporary root, not a root method by itself.
+| Term | Meaning |
+| --- | --- |
+| Soft reboot | Restarts Android services, not the kernel. Temporary root and module mounts remain. |
+| Full reboot | Reloads the stock kernel and clears temporary root. `/data/adb` files may remain but do not load automatically. |
+| Shizuku | A shell-level ADB service used by some loaders as a transport, not UID 0 root. |
+| `adb root` | Works only on builds that allow it. |
+| Virtual-root app | Sandboxes apps; it does not grant UID 0. |
+| Boot-image install | Magisk, KernelSU, or APatch permanent installations require an unlocked bootloader. KernelSU late-load is temporary-root support, not a root method by itself. |
 
 > [!WARNING]
-> Temporary root is full root for the session. Privilege-escalation code running in the kernel delivers it. A wrong profile or a lost race can panic the device. An incompatible module can bootloop it, and a partition write can make it unbootable. Verify the exact model, firmware build, and `uname -r` against the upstream project before running a loader. Back up data you cannot lose. Only use hardware you own or have explicit permission to modify.
+> This runs privilege-escalation code in the kernel. Match the exact model, firmware build, and `uname -r`, back up data you cannot lose, and use only hardware you own or are authorized to modify.
+
 
 ---
 
 ## Supported devices
 
-Status shows who reported the result and what happened. Each device page includes the status definitions table. A generated profile is not a confirmed target. Check the loader's live table before running. A newer release does not inherit an older result.
-
 Match the full kernel release your phone reports. Two phones on the same Android release can differ in kernel build, page size, and vendor hardening, so a partial match is not enough. If a kernel or tool version is missing, treat it as unknown.
-
-> [!WARNING]
-> Pixel 7a TimerRoot runs started after first unlock (AFU) fail far more often: background apps and services can win the race. This repeats on `CP4A.261105.040.A1` after the earlier report. See [Google Pixel](docs/devices/pixel.md) for details.
 
 ### Browse by brand
 
@@ -145,6 +143,9 @@ Device tables, status definitions, and per-brand compatibility notes live on ded
 | [HMD and Nokia](docs/devices/nokia.md) | DFRoot |
 | [Other brands](docs/devices/other-brands.md) | Huawei, Motorola, Lenovo, Sony, TECNO, Infinix, RedMagic, Sharp, and Boox ports plus GhostLock App kernel profiles |
 | [Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL](docs/devices/other.md) | R0rt1z2/GhostLock, GhostLock NVIDIA Shield, Root My Device (Witaqua), Meizu 20 Pro / 21, Rokid RV101 GhostLock, Fire TV one-tap ports |
+
+> [!WARNING]
+> Pixel 7a TimerRoot runs started after first unlock (AFU) fail far more often: background apps and services can win the race. This repeats on `CP4A.261105.040.A1` after the earlier report. See [Google Pixel](docs/devices/pixel.md) for details.
 
 See the [Supported Devices overview](docs/devices/index.md) for all brand pages in one index.
 
@@ -306,17 +307,6 @@ A multi-device repack can bundle legitimate payloads and still add code. Do not 
 
 Use the manager the loader names. On Samsung, use diabl0w's build. A manager alone does not provide temporary root.
 
-<details>
-<summary>Click to show <strong>why the manager choice matters</strong></summary>
-
-<br>
-
-Most loaders stage a manager-provided `libksud.so`, the library used to run `ksud` on the device. The filename is not universal: DirtyFalg-vr v1.16-vr.2 locates the renamed bundled `ksud` in SukiSU Nova by ELF signature (PIE with `PT_INTERP` and a `late-load` string). Follow the manager rules your loader documents, and use a build from the project itself.
-
-The driver is the kernel module the loader stages, and it is fixed for the boot. Some managers check its UAPI and refuse to run, or show an update banner, when the manager is newer than that driver. That is a match problem, not a missing app update: install a manager build whose UAPI matches the staged driver, then reboot before changing the manager family. Loaders that pin a manager link, and forks such as Root My Galaxy Next and Root My Galaxy Ultra that choose a manager from the payload or backend, exist to keep that pairing consistent.
-
-</details>
-
 Do not use a manager's install, flash, or patch-boot-image actions on a locked phone. Those actions write protected partitions and can hardbrick the device.
 
 ### Transport and helpers
@@ -331,18 +321,10 @@ Do not use a manager's install, flash, or patch-boot-image actions on a locked p
 | [InfinityLock](https://github.com/kailashrs/infinitylock-app) / [pd2454-kernelsu-runner](https://github.com/kailashrs/pd2454-kernelsu-runner) | Single-device Shizuku launcher and KernelSU runner | vivo X200 Ultra (`PD2454`); useful as a reference for firmware-keyed payload pairing |
 | [MT Manager](https://mt2.cn/download/) | On-device APK and archive editor | Inspect a loader before installing it; do not edit system files on a locked build |
 
-### Verifying a download
-
-- Download from the project's own release page. Avoid reuploads, Telegram mirrors, paid builds, and remote-root services.
-- Check the release tag and date, and compare published hashes or signing certificates when the project provides them.
-- Build from source when you can. A clean VirusTotal result is not proof that an exploit APK is safe.
-
 ### Limited and non-kernel privilege escalation
 
 <details>
 <summary>Click to show <strong>limited / non-kernel privilege escalation tools</strong></summary>
-
-<br>
 
 These tools reach a limited privilege level (such as `system_server` UID `1000` or app-UID Zygote injection) rather than kernel root, or require an already permissive SELinux state:
 
@@ -352,14 +334,12 @@ These tools reach a limited privilege level (such as `system_server` UID `1000` 
 | [zygote-CVE-2024-31317](https://github.com/rabits/zygote-CVE-2024-31317) | `CVE-2024-31317` (Zygote command injection) | Android 14 and earlier up to SPL `2024-05-01` (fixed in `2024-06-01`); grants UID `1000` or app UID under SELinux, not kernel root |
 | [Magica](https://github.com/vvb2060/Magica) | Zygote seccomp disable (archived) | Android 10 to 16 diagnostic/utility flow; requires SELinux permissive or existing privilege, not an exploit by itself |
 
-</details><br>
+</details>
 
 ### Bootloader unlock bypasses and boot-chain tools
 
 <details>
 <summary>Click to show <strong>bootloader unlock and AVB/preloader tools (separate scope and higher risk)</strong></summary>
-
-<br>
 
 > [!WARNING]
 > Unlike RAM-only temporary root, these tools modify bootloader state, AVB metadata, or protected partitions, often trigger a factory reset, or require BROM/EDL/hardware access. Misuse can permanently brick a device.
@@ -373,18 +353,16 @@ These tools reach a limited privilege level (such as `system_server` UID `1000` 
 | [kaeru](https://github.com/R0rt1z2/kaeru) / [fenrir](https://github.com/R0rt1z2/fenrir) | MediaTek (`lk` / preloader) | `kaeru` spoofs unlock state / bypasses boot checks on supported MTK chains; `fenrir` was archived and deprecated in September 2026 |
 | [mtkclient](https://github.com/bkerler/mtkclient) | MediaTek BROM / preloader | Low-level BROM/EDL dump, flash, and bootloader unlock utility |
 
-</details><br>
+</details>
 
 ### Upstream porting resources
 
 <details>
 <summary>Click to show <strong>where to ask about porting</strong></summary>
 
-<br>
-
 Porting a temporary-root solution to a specific device is out of scope here. Use the relevant upstream project for development and device-specific help. These references explain why a generated profile is only a candidate: the [GhostLock App porting guide](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/README.md), the [Root My Galaxy payload notes](https://github.com/BuSung-dev/Root-My-Galaxy-Payloads), or the [ghostlock-oneplus README](https://github.com/JoinChang/ghostlock-oneplus).
 
-</details>
+</details><br>
 
 [Back to contents](#contents)
 
@@ -421,6 +399,8 @@ Temporary root does not replace recovery or flash a boot image. Device-specific 
 
 ## Research resources
 
+<details><summary>Click to show <strong>research references</strong></summary>
+
 Primary sources for temporary-root research. These document the exploits, offsets, and porting workflows. They are not root tools.
 
 | Resource | What it covers |
@@ -441,6 +421,8 @@ Primary sources for temporary-root research. These document the exploits, offset
 | [Xiaomi nezha CVE-2026-98260 port](https://github.com/quyicheng03-boop/CVE-2026-98260-nezha-android) | Target-specific `CVE-2026-98260` porting notes for Xiaomi `nezha` (`OS4.0.4.0`) |
 | [rootWithoutUnlockBootloaderList](https://github.com/lokey0905/rootWithoutUnlockBootloaderList/blob/main/README.en.md) | Community taxonomy of locked-bootloader root, GBL/ABL, and unlock bypass tools |
 | [CVE records](https://www.cve.org/) | CVE-2026-43284, CVE-2026-43499, CVE-2026-98260, CVE-2026-64560, CVE-2026-49881, CVE-2026-98937, CVE-2025-21479, CVE-2024-31317 |
+
+</details><br>
 
 [Back to contents](#contents)
 
