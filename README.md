@@ -13,22 +13,22 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/fynks/awesome-temporary-root?style=flat-square)](https://github.com/fynks/awesome-temporary-root/stargazers)
 
-<small> Curated compatibility index for DirtyFrag, GhostLock, POSIX CPU timer, Adreno GPU loaders, KernelSU late-load managers, and runtime modules. </small>
+<small>Curated loaders, devices, and modules for DirtyFrag, GhostLock & more.</small>
 
 <!-- web-app-link:start -->
+
 <a href="https://awesome-temporary-root.pages.dev" aria-label="Open the Awesome Temporary Root web app">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/public/images/web-app-card-dark.svg">
     <img src="docs/public/images/web-app-card-light.svg" alt="Open the web app. Search devices, modules and guides." width="260" height="72">
   </picture>
-</a><br>
+</a><br><br>
 
 <!-- web-app-link:end -->
 
 **[Supported devices](docs/devices/index.md)** · **[Tools and managers](#tools-and-managers)** · **[Modules and apps](docs/modules/index.md)** · **[Quick start](#quick-start)** · **[FAQ](#troubleshooting-and-faq)**
 
-</div>
-
+</div><br>
 <details><summary>👉 Click to show complete <strong>Table of Contents</strong></summary>
 
 ## Contents
