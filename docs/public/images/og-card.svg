@@ -16,8 +16,8 @@
   <g transform="translate(80 215) scale(1.5625)">
     <path d="M16 112V60C16 33.5 37.5 12 64 12s48 21.5 48 48v52q-12 10-24 0-12 10-24 0-12 10-24 0-12 10-24 0z" fill="#0f766e" mask="url(#og-card-cutouts)"/>
   </g>
-  <text x="330" y="285" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">Awesome Temporary Root</text>
-  <text x="330" y="350" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="26" fill="#94a3b8">Temporary-root hardware reports, kernel loaders, late-load modules,</text>
-  <text x="330" y="390" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="26" fill="#94a3b8">setup, and safety guidance for locked Android bootloaders.</text>
-  <text x="330" y="475" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#0f766e">awesome-temporary-root.pages.dev</text>
+  <text x="330" y="285" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">Awesome Temporary Root</text>
+  <text x="330" y="350" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="26" fill="#94a3b8">Temporary-root hardware reports, kernel loaders, late-load modules,</text>
+  <text x="330" y="390" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="26" fill="#94a3b8">setup, and safety guidance for locked Android bootloaders.</text>
+  <text x="330" y="475" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#0f766e">awesome-temporary-root.pages.dev</text>
 </svg>
