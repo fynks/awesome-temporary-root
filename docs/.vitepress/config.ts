@@ -15,8 +15,10 @@ const socialImagePath = '/images/og-card.png'
 
 const canonicalUrl = (page: string): string => {
   const path = page.replace(/\.(html|md)$/, '')
-  const cleanPath = path === 'index' || path.endsWith('/index') ? path.replace(/(?:^|\/)index$/, '') : path
-  return `${site.hostname}/${cleanPath}`
+  const isIndex = path === 'index' || path.endsWith('/index')
+  const cleanPath = isIndex ? path.replace(/(?:^|\/)index$/, '') : path
+  const url = `${site.hostname}/${cleanPath}`
+  return isIndex && cleanPath ? `${url}/` : url
 }
 
 const devicePages = [
