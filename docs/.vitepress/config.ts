@@ -27,11 +27,6 @@ const devicePages = [
   { text: 'Other Brands', link: '/devices/other-brands' },
 ] satisfies DefaultTheme.NavItem[]
 
-const deviceNavItems = [
-  { text: 'All Supported Devices', link: '/devices/' },
-  ...devicePages,
-] satisfies DefaultTheme.NavItem[]
-
 const deviceSidebarItems = [
   { text: 'All Brands and Statuses', link: '/devices/' },
   ...devicePages,
@@ -50,12 +45,16 @@ const guideSections = [
 
 const nav: DefaultTheme.NavItem[] = [
   { text: 'Home', link: '/' },
-  { text: 'Guide', link: '/guide' },
-  { text: 'Devices', items: deviceNavItems },
+  { text: 'Find Device', link: '/devices/' },
+  { text: 'Vulnerabilities', link: '/vulnerabilities' },
   { text: 'Tools and Managers', link: '/guide#tools-and-managers' },
   { text: 'Modules and Apps', link: '/modules/' },
-  { text: 'Quick Start', link: '/guide#quick-start' },
-  { text: 'FAQ', link: '/guide#troubleshooting-and-faq' },
+  { text: 'Guide', items: [
+    { text: 'Complete Guide', link: '/guide' },
+    { text: 'Quick Start', link: '/guide#quick-start' },
+    { text: 'Research', link: '/guide#research-resources' },
+    { text: 'FAQ and Recovery', link: '/guide#troubleshooting-and-faq' },
+  ] },
 ]
 
 const sidebar: DefaultTheme.Sidebar = [
@@ -64,6 +63,7 @@ const sidebar: DefaultTheme.Sidebar = [
     items: [
       { text: 'Home', link: '/' },
       { text: 'Complete Guide', link: '/guide' },
+      { text: 'Vulnerabilities', link: '/vulnerabilities' },
       { text: 'Modules and Apps', link: '/modules/' },
     ],
   },

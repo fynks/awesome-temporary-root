@@ -10,7 +10,8 @@ VitePress 2 documentation site and GitHub reference for temporary Android root o
 - `docs/guide.md`: Generated from `README.md` by `scripts/sync-readme.mjs` (do not edit manually; content inside `<!-- web-app-link:start -->` ... `<!-- web-app-link:end -->` is stripped).
 - `docs/devices/*.md`: Uncollapsed brand device tables and status definitions.
 - `docs/modules/index.md`: Uncollapsed module and app compatibility tables.
-- `docs/index.md` and `docs/.vitepress/`: Home page, navigation, PWA, and `llms.txt` config.
+- `docs/index.md` and `docs/.vitepress/`: Home page, navigation, PWA, and `llms.txt` config. The device and module explorers derive their indexes at build time from the Markdown tables; do not maintain a separate database.
+- `docs/vulnerabilities.md`: Concise methods and research evidence, linked from the canonical guide.
 
 ## Commands
 
@@ -18,6 +19,7 @@ VitePress 2 documentation site and GitHub reference for temporary Android root o
 - `bun run dev`: Sync guide and start VitePress dev server.
 - `bun run check`: Sync guide and run Bun's built-in type checker.
 - `bun run build`: Sync guide and build static site into `dist/`.
+- `bun run test:indexes`: Check index coverage and search filters against the Markdown source tables.
 - All scripts run under Bun, including the VitePress CLI and the sync script.
 
 ## Content Rules

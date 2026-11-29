@@ -9,21 +9,13 @@ Realme devices in this index use dedicated GhostLock ports or DirtyFrag loaders 
 
 ## Status definitions
 
-| Status | Meaning |
-| --- | --- |
-| <kbd>Maintainer Verified</kbd> | Hardware result directly confirmed by a repository maintainer with a linked report. |
-| <kbd>User Reported</kbd> | Community hardware report with linked evidence, not independently verified by a maintainer. |
-| <kbd>Tested</kbd> | Hardware run documented by the upstream loader project on this exact target. |
-| <kbd>Experimental</kbd> | Partial, shell-only, or unstable result. |
-| <kbd>Upstream profile</kbd> | Device kernel profile shipped upstream with no documented hardware run yet. |
-| <kbd>Unverified candidate</kbd> | Matching kernel profile exists, but this model is unconfirmed on hardware. |
-| <kbd>Not supported</kbd> | Hardware run on this exact build reported no root; the loader refused the target or reported the kernel patched. |
+Status labels describe the evidence, not a guarantee. See [status definitions](./index.md#status-definitions).
 
 ## Supported builds
 
 | Device / status | Model | Build or kernel / loader |
 | --- | --- | --- |
-| Realme RMX6699<br><kbd>Tested</kbd> | RMX6699 (SM8750) | Android 17 / ColorOS 17, `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k`<br>Loader: [cve-2026-64560-rmx6699](https://github.com/totsiaw/cve-2026-64560-rmx6699) (`CVE-2026-64560` POSIX CPU timer UAF; upstream fix first appears in `6.6.147`) |
+| Realme RMX6699<br><kbd>Tested</kbd> | RMX6699 (SM8750) | Android 17 / realme UI 17, `RMX6699_17.0.0.111(CN01)`, `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` (4 KB)<br>Loader: [cve-2026-64560-rmx6699](https://github.com/totsiaw/cve-2026-64560-rmx6699) (`CVE-2026-64560`; Shizuku shell required, KernelSU components not bundled; race can panic; upstream fix in `6.6.147`) |
 | Realme GT Neo<br><kbd>Experimental</kbd> | RMX3031 (MT6893) | `4.14.186+`<br>Loader: [ghostlock-RMX3031](https://github.com/rubnet/ghostlock-RMX3031) (stage-1 GhostLock port for the MediaTek 4.14 kernel) |
 | Realme GT 7T<br><kbd>Tested</kbd> | RMX5085 | `RE6090L1`, `6.6.118-android15-8`<br>Loader: [ghostlock-rmx5085](https://github.com/Nixbones/ghostlock-rmx5085); manager ReSukiSU |
 | Realme Note 50<br><kbd>User Reported</kbd><br>[Source](https://www.reddit.com/r/Magisk/comments/1xu5qqg/success_i_have_my_realme_note_50_rmx3834export/) | RMX3834export / RE5C9F | Android 15; fingerprint `realme/RMX3834/RE5C9F:15/AP3A.240905.015.A2/T.R4T2.1784276895:user/release-keys`; security patch `2026-07-01`; `5.15.189-android13-8-g746e08b68bca-ab1`<br>KernelSU LKM `v3.3.1 (32680-5)`; SELinux Enforcing; Seccomp Filter<br>Loader: DirtyFrag (CVE-2026-43284); loader app version unknown |

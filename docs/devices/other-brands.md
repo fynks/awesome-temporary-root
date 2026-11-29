@@ -11,12 +11,7 @@ Honor and Huawei share some kernel lines but not firmware or signing, so Honor p
 
 ## Status definitions
 
-| Status | Meaning |
-| --- | --- |
-| <kbd>Tested</kbd> | Hardware run documented by the upstream loader project on this exact target. |
-| <kbd>Experimental</kbd> | Partial, shell-only, or unstable result. |
-| <kbd>Upstream profile</kbd> | Device kernel profile shipped upstream with no documented hardware run yet. |
-| <kbd>Not supported</kbd> | Hardware run on this exact build reported no root. |
+Status labels describe the evidence, not a guarantee. See [status definitions](./index.md#status-definitions).
 
 ## Supported builds
 

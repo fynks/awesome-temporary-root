@@ -9,15 +9,7 @@ description: Temporary-root device reports, exact firmware builds, and KMI detai
 
 ## Status definitions
 
-| Status | Meaning |
-| --- | --- |
-| <kbd>Maintainer Verified</kbd> | Hardware result directly confirmed by a repository maintainer with a linked report. |
-| <kbd>User Reported</kbd> | Community hardware report with linked evidence, not independently verified by a maintainer. |
-| <kbd>Tested</kbd> | Hardware run documented by the upstream loader project on this exact target. |
-| <kbd>Experimental</kbd> | Partial, shell-only, or unstable result. |
-| <kbd>Upstream profile</kbd> | Device kernel profile shipped upstream with no documented hardware run yet. |
-| <kbd>Unverified candidate</kbd> | Matching kernel profile exists, but this model is unconfirmed on hardware. |
-| <kbd>Not supported</kbd> | Hardware run on this exact build reported no root; the loader refused the target or reported the kernel patched. |
+Status labels describe the evidence, not a guarantee. See [status definitions](./index.md#status-definitions).
 
 ## Supported builds
 
@@ -26,6 +18,7 @@ description: Temporary-root device reports, exact firmware builds, and KMI detai
 | Pixel 11, 11 Pro, 11 Pro XL<br><kbd>Tested</kbd> | `CD1A.260618.001.C2` | `android16-6.12` |
 | Pixel 11 Pro Fold<br><kbd>Tested</kbd> | `CD1A.260618.001.C3` | `android16-6.12` |
 | Pixel 10, 10 Pro, 10 Pro Fold<br><kbd>Tested</kbd> | `CP2A.260705.006` | `android15-6.6` |
+| Pixel 10 Pro (CVE-2026-64560 research)<br><kbd>Experimental</kbd> | `blazer`, `CP2A.260705.006`, `6.6.118-android15-8-g53e6e091166e-ab15266607-4k` (4 KB)<br>[NebuSec PoC](https://github.com/NebuSec/CyberMeowfia/tree/main/security-research/Ndays/Android-CVE-2026-64560) reports a root shell with SELinux disabled; not a KernelSU loader. | `android15-6.6` |
 | Pixel 10 (LSPromise)<br><kbd>Tested</kbd> | Android 17 initial release (pre-`2026-09-01` SPL)<br>Loader: [LSPromise](https://github.com/LSPosed/LSPromise) (`CVE-2026-49881` + DirtyFrag `CVE-2026-43284`); KernelSU | `android15-6.6` / `android16-6.12` |
 | Pixel 10 Pro (TimerRoot)<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/26) | `blazer`, global; Android 17, November 2026 SPL, 4 KB pages; reporter gave no build or `uname -r` (upstream November profile: `CP4A.261105.040.A1`, `6.12.81-android16-6-g4a1a020d156e-ab16388316-4k`, QEMU-only)<br>Loader: [TimerRoot](https://github.com/MVN123123123123123/TimerRoot) `0.40` beta; KernelSU-Next `33355-5` | `android16-6.12` (upstream) |
 | Pixel 10 Pro XL<br><kbd>Tested</kbd> | `CP2A.260705.006`, `CP2A.260805.005` | `android15-6.6` |

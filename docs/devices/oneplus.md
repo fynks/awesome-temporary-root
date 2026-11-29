@@ -9,20 +9,14 @@ description: Temporary-root device reports, exact firmware builds, and compatibi
 
 ## Status definitions
 
-| Status | Meaning |
-| --- | --- |
-| <kbd>Maintainer Verified</kbd> | Hardware result directly confirmed by a repository maintainer with a linked report. |
-| <kbd>User Reported</kbd> | Community hardware report with linked evidence, not independently verified by a maintainer. |
-| <kbd>Tested</kbd> | Hardware run documented by the upstream loader project on this exact target. |
-| <kbd>Experimental</kbd> | Partial, shell-only, or unstable result. |
-| <kbd>Upstream profile</kbd> | Device kernel profile shipped upstream with no documented hardware run yet. |
-| <kbd>Unverified candidate</kbd> | Matching kernel profile exists, but this model is unconfirmed on hardware. |
-| <kbd>Not supported</kbd> | Hardware run on this exact build reported no root; the loader refused the target or reported the kernel patched. |
+Status labels describe the evidence, not a guarantee. See [status definitions](./index.md#status-definitions).
 
 ## Supported builds
 
 | Device / status | Model | Build or kernel / loader |
 | --- | --- | --- |
+| OnePlus Ace 5 (Shark-en)<br><kbd>Tested</kbd> | PKG110 | ColorOS `PKG110_17.0.0.105`, `6.1.157-android14-11-o-g7cdd565ce1ed`<br>Loader: [Shark-en 2.5.7](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.7); upstream reports three cold-boot runs with KernelSU 3.3.1 and Wireless ADB. |
+| OnePlus 13R (Shark-en)<br><kbd>Tested</kbd> | CPH2691 | ColorOS `CPH2691_17.0.0.105`, `6.1.157-android14-11-o-gaf313efe1149`<br>Loader: [Shark-en 2.5.7](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.7); upstream reports three cold-boot runs with KernelSU 3.3.1. |
 | OnePlus 16, 15, 15T, Ace 6T / Ace 6 / Ace 5 Pro, Ace 7 / Ace 7 Pro, Ace 6 Ultra, Pad 2 Pro / 3 Pro<br><kbd>Tested</kbd> | PYB110, PLK110, PLZ110, PLR110, PLQ110, PKR110, PYF110, PMS110, PMB110, OPD2413, OPD2513 | ColorOS 16 / 17 builds on `6.6.118`, `6.12.38`, `6.12.58`, `6.12.69`, and `6.18.21` chains<br>Loader: [Shark-Moto](https://github.com/CYB3R0ID694/Shark-Moto) (`CVE-2026-98260` one-tap app; manager switching across KernelSU, KernelSU-Next, BakaSU, SukiSU Ultra, and FinaSU) |
 | OnePlus Ace 6T<br><kbd>Tested</kbd> | PLR110 | `6.12.38-android16-5-g8c67d4274c0a-ab14275539-4k` (ColorOS 16.0.2.403), `6.12.38-android16-5-g844001fb8721-ab14552068-4k` (16.0.8.301)<br>Loader: ghostlock-oneplus |
 | OnePlus 15<br><kbd>Tested</kbd> | CPH2745, CPH2747, CPH2749 | `6.12.23-android16-5-gb2a876903b49-ab14541642-4k` (16.0.9.400)<br>Loader: ghostlock-oneplus |
@@ -31,6 +25,7 @@ description: Temporary-root device reports, exact firmware builds, and compatibi
 | OnePlus 13<br><kbd>Tested</kbd> | IN2060 | `6.6.89-android15-8-gf4dc45704e54-abogki446052083-4k` (16.0.2.403)<br>Loader: ghostlock-oneplus |
 | OnePlus 13<br><kbd>Tested</kbd> | IN2060 | `6.6.89-android15-8-g97a9aaefab9a-ab14519050-4k`, `6.6.30-android15-8-g013ec21bba94-abogki383916444-4k`, `6.6.118-android15-8-g93e223c276e7-abogki500782043-4k`<br>Loader: [Anchor](https://github.com/byemaxx/ghostlock-anchor) |
 | OnePlus Pad 3<br><kbd>Tested</kbd> | OPD2415 | `OPD2415_16.0.9.400(EX01)`, `6.6.118-android15-8-g2e6b9c3812c5-ab15114928-4k`<br>Loader: [Root My Device (tqmane)](https://github.com/tqmane/Root-My-Device) |
+| OnePlus Pad 3 (CVE-2026-64560)<br><kbd>Experimental</kbd> | OPD2415 / OP6190L1 | Android 16, `AP3A.240617.008`, SPL `2026-09`, `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` (4 KB; KMI `android15-6.6`)<br>Loader: [opd2415-6.6.118-cve-2026-64560-ksu](https://github.com/youssefnoser/opd2415-6.6.118-cve-2026-64560-ksu) reports KernelSU late-load on locked hardware; race can freeze or panic. Match this exact target. |
 
 Additional ColorOS tooling:
 
