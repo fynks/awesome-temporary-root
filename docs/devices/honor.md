@@ -9,15 +9,7 @@ Honor devices use single-build loaders such as [ANB Root](https://github.com/Chu
 
 ## Status definitions
 
-| Status | Meaning |
-| --- | --- |
-| <kbd>Maintainer Verified</kbd> | Hardware result directly confirmed by a repository maintainer with a linked report. |
-| <kbd>User Reported</kbd> | Community hardware report with linked evidence, not independently verified by a maintainer. |
-| <kbd>Tested</kbd> | Hardware run documented by the upstream loader project on this exact target. |
-| <kbd>Experimental</kbd> | Partial, shell-only, or unstable result. |
-| <kbd>Upstream profile</kbd> | Device kernel profile shipped upstream with no documented hardware run yet. |
-| <kbd>Unverified candidate</kbd> | Matching kernel profile exists, but this model is unconfirmed on hardware. |
-| <kbd>Not supported</kbd> | Hardware run on this exact build reported no root; the loader refused the target or reported the kernel patched. |
+Status labels describe the evidence, not a guarantee. See [status definitions](./index.md#status-definitions).
 
 ## Supported builds
 

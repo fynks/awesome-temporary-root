@@ -5,21 +5,13 @@ description: Temporary-root device reports, exact kernel releases, and compatibi
 
 # vivo and iQOO
 
-[RootMyVivo](https://github.com/zenyxx-xd/RootMyVivo) matches the full kernel release from its [catalog](https://github.com/zenyxx-xd/RootMyVivo-Payloads/blob/main/catalog/devices.json). Upstream documents vulnerable GhostLock ranges below `6.6.140` and `6.1.145`. These are loader limits, not universal CVE patch floors. Match the exact catalog entry. The stable 1.4.3 release can also use DirtyFrag when no GhostLock payload applies; `1.5.0-beta24` (2026-11-23) is newer but is a prerelease. The catalog's device list now contains only iQOO Neo 10 (`V2425A`), with both of its builds marked `off`. Surviving build rows are `off` or orphaned, and the frozen `support/targets-vivo.json` still lists Adreno profiles even though the app does not run those binaries.
+[RootMyVivo](https://github.com/zenyxx-xd/RootMyVivo) matches the full kernel release from its [catalog](https://github.com/zenyxx-xd/RootMyVivo-Payloads/blob/main/catalog/devices.json). Upstream documents vulnerable GhostLock ranges below `6.6.140` and `6.1.145`. These are loader limits, not universal CVE patch floors. Match the exact catalog entry. Stable [1.5.4](https://github.com/zenyxx-xd/RootMyVivo/releases/tag/1.5.4) also uses DirtyFrag where supported; it corrects the app’s 5.10 and 6.12 cutoffs. These are app limits, not proof of support on every device. The catalog's device list now contains only iQOO Neo 10 (`V2425A`), with both of its builds marked `off`. Surviving build rows are `off` or orphaned, and the frozen `support/targets-vivo.json` still lists Adreno profiles even though the app does not run those binaries.
 
 For vivo and iQOO kernels carrying `vr.ko` tracepoint hooks, [DirtyFalg-vr](https://github.com/DONGDERS/DirtyFalg-vr) forks DirtyFrag (`CVE-2026-43284`) with BTF and boot/OTA `libvrext.so` offset extraction to disarm `__tracepoint_sys_exit` before late-loading KernelSU. [yuehong-privilege-assistant](https://github.com/qq2070006042-create/yuehong-privilege-assistant) provides an alternative Shizuku/Stellar/OTG workflow.
 
 ## Status definitions
 
-| Status | Meaning |
-| --- | --- |
-| <kbd>Maintainer Verified</kbd> | Hardware result directly confirmed by a repository maintainer with a linked report. |
-| <kbd>User Reported</kbd> | Community hardware report with linked evidence, not independently verified by a maintainer. |
-| <kbd>Tested</kbd> | Hardware run documented by the upstream loader project on this exact target. |
-| <kbd>Experimental</kbd> | Partial, shell-only, or unstable result. |
-| <kbd>Upstream profile</kbd> | Device kernel profile shipped upstream with no documented hardware run yet. |
-| <kbd>Unverified candidate</kbd> | Matching kernel profile exists, but this model is unconfirmed on hardware. |
-| <kbd>Not supported</kbd> | Hardware run on this exact build reported no root; the loader refused the target or reported the kernel patched. |
+Status labels describe the evidence, not a guarantee. See [status definitions](./index.md#status-definitions).
 
 ## Supported builds
 
@@ -62,7 +54,7 @@ Upstream references: [RootMyVivo catalog](https://github.com/zenyxx-xd/RootMyViv
 - [ghostlock-oneplus](https://github.com/JoinChang/ghostlock-oneplus) also lists extracted offsets awaiting a device run for vivo X200 Ultra (`V2454A`, `6.6.89`), vivo X Fold3 Pro (`PD2337`, `6.1.124`), and vivo T4 (`6.1.145`), and marks iQOO Neo 10 CN, iQOO Z9 5G, and iQOO 12 as stack-layout incompatible for its chain.
 - Kernel `6.1.145-android14-11-g74d1702dab4d-ab14669069` is claimed for different devices: GhostLock App assigns it to vivo T4 and iQOO 12, ghostlock-oneplus lists vivo T4 on `6.1.145` as awaiting a device run, and RootMyVivo's frozen file assigns it to iQOO Z10 India (`I2407`) with the entry disabled because the futex waiter lands in the zeroed fd_set. A shared kernel string is not a cross-model confirmation.
 - RootMyVivo's frozen file lists vivo X200s only by market name on the X200 b57 kernel. GhostLock-X200 reports the same kernel SHA-256, but no X200s hardware run and no `PD`/`V` model code were confirmed, so the X200 row does not cover it.
-- The `1.5.0-beta*` prereleases (from beta1, 2026-11-21) sync DirtyFrag 1.18 and use DirtyFrag floors `5.10.245` and `6.12.57`, down from `5.10.255` / `6.12.87` in stable 1.4.3; `5.15.197`, `6.6.127`, and `6.18.29` are unchanged. All 1.5.0 releases are prereleases; 1.4.3 remains the latest stable APK.
+- The `1.5.0-beta*` prereleases (from beta1, 2026-11-21) sync DirtyFrag 1.18 and use DirtyFrag floors `5.10.245` and `6.12.57`, down from `5.10.255` / `6.12.87` in stable 1.4.3; `5.15.197`, `6.6.127`, and `6.18.29` are unchanged. Stable 1.5.0 and later supersede these prereleases. Version 1.5.4 changes the 5.10 cutoff to 5.10.255 and identifies 6.12.58 as the first unsupported build for this implementation; it does not establish new hardware results.
 - [DirtyFalg-vr](https://github.com/DONGDERS/DirtyFalg-vr) disarms vivo `vr.ko` tracepoint hooks (`__tracepoint_sys_exit->funcs`) via BTF auto-resolve, manual offsets, or its Rust `libvrext.so` parser on stock images, aborting (`W1c FAILED`) on mismatches. It ships 8 GKI LKMs (`android12-5.10` to `android17-6.18`), logs `fsync`'d `/dev/kmsg`, and needs no Shizuku. v1.16-vr.2 (2026-11-20) finds SukiSU Nova's renamed bundled `ksud` by ELF signature; method and coverage are unchanged.
 - [yuehong-privilege-assistant](https://github.com/qq2070006042-create/yuehong-privilege-assistant) (`v1.6.7`, Android 10+, arm64) integrates Stellar wireless debugging, `DirtyFalg-vr` (`CVE-2026-43284` + vivo VR), GhostLock, GhostKey (`CVE-2026-98260`), and a vivo/iQOO wired OTG mode in one launcher.
 - The vivo X300 (`PD2509A`, `PD2509_A_17.1.12.8.W10.V000L1`, `6.12.58-android16-6-gdd6fd5c98918-abogki543627742-4k`, OriginOS 7) [reported failure](https://github.com/fynks/awesome-temporary-root/issues/29) with Shark v2.5-en.7: `Exploit exit = -1` and no manager loaded. The shared `6.12.58` chain is not a confirmed target for this build.

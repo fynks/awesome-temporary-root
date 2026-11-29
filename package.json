@@ -12,7 +12,9 @@
     "dev": "bun scripts/sync-readme.mjs && bunx vitepress dev docs --host 0.0.0.0",
     "build": "bun scripts/sync-readme.mjs && bunx vitepress build docs",
     "preview": "bunx vitepress preview docs --host 0.0.0.0",
-    "check": "bun scripts/sync-readme.mjs && bun check"
+    "check": "bun scripts/sync-readme.mjs && bun check",
+    "test:indexes": "bun scripts/test-indexes.mjs",
+    "test:build": "bun scripts/test-build.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

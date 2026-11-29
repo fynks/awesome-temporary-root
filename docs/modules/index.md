@@ -9,6 +9,8 @@ Temporary root can run modules that mount files or hook apps after Android start
 
 Late-loaded KernelSU has no `init.rc` injection, module `preinit`, `post-fs-data` event, safe-mode detection, or boot-log capture. `late-load.d`, `post-mount.d`, `service.d`, and `boot-completed.d` scripts still run. Samsung DEFEX and KDP can block modules that work on other devices.
 
+<ModuleExplorer />
+
 ## Status labels
 
 | Status | Meaning |
@@ -22,6 +24,10 @@ Late-loaded KernelSU has no `init.rc` injection, module `preinit`, `post-fs-data
 Entries are User Reported unless marked Maintainer Verified.
 
 ## Module list
+
+<details>
+<summary>View complete module list table</summary>
+
 
 | Name | Category | Status | Notes |
 | --- | --- | --- | --- |
@@ -95,7 +101,13 @@ Entries are User Reported unless marked Maintainer Verified.
 | [Crond4Android](https://github.com/powerAn2020/crond4android) | Utilities | Needs testing | |
 | [pm-install-from-anywhere](https://github.com/1ndevelopment/pm-install-from-anywhere) | Utilities | Needs testing | |
 
+</details>
+
 ## App list
+
+<details>
+<summary>View complete app list table</summary>
+
 
 | Name | Category | Status | Notes |
 | --- | --- | --- | --- |
@@ -185,6 +197,8 @@ Entries are User Reported unless marked Maintainer Verified.
 | [WAPlusXposed](https://github.com/RevealedSoulEven/WAPlusXposed) | Other | Working | |
 | [YouTube ReVanced](https://github.com/Zy0x/YouTube-Revanced/) | Other | Working | Check reports before updating. |
 | [YouTubeAdAway](https://github.com/wanam/YouTubeAdAway) | Other | Working | Source repository is archived; the [Xposed-Modules-Repo listing](https://github.com/Xposed-Modules-Repo/ma.wanam.youtubeadaway) still serves releases. |
+
+</details>
 
 ## Not recommended
 

@@ -3,11 +3,13 @@ title: Supported Devices
 description: Overview of temporary-root hardware reports, status definitions, and upstream support tables by brand.
 ---
 
-# Supported Devices
+# Find a Device
 
 Status shows who reported the result and what happened. A generated profile is not a confirmed target. Check the loader's live table before running. A newer release does not inherit an older result.
 
 Match the full kernel release your phone reports (`uname -r`). Two phones on the same Android release can differ in kernel build, page size, and vendor hardening, so a partial match is not enough. If a kernel or tool version is missing, treat it as unknown.
+
+<DeviceExplorer />
 
 ## Status definitions
 
