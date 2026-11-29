@@ -74,122 +74,6 @@ input:disabled,
   }
 }
 
-/* Home intro block */
-.atr-home-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 0.5rem 0 1.25rem;
-  border-bottom: 1px solid var(--vp-c-divider);
-  margin-bottom: 1.5rem;
-}
-
-.atr-home-copy {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.atr-home-copy h1 {
-  margin-top: 0;
-}
-
-.atr-home-lead {
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--vp-c-text-2);
-  margin: 0.75rem 0 1.25rem;
-}
-
-.atr-home-emblem {
-  flex: 0 0 auto;
-}
-
-.atr-home-emblem img {
-  display: block;
-  width: 88px;
-  height: 88px;
-}
-
-.atr-home-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.vp-doc a.atr-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0.5rem 1.125rem;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 0.9375rem;
-  text-decoration: none;
-  border: 1px solid transparent;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.vp-doc a.atr-btn-primary {
-  background-color: var(--vp-c-brand-1);
-  color: #ffffff;
-  border-color: var(--vp-c-brand-1);
-}
-
-.vp-doc a.atr-btn-primary:hover {
-  background-color: var(--vp-c-brand-2);
-  border-color: var(--vp-c-brand-2);
-  color: #ffffff;
-}
-
-.vp-doc a.atr-btn-primary:active {
-  background-color: var(--vp-c-brand-3);
-  border-color: var(--vp-c-brand-3);
-}
-
-.dark .vp-doc a.atr-btn-primary,
-.dark .vp-doc a.atr-btn-primary:hover,
-.dark .vp-doc a.atr-btn-primary:active {
-  color: var(--vp-c-bg);
-}
-
-.vp-doc a.atr-btn-secondary {
-  background-color: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-1);
-  border-color: var(--vp-c-border);
-}
-
-.vp-doc a.atr-btn-secondary:hover {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-}
-
-.vp-doc a.atr-btn-secondary:active {
-  background-color: var(--vp-c-divider);
-}
-
-@media (max-width: 640px) {
-  .atr-home-header {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-
-  .atr-home-emblem img {
-    width: 64px;
-    height: 64px;
-  }
-
-  .atr-home-actions {
-    width: 100%;
-  }
-
-  .vp-doc a.atr-btn {
-    flex: 1 1 100%;
-  }
-}
-
 /* Hardware status keycaps (<kbd>) */
 .vp-doc kbd {
   display: inline-block;
@@ -290,4 +174,17 @@ input:disabled,
 
 .module-warning { grid-column: 1 / -1; color: var(--vp-c-text-2); font-size: 13px; }
 
-.VPDoc:not(.has-sidebar) .content-container { max-width: 1100px; }
+/* Override the default theme's desktop content cap on the home page only. */
+@media (min-width: 60rem) {
+  .atr-home-page .VPDoc:not(.has-sidebar) .container {
+    max-width: 78rem;
+  }
+
+  .atr-home-page .VPDoc:not(.has-sidebar) .content {
+    max-width: none;
+  }
+
+  .atr-home-page .VPDoc:not(.has-sidebar) .content-container {
+    max-width: none;
+  }
+}

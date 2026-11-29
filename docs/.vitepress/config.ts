@@ -77,6 +77,9 @@ export default withPwa(
     title: site.title,
     description: site.description,
     cleanUrls: true,
+    // The offline service worker already caches the site; avoid additional
+    // viewport-driven requests for every visible sidebar and brand link.
+    router: { prefetchLinks: false },
     outDir: resolve(import.meta.dirname, '../../dist'),
     sitemap: {
       hostname: site.hostname,

@@ -20,6 +20,7 @@ VitePress 2 documentation site and GitHub reference for temporary Android root o
 - `bun run check`: Sync guide and run Bun's built-in type checker.
 - `bun run build`: Sync guide and build static site into `dist/`.
 - `bun run test:indexes`: Check index coverage and search filters against the Markdown source tables.
+- `bun run test:build`: After building, check home preloads, server-rendered explorers, and offline precache entries.
 - All scripts run under Bun, including the VitePress CLI and the sync script.
 
 ## Content Rules
