@@ -39,7 +39,6 @@ Entries are User Reported unless marked Maintainer Verified. Special-attention m
 | [NeoZygisk](https://github.com/JingMatrix/NeoZygisk) | Zygisk | Working | Maintainer Verified. |
 | [NyaZygisk v2.6](https://github.com/HSSkyBoy/NyaZygisk) | Zygisk | Working | [User report](https://github.com/fynks/awesome-temporary-root/issues/36) on Redmi Note 14 4G (tanzanite); Zygisk injection verified, including after 16 full reboots with root reacquired each time. |
 | [OnyxZygisk](https://github.com/OnyxZygisk/OnyxZygisk) | Zygisk | Device-dependent | |
-| OxyxZygisk | Zygisk | Device-dependent | Possibly a variant of OnyxZygisk; no separate public repository was verified during the latest link check. |
 | [ReZygisk](https://github.com/PerformanC/ReZygisk) | Zygisk | Device-dependent | |
 | [ZNNext](https://github.com/VeryBaaad/ZNNext) | Zygisk | Working | |
 | [Zygisk Assistant](https://github.com/snake-4/Zygisk-Assistant) | Zygisk | Working | |
