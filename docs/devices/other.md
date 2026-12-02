@@ -36,6 +36,16 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 
 Upstream references: [Fire Max 11 tested builds](https://xdaforums.com/t/temp-root-fire-max-11-2023-sunstone.4798590/), [Fire TV Stick 4K 2nd-gen tested builds](https://xdaforums.com/t/temp-root-fire-tv-stick-4k-2nd-gen-series-karat-mantra.4798627/), [GhostLock 4.14 kara builds](https://xdaforums.com/t/temp-root-fire-tv-stick-4k-max-1st-gen-kara.4801361/), [GhostLock 4.4 sheldon builds](https://xdaforums.com/t/temp-root-downgrade-fire-tv-stick-lite-3rd-gen-sheldon-sheldonp.4800976/), [GhostLock 4.4 mantis builds](https://xdaforums.com/t/temp-root-downgrade-fire-tv-stick-4k-1st-gen-mantis.4808520/), [GhostLock 5.15 TCL profiles](https://github.com/R0rt1z2/GhostLock/tree/5.15), [NVIDIA Shield validated target](https://github.com/cyberbalsa/GhostLock-NVIDIA-Shield-9.2.4#validated-target), [Root My Device targets](https://github.com/WitAqua-tools/Root-My-Device-Payloads/releases/latest/download/targets-v2.json), [Rokid RV101 research and firmware diff](https://github.com/zero2005x/rokid-rv101-research).
 
+### Upstream kernel profiles
+
+[GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) ships these `uname -r` profiles. They are candidates until a hardware run is reported here. Run the app's vulnerability check and stop if it fails.
+
+| Device | Kernel (`uname -r`) |
+| --- | --- |
+| MEIZU 20 Pro | `5.15.41-android13-8-g8dc4c75ab7d8-ab1673212412` (Shizuku recommended) |
+| MEIZU 21 Note | `5.15.119-android13-8-g6ff5097ee32a-ab1764665171` |
+| MEIZU 21 / MEIZU 21 Pro | `6.1.25-android14-11-maybe-dirty` |
+
 ## Compatibility notes
 
 - The two Fire TV one-tap entries above are single-build tools. `make-it-root` states it was tested on exactly one model (`sheldonp` / AFTSSS / Fire OS 7.7.1.7), and the Fire TV Stick 2 tool refuses any build other than the two `288.6.8.8` releases because its offsets are fixed.

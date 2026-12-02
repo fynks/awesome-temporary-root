@@ -18,6 +18,7 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | Device / status | Model | Kernel / loader |
 | --- | --- | --- |
 | vivo X200 Ultra<br><kbd>Tested</kbd> | V2454A / PD2454 | `PD2454_A_17.2.13.3.W10` / `17.2.12.0` / `17.2.11.5`, `6.6.127-android15-8-gd489d4ad2a70-abogki567717946-4k`<br>Loaders: [cve-2026-98260-vivo-x200-ultra-temproot](https://github.com/aoxzh/cve-2026-98260-vivo-x200-ultra-temproot) and [InfinityLock](https://github.com/kailashrs/infinitylock-app) (`CVE-2026-98260` -> KernelSU LKM; firmware and kernel must match as a pair) |
+| vivo X300 Pro (Shark-en)<br><kbd>Tested</kbd> | PD2502 / V2502A (MT6993) | `PD2502_A_17.1.13.6.W10` (OriginOS 7 / Android 17, SPL `2026-10-01`), `6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k` (KMI `android16-6.12`, 4 KB pages)<br>Loader: [Shark-en 2.5.16](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.16) (`CVE-2026-98260` `v2502` chain, KernelSU-Next LKM); upstream reports 3/3 cold-boot runs on 2026-12-02. |
 | iQOO Neo9<br><kbd>Tested</kbd> | PD2338 | GhostLock (futex PI) chain<br>Loader: [iqoo-neo9-ghostlock-pc](https://github.com/AuroraMythweaver/iqoo-neo9-ghostlock-pc) (PC-side ADB driver plus payload pack) |
 | iQOO Z6<br><kbd>Tested</kbd> | V2220A / SM7325 | Android 14, `5.4.281-qgki`<br>Loader: [iqoo-z6-temp-root](https://github.com/bxffhss/iqoo-z6-temp-root) (GhostLock opens the kernel window, then a self-built external KernelSU `.ko`; Zygisk and LSPosed verified) |
 | iQOO Neo7 Racing<br><kbd>Tested</kbd> | PD2232 / V2232A | Adreno `CVE-2025-21479` on SM8475 GKI `5.10` (vendor patch `2025-03-05`)<br>Loader: [cve-2025-21479_iqooneo7speed](https://github.com/longg66/cve-2025-21479_iqooneo7speed) (KernelSU / ReSukiSU late-load persistence) |
@@ -35,6 +36,15 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | iQOO Neo9S Pro<br><kbd>User Reported</kbd> <kbd>Not supported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/53) | PD2339 | `PD2339_A_14.0.16.2.W10.V000L1` (Android 14 / OriginOS 4.1, SPL `2024-09-01`), `6.1.57-android14-11-maybe-dirty` (4 KB pages)<br>Loader: [KSuRoot](https://github.com/hmascs/KSuRoot) 4.1.2 (412, archived); KernelSU late-load; `CVE-2026-43499` GhostLock universal payload built from `boot.img`; three runs panicked, no root |
 
 Upstream references: [RootMyVivo catalog](https://github.com/zenyxx-xd/RootMyVivo-Payloads/blob/main/catalog/devices.json), [DirtyFalg-vr](https://github.com/DONGDERS/DirtyFalg-vr), [Shark (kpgc10kai fork)](https://github.com/kpgc10kai/Shark), [Shark Releases](https://github.com/Yunnijian/Shark-Releases), [yuehong-privilege-assistant](https://github.com/qq2070006042-create/yuehong-privilege-assistant), [iQOO Z9 / vivo T3 port](https://github.com/ankitrawatgit/iQOO-Z9_5G-vivo-T3_5G-Root-GhostLock), [vivo X200 device notes](https://github.com/xiaohj233/ghostlock-x200-root#支持的设备), [vivo/iQOO 6.6.127 CVE-2026-98260 research notes](https://github.com/janewas/cve-2026-98260-vivo-gki-research).
+
+### Upstream kernel profiles
+
+[GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) ships these `uname -r` profiles. They are candidates until a hardware run is reported here. Run the app's vulnerability check and stop if it fails.
+
+| Device | Kernel (`uname -r`) |
+| --- | --- |
+| vivo X200 Pro | `6.6.30-android15-8-g24ffe62b0a0e-abogki387229724-4k` (Shizuku recommended) |
+| iQOO 13 (V2408A / PD2408) | `6.6.89-android15-8-g6bf8136549d7-abogki463261049-4k` |
 
 ## Compatibility notes
 

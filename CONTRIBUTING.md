@@ -42,6 +42,8 @@ Use "not supplied" or "unknown" for missing information. Never guess a kernel, b
 - Tested, Experimental, and module outcome labels describe the result, not who verified it. An upstream maintainer's test is not automatically a test by this repository's maintainer.
 - Module/app statuses use the text labels Working, Occasional issues, Device-dependent, Not recommended, and Needs testing. Keep status separate from provenance. Community entries remain User Reported.
 - Profiles, generated offsets, shared kernel strings, and model aliases are candidates until a hardware result supports them.
+- Disabled upstream entries (for example RootMyVivo catalog entries with `status: off`), QEMU or emulator runs, and vulnerability-check results are not support claims.
+- Keep separate rows for separate loaders or firmware builds when their evidence differs. Use `Unknown` or `Not supplied` for missing build, model, kernel or page-size data rather than inferring it.
 
 Do not self-assign Maintainer Verified. Keep disputes and missing evidence visible until a maintainer reviews them.
 
@@ -50,7 +52,7 @@ Do not self-assign Maintainer Verified. Keep disputes and missing evidence visib
 1. Keep changes focused and cite primary sources: upstream README/support data, release notes, CVE records, or a linked hardware report. Include the date checked when updating live information.
 2. Edit `README.md` for guide content, `docs/modules/index.md` for module and app tables, or `docs/devices/*.md` for brand device tables. Do not hand-edit `docs/guide.md`.
 3. Run `bun run sync:readme` and review the generated output. Use the Bun version in `.bun-version` and `package.json`. Run `bun run check` and `bun run build`.
-4. Check links, table columns, and status wording. Keep the generated guide in sync.
+4. Check links, table columns, and status wording. Keep the generated guide in sync. Run `bun run test:indexes`; the table parser reports the file and line of any malformed row, duplicate entry or invalid date.
 5. Explain what changed, link the evidence, and distinguish hardware verification from source-only checks.
 
 Do not submit exploit offsets for unsupported devices, requests to port a loader, bootloader-unlocking/boot-flashing instructions, paid services, or APK/firmware reuploads. Use official project release links.
