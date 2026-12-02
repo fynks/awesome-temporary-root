@@ -21,7 +21,7 @@ Late-loaded KernelSU has no `init.rc` injection, module `preinit`, `post-fs-data
 | Not recommended | Reported serious issues. Avoid on temporary root. |
 | Needs testing | Not enough reports yet. |
 
-Entries are User Reported unless marked Maintainer Verified.
+Entries are User Reported unless marked Maintainer Verified. Special-attention modules (the modded HyperOS launcher and the control-center and system-app mods that need Core Patch N) generally work on Xiaomi/Redmi devices but may cause compatibility issues on certain POCO devices. Install Core Patch N first.
 
 ## Module list
 
@@ -35,9 +35,11 @@ Entries are User Reported unless marked Maintainer Verified.
 | [Magic Mount-rs](https://github.com/Tools-cx-app/meta-magic_mount-rs) | Metamodules | Working | |
 | [Morphe Mount-Install Modules](https://github.com/MorpheApp/morphe-manager) | Metamodules | Working | Install path is chosen by the Morphe manager; keep a copy of the previous module set before switching mount modes. |
 | [OverlayFS Enhanced](https://github.com/RipperHybrid/meta-overlayfsx) | Metamodules | Working | |
+| [Hybrid Mount](https://github.com/Hybrid-Mount/meta-hybrid_mount) | Metamodules | Working | New. |
 | [NeoZygisk](https://github.com/JingMatrix/NeoZygisk) | Zygisk | Working | Maintainer Verified. |
 | [NyaZygisk v2.6](https://github.com/HSSkyBoy/NyaZygisk) | Zygisk | Working | [User report](https://github.com/fynks/awesome-temporary-root/issues/36) on Redmi Note 14 4G (tanzanite); Zygisk injection verified, including after 16 full reboots with root reacquired each time. |
 | [OnyxZygisk](https://github.com/OnyxZygisk/OnyxZygisk) | Zygisk | Device-dependent | |
+| OxyxZygisk | Zygisk | Device-dependent | Possibly a variant of OnyxZygisk; no separate public repository was verified during the latest link check. |
 | [ReZygisk](https://github.com/PerformanC/ReZygisk) | Zygisk | Device-dependent | |
 | [ZNNext](https://github.com/VeryBaaad/ZNNext) | Zygisk | Working | |
 | [Zygisk Assistant](https://github.com/snake-4/Zygisk-Assistant) | Zygisk | Working | |
@@ -48,7 +50,7 @@ Entries are User Reported unless marked Maintainer Verified.
 | [Spicy EX](https://github.com/amarinne/spicy-ex) | Xposed | Working | |
 | [NewHookVip](https://github.com/Xposed-Modules-Repo/top.hookvip.pro) | Xposed | Working | |
 | [Vector v2.2](https://github.com/JingMatrix/Vector) | Xposed | Device-dependent | May bootloop on some setups. |
-| [Vector-SR](https://github.com/byemaxx/Vector-SR) | Xposed | Device-dependent | Enabling via soft reboot may fully reboot some devices. |
+| [Vector-SR](https://github.com/byemaxx/Vector-SR) | Xposed | Working | Enabling via soft reboot may fully reboot some devices. |
 | [AlwaysStrong v1.0.6.1](https://gitlab.com/Evokerr/AlwaysStrong) | Hiding | Working | Bundles TEESimulator-RS and Play Integrity Fork. [User report](https://github.com/fynks/awesome-temporary-root/issues/40) on Redmi Note 14 Pro 5G (malachite); activated from KernelSU after a soft reboot and kept working through repeated soft and hard reboots with root reacquired each time. |
 | [Device Spoof Labs](https://github.com/yubunus/DeviceSpoofLab-Magisk) | Hiding | Device-dependent | One UI 9: disable spoofing first if soft reboots occur. |
 | [DeviceSpoofLab-Hooks](https://github.com/yubunus/DeviceSpoofLab-Hooks) | Hiding | Working | |
@@ -61,6 +63,9 @@ Entries are User Reported unless marked Maintainer Verified.
 | [TreatWheel](https://github.com/lsMikepls/treatwheel) | Hiding | Device-dependent | |
 | [Tricky Store OSS](https://github.com/beakthoven/TrickyStoreOSS) | Hiding | Working | |
 | [VBMeta Disguiser](https://github.com/Astoritin/VBMetaDisguiser) | Hiding | Working | |
+| [COPG Spoof](https://github.com/AlirezaParsi/COPG) | Hiding | Working | New. |
+| [Device Faker](https://github.com/Seyud/device_faker) | Hiding | Working | New. |
+| [iUnlocker tool](https://github.com/i-Taylo/iUnlockerGL) | Hiding | Working | New. |
 | [Re-Malwack](https://github.com/ZG089/Re-Malwack) | Ad blocking | Working | |
 | [StevenBlock](https://github.com/mikropsoft/StevenBlock) | Ad blocking | Working | |
 | [Systemless Adblocker (Sürüm)](https://github.com/Magisk-Modules-Alt-Repo/systemless-adblocker) | Ad blocking | Working | |
@@ -79,7 +84,10 @@ Entries are User Reported unless marked Maintainer Verified.
 | [HyperOptimize](https://github.com/TatshSiow/HyperOptimize) | Performance | Occasional issues | Avoid combining with modules that modify the same parameters. |
 | [Universal GMS Doze](https://github.com/gloeyisk/universal-gms-doze) | Performance | Working | |
 | [HyperCool](https://github.com/yudharn/HyperCool) | Performance | Working | |
-| [KernelSU Tuner](https://github.com/ylh440104/KernelSU-Tuner) | Performance | Needs testing | Avoid voltage or clock changes on locked devices. |
+| [KernelSU Tuner](https://github.com/ylh440104/KernelSU-Tuner) | Performance | Working | Avoid voltage or clock changes on locked devices. |
+| [Dex2oat optimizer](https://github.com/iamlooper/dex2oat-optimizer) | Performance | Working | New. |
+| [Small Battery](https://github.com/LeanxModulostk/SmallBattery) | Performance | Working | New. |
+| [Xiaomi Surge MCA Bypass Charging](https://github.com/cramqin/Xiaomi17BypassChargingModule) | Performance | Device-dependent | New; only verified on Xiaomi 17; requires Surge MCA charging architecture. |
 | [AshResXcue (AshLooper)](https://github.com/RipperHybrid/AshLooper) | Bootloop protection | Occasional issues | Uninstall other bootloop protectors first. |
 | [YetAnotherBootloopProtector](https://github.com/Magisk-Modules-Alt-Repo/YetAnotherBootloopProtector) | Bootloop protection | Occasional issues | May conflict with other bootloop protection modules; uninstall existing ones first. |
 | [Always Trust User Certificates](https://github.com/NVISOsecurity/AlwaysTrustUserCerts) | Patches and tools | Working | |
@@ -100,6 +108,7 @@ Entries are User Reported unless marked Maintainer Verified.
 | [Tailscale module](https://github.com/anasfanani/magisk-tailscaled) | Network | Working | |
 | [Crond4Android](https://github.com/powerAn2020/crond4android) | Utilities | Needs testing | |
 | [pm-install-from-anywhere](https://github.com/1ndevelopment/pm-install-from-anywhere) | Utilities | Needs testing | |
+| [KernelNoSu](https://github.com/backslashxx/kernelnosu) | Utilities | Working | New. |
 
 </details>
 
@@ -121,7 +130,7 @@ Entries are User Reported unless marked Maintainer Verified.
 | [ZFont 3](https://play.google.com/store/apps/details?id=com.htetznaing.zfont2&pli=1) | Visual | Device-dependent | |
 | [App Manager](https://github.com/MuntashirAkon/AppManager) | Patches and tools | Working | |
 | [ChromeKt](https://github.com/JingMatrix/ChromeXt) | Patches and tools | Working | |
-| [Core Patch N](https://github.com/LSPosed/CorePatch) | Patches and tools | Working | Install before HyperOS launcher/control-center modules. |
+| [Core Patch N](https://github.com/LSPosed/CorePatch) | Patches and tools | Working | Required before installing special-attention modules. |
 | [De-Bloater](https://github.com/sunilpaulmathew/de-bloater) | Patches and tools | Working | |
 | [Device Spoof Labs (app)](https://github.com/yubunus/DeviceSpoofLab-Hooks/releases) | Patches and tools | Device-dependent | One UI 9: disable spoofing first if soft reboots occur. |
 | [Duck USB](https://github.com/Bouteillepleine/DuckUSB) | Patches and tools | Needs testing | |
@@ -132,6 +141,7 @@ Entries are User Reported unless marked Maintainer Verified.
 | [NoPhotoPickerAPI](https://github.com/yureitzk/NoPhotoPickerAPI) | Patches and tools | Working | |
 | [NoStorageRestrict](https://github.com/DanGLVK/NoStorageRestrict) | Patches and tools | Working | |
 | [Scene](https://omarea.com/#/) | Patches and tools | Working | Avoid kernel or voltage changes on locked devices. |
+| [Simple Flag Secure](https://github.com/ShivamXD6/Simple-Flag-Secure) | Patches and tools | Working | New. |
 | [Update Locker](https://github.com/Xposed-Modules-Repo/ru.mike.updatelocker) | Patches and tools | Working | |
 | [Zygisk Detach (app)](https://github.com/j-hc/zygisk-detach-app) | Patches and tools | Working | |
 | [HyperBackground](https://github.com/Solomonstery/HyperBackground) | HyperOS / MIUI | Working | |
@@ -139,20 +149,34 @@ Entries are User Reported unless marked Maintainer Verified.
 | [HyperControl](https://github.com/Orynnx/HyperControl) | HyperOS / MIUI | Working | |
 | [HyperCopy](https://github.com/1812z/HyperCopy) | HyperOS / MIUI | Working | |
 | [HyperDuo](https://github.com/yixing233/HyperDuo) | HyperOS / MIUI | Working | |
+| [HyperEternity](https://github.com/GeMugi/Hyper-Eternity) | HyperOS / MIUI | Working | New. |
 | [HyperGlow](https://github.com/amarinne/hyperglow) | HyperOS / MIUI | Working | Requires Spicy EX. |
+| [HyperHand](https://github.com/Xposed-Modules-Repo/io.github.zpan2327.hyperhand) | HyperOS / MIUI | Working | New. |
 | [HyperHelper](https://github.com/Xposed-Modules-Repo/dev.lackluster.mihelper) | HyperOS / MIUI | Working | |
 | [HyperIsland](https://github.com/1812z/HyperIsland) | HyperOS / MIUI | Working | |
 | [HyperLight](https://github.com/KiminonawaResa/HyperLight) | HyperOS / MIUI | Working | Disable "Icon in Settings"; same icon-multiplication bug as HyperCeiler. |
 | [HyperLock](https://github.com/LXRylex/HyperLock) | HyperOS / MIUI | Working | Requires HyperDuo. |
 | [HyperLyric](https://github.com/limczhh/HyperLyric) | HyperOS / MIUI | Working | |
+| [HyperNav](https://github.com/N01-r0/HyperNav) | HyperOS / MIUI | Device-dependent | New; .zip version supports a limited device range; use .apk version if unsupported. |
+| [HyperPrivacy](https://github.com/12dora/hyper-privacy) | HyperOS / MIUI | Working | New. |
 | [HyperStack](https://github.com/cramqin/HyperStack) | HyperOS / MIUI | Working | |
 | [HyperUnlocked](https://github.com/ukriu/HyperUnlocked) | HyperOS / MIUI | Working | |
 | [MeowPower](https://github.com/Xposed-Modules-Repo/io.github.yuhj319.meowpower) | HyperOS / MIUI | Working | |
 | [PigLauncher](https://github.com/dinopig1219/PigLauncher) | HyperOS / MIUI | Working | POCO exclusive. |
+| [Power11](https://github.com/LuigiColantuono/Power11) | HyperOS / MIUI | Working | New. |
 | [XApps](https://github.com/Leekin2/XApps) | HyperOS / MIUI | Working | |
 | [APPLock-R](https://github.com/1812z/APPLock-R) | HyperOS / MIUI | Working | |
 | [FuckPrivacyGuard](https://github.com/zeroedx/fuckPrivacyGuard) | HyperOS / MIUI | Working | |
 | [HyperDesktop](https://github.com/the-marox/HyperDesktopUnlock) | HyperOS / MIUI | Working | Upstream project is HyperDesktopUnlock. |
+| [Modded HyperOS Launcher](https://github.com/Mods-Center/HyperOS-Launcher) | HyperOS / MIUI | Device-dependent | Requires Core Patch N first; keep a backup launcher installed; Fossify Launcher recommended. |
+| [FreeStyle-Control-Center](https://github.com/Mods-Center/FreeStyle-Control-Center) | HyperOS / MIUI | Device-dependent | Requires Core Patch N first. |
+| [ColorOS_Control_Center](https://github.com/Mods-Center/ColorOS_Control_Center) | HyperOS / MIUI | Device-dependent | Requires Core Patch N first. |
+| [HyperOS-App-Vault](https://github.com/Mods-Center/HyperOS-App-Vault) | HyperOS / MIUI | Device-dependent | Requires Core Patch N first. |
+| [HyperOS-AOD](https://github.com/Mods-Center/HyperOS-AOD) | HyperOS / MIUI | Device-dependent | Requires Core Patch N first. |
+| [iOS-Control-Center-HyperOS](https://github.com/Mods-Center/iOS-Control-Center-HyperOS) | HyperOS / MIUI | Device-dependent | Requires Core Patch N first. |
+| [HyperOS Theme Manager Mod](https://github.com/Mods-Center/HyperOS-Theme-Manager) | HyperOS / MIUI | Device-dependent | New; requires Core Patch N first. |
+| [HyperOS-Security-Center](https://github.com/Mods-Center/HyperOS-Security-Center) | HyperOS / MIUI | Device-dependent | New; requires Core Patch N first. |
+| [HyperOS-Screenshot-mod](https://github.com/Mods-Center/HyperOS-Screenshot-mod) | HyperOS / MIUI | Device-dependent | New; requires Core Patch N first. |
 | [Core Patch N for One UI 9](https://github.com/igorcv88/CorePatch-OneUI9) | Samsung / One UI | Working | |
 | [Dressroom Advanced](https://github.com/BlueOutside/Dressroom-Advanced) | Samsung / One UI | Working | |
 | [KnoxPatch](https://github.com/salvogiangri/KnoxPatch) | Samsung / One UI | Working | |
@@ -166,9 +190,11 @@ Entries are User Reported unless marked Maintainer Verified.
 | [Biometric Bypass](https://github.com/hxreborn/biometric-bypass) | Biometrics | Working | |
 | [Fingerprint Catalog](https://github.com/custombeta/fingerprint-cataloge) | Biometrics | Working | |
 | [AlternativeUnlockXposed](https://github.com/leohearts/AlternativeUnlockXposed) | Utilities | Working | |
+| [AutoPurge Pro](https://github.com/yunyu614/AutoPurge-Pro) | Utilities | Working | New. |
 | [BatteryTool v1.2.0](https://github.com/Domi04151309/BatteryTool) | Utilities | Working | [User report](https://github.com/fynks/awesome-temporary-root/issues/34) on Redmi Note 14 4G (tanzanite). |
 | [Cleaner Royall](https://github.com/AraafRoyall/Cleaner-Royall) | Utilities | Working | |
 | [Clipboard Whitelist](https://github.com/fei-ke/ClipboardWhitelist) | Utilities | Working | |
+| [ClipShield](https://github.com/klmmlk/KernelSU-ClipShield) | Utilities | Working | New. |
 | [AClipBoardManager (ClipVault)](https://github.com/Xposed-Modules-Repo/com.clipvault.app) | Utilities | Working | |
 | [DarQ Reborn](https://github.com/Arora-Sir/DarQ-Reborn) | Utilities | Working | Works through Shizuku or root; the LSPosed part is only needed for apps that block force-dark. |
 | [Disable Target API Block](https://github.com/buttercookie42/DisableTargetAPIBlock) | Utilities | Working | |
@@ -186,9 +212,11 @@ Entries are User Reported unless marked Maintainer Verified.
 | [FuckMeta](https://github.com/fzer0x/FuckMeta) | Other | Working | |
 | [Morphe](https://github.com/MorpheApp/morphe-manager) | Other | Working | |
 | [Re:X](https://github.com/Xposed-Modules-Repo/one.dot.rex) | Other | Working | |
+| [Re: TeleVip](https://github.com/Dream1Works/Re-TeleVIP) | Other | Working | New. |
 | [Remember My Sort](https://github.com/hxreborn/remember-my-sort) | Other | Working | |
 | [ReVancedXposed_Spotify](https://github.com/TheWinner02/ReVancedXposed_Spotify) | Other | Working | |
 | [SpotifyNext](https://github.com/Xposed-Modules-Repo/cc.meteormc.spotifynext) | Other | Working | |
+| [Eclipse 2](https://github.com/somilkhan/Eclipse-2) | Other | Working | New. |
 | [InstaEclipse](https://github.com/MocLG/InstaEclipse) | Other | Working | |
 | [TiktokPatchXposed](https://github.com/hik0w/TiktokPatchXposed) | Other | Working | |
 | [WA Enhancer](https://github.com/Dev4Mod/WaEnhancer) | Other | Working | |
@@ -210,7 +238,7 @@ Entries are User Reported unless marked Maintainer Verified.
 | [Magisk](https://github.com/topjohnwu/Magisk) | Not recommended | Direct Install on a locked bootloader can permanently hardbrick. |
 | [KonaBess-Next](https://github.com/KonaBess-Next/KonaBess-Next) | Not recommended | Reported permanent hardbrick risk. |
 
-Older KonaBess is also outdated. Avoid GPU voltage or clock changes on locked devices. Magisk itself is not malware, but Direct Install assumes an unlocked bootloader.
+Older KonaBess is also outdated. Avoid GPU voltage or clock changes on locked devices. Magisk itself is not malware, but Direct Install assumes an unlocked bootloader. Confirmed problematic so far: none.
 
 ## Reducing module risk
 
