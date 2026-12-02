@@ -21,6 +21,14 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 
 Upstream references: [zenfone9-ghostlock](https://github.com/CKwasd/zenfone9-ghostlock), [zenfone9-root verified target](https://github.com/RamenFast/zenfone9-root#readme), [GhostLock App profiles](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md).
 
+### Upstream kernel profiles
+
+[GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) ships these `uname -r` profiles. They are candidates until a hardware run is reported here. Run the app's vulnerability check and stop if it fails.
+
+| Device | Kernel (`uname -r`) |
+| --- | --- |
+| Zenfone 11 Ultra | `6.1.162-android14-11-gce140c0e5bf5-ab15450923` |
+
 ## Compatibility notes
 
 - Both Zenfone 9 rows name the same kernel release but use different bugs: `5.10.205` is vulnerable to GhostLock and to Adreno `CVE-2025-21479`. The Adreno path writes kernel text and restores it, so a crash mid-run is a harder failure than a GhostLock race loss.

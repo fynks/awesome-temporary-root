@@ -14,7 +14,8 @@
     "preview": "bunx vitepress preview docs --host 0.0.0.0",
     "check": "bun scripts/sync-readme.mjs && bun check",
     "test:indexes": "bun scripts/test-indexes.mjs",
-    "test:build": "bun scripts/test-build.mjs"
+    "test:build": "bun scripts/test-build.mjs",
+    "test:pwa": "bun scripts/test-pwa.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

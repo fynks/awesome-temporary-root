@@ -1,3 +1,10 @@
 # Hashed build files never change, so browsers keep them for a year.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The service worker and manifest must be revalidated so updates reach users.
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+  Content-Type: application/manifest+json

@@ -14,6 +14,15 @@
   --vp-c-divider: #e2e8f0;
 
   --vp-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  /* Design tokens (light) */
+  --atr-success: #15803d;
+  --atr-warning: #b45309;
+  --atr-danger: #b91c1c;
+  --atr-info: #1d4ed8;
+  --atr-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --atr-radius: 10px;
+  --atr-focus: #0f766e;
 }
 
 .dark {
@@ -30,6 +39,15 @@
   --vp-c-text-3: #94a3b8;
   --vp-c-border: #334155;
   --vp-c-divider: #1e293b;
+
+  /* Design tokens (dark) */
+  --atr-success: #4ade80;
+  --atr-warning: #fbbf24;
+  --atr-danger: #f87171;
+  --atr-info: #93c5fd;
+  --atr-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --atr-radius: 10px;
+  --atr-focus: #2dd4bf;
 }
 
 /* Base interaction affordances and visible keyboard focus */
@@ -52,7 +70,7 @@ input:disabled,
 }
 
 :focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
+  outline: 3px solid var(--atr-focus);
   outline-offset: 2px;
 }
 
@@ -140,8 +158,6 @@ input:disabled,
 }
 
 /* The reference UI */
-:root { --vp-c-brand-1: #167368; --vp-c-brand-2: #115e56; --vp-c-brand-soft: rgba(22,115,104,.09); }
-.dark { --vp-c-brand-1: #70d6c1; --vp-c-brand-2: #9ae8d8; --vp-c-brand-soft: rgba(112,214,193,.1); }
 .VPDoc .container { max-width: 1440px; }
 .vp-doc h1, .vp-doc h2, .vp-doc h3 { letter-spacing: -.025em; }
 .vp-doc a { text-underline-offset: 3px; }
@@ -188,3 +204,45 @@ input:disabled,
     max-width: none;
   }
 }
+
+/* --- Device explorer: filters, helper, provenance --- */
+.search-hint { font-size: 12px; color: var(--vp-c-text-3); margin: 10px 0 0; }
+.active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 12px; color: var(--vp-c-text-2); }
+.filter-chip { min-height: 36px; padding: 6px 12px; border: 1px solid var(--vp-c-border); border-radius: 999px; background: var(--vp-c-bg); color: var(--vp-c-text-1); font-size: 12px; font-weight: 600; }
+.filter-chip:hover { border-color: var(--vp-c-brand-1); }
+.filter-chip-clear { border-style: dashed; }
+.provenance-note { font-size: 12px; color: var(--vp-c-text-2); margin: -8px 0 12px; }
+.status-label[data-provenance='hardware'] { border-color: var(--atr-success); color: var(--atr-success); }
+.status-label[data-provenance='experimental'] { border-color: var(--atr-warning); color: var(--atr-warning); }
+.status-label[data-provenance='profile'] { border-style: dashed; }
+.status-label[data-provenance='failed'] { border-color: var(--atr-danger); color: var(--atr-danger); }
+.device-helper { margin-top: 28px; }
+.adb-commands { list-style: none; padding: 0; }
+.adb-commands li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; }
+.adb-commands code { font-size: 12px; overflow-wrap: anywhere; }
+.copy-btn, .pwa-action { min-height: 36px; padding: 6px 12px; border: 1px solid var(--vp-c-border); border-radius: 7px; background: var(--vp-c-bg); color: var(--vp-c-text-1); font-size: 12px; font-weight: 700; }
+.device-helper textarea { width: 100%; min-height: 110px; margin: 8px 0 12px; padding: 10px 12px; border: 1px solid var(--vp-c-border); border-radius: 7px; background: var(--vp-c-bg); color: var(--vp-c-text-1); font-family: var(--vp-font-family-mono); font-size: 12px; }
+.diag-result { margin-top: 16px; padding: 14px; border: 1px solid var(--vp-c-divider); border-radius: 8px; background: var(--vp-c-bg-soft); }
+.diag-result dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 0 0 12px; }
+.diag-result dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--vp-c-text-3); }
+.diag-result dd { margin: 2px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+.diag-matches { font-size: 13px; line-height: 1.7; }
+.match-exact { color: var(--atr-success); font-weight: 700; }
+.match-partial { color: var(--atr-warning); font-weight: 700; }
+
+/* --- PWA status (install, offline, update) --- */
+.pwa-status { margin: 18px 0 0; }
+.pwa-notices { position: fixed; z-index: 60; right: 16px; bottom: 16px; left: 16px; display: grid; gap: 8px; max-width: 30rem; margin-left: auto; pointer-events: none; }
+.pwa-notices .pwa-banner { margin: 0; box-shadow: var(--atr-shadow); pointer-events: auto; color: var(--vp-c-text-1); }
+.pwa-notices .pwa-banner > span[aria-hidden] { margin-right: 6px; }
+.pwa-banner-ready { border-left-color: var(--atr-success); }
+.pwa-action { min-height: 44px; cursor: pointer; }
+.pwa-action:disabled { cursor: progress; opacity: 0.7; }
+.pwa-install-btn { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); }
+.pwa-banner { padding: 12px 16px; border: 1px solid var(--vp-c-divider); border-left: 4px solid var(--vp-c-brand-1); border-radius: 8px; background: var(--vp-c-bg-soft); font-size: 13px; }
+.pwa-banner-offline { border-left-color: var(--atr-warning); }
+.pwa-banner-update { border-left-color: var(--atr-info); }
+.pwa-banner .pwa-action { margin: 6px 0 0 10px; min-height: 36px; }
+.pwa-install, .pwa-ios { margin-top: 10px; }
+.pwa-ios p { font-size: 13px; color: var(--vp-c-text-2); }
+

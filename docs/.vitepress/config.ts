@@ -98,6 +98,18 @@ export default withPwa(
     head: [
       ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
       ['link', { rel: 'icon', href: '/favicon.ico', sizes: 'any' }],
+      ['link', { rel: 'icon', href: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' }],
+      ['link', { rel: 'icon', href: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' }],
+      ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
+      ['link', { rel: 'mask-icon', href: '/safari-pinned-tab.svg', color: site.themeColor }],
+      // `media` is listed first so VitePress' head de-duplication (keyed on the
+      // first non-content attribute) keeps both light and dark theme colors.
+      ['meta', { media: '(prefers-color-scheme: light)', name: 'theme-color', content: '#ffffff' }],
+      ['meta', { media: '(prefers-color-scheme: dark)', name: 'theme-color', content: '#0b0f19' }],
+      ['meta', { name: 'mobile-web-app-capable', content: 'yes' }],
+      ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
+      ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' }],
+      ['meta', { name: 'apple-mobile-web-app-title', content: 'Temp Root' }],
       [
         'meta',
         {
@@ -113,6 +125,7 @@ export default withPwa(
       const image = `${site.hostname}${socialImagePath}`
       const imageAlt = `${site.title} social card`
       return [
+        ['link', { rel: 'canonical', href: url }],
         ['meta', { property: 'og:type', content: 'website' }],
         ['meta', { property: 'og:site_name', content: site.title }],
         ['meta', { property: 'og:url', content: url }],
@@ -183,27 +196,61 @@ export default withPwa(
       },
     },
     pwa: {
-      registerType: 'autoUpdate',
+      // `prompt`: never reload automatically; PwaNotices asks the user first.
+      registerType: 'prompt',
       maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       manifest: {
+        id: '/',
         name: site.title,
         short_name: 'Temp Root',
         description:
           'Temporary-root hardware reports, kernel loaders, late-load modules, and safety guidance for locked Android bootloaders.',
+        lang: 'en-US',
+        start_url: '/',
+        scope: '/',
+        display: 'standalone',
         theme_color: site.themeColor,
         background_color: '#0b0f19',
-        display: 'standalone',
-        icons: [
+        categories: ['reference', 'utilities'],
+        shortcuts: [
+          { name: 'Find device', short_name: 'Devices', url: '/devices/', description: 'Search temporary-root device reports.' },
+          { name: 'Complete guide', short_name: 'Guide', url: '/guide', description: 'Temporary-root basics, safety and quick start.' },
+          { name: 'Vulnerabilities', short_name: 'CVEs', url: '/vulnerabilities', description: 'Methods and vulnerability research.' },
+        ],
+        screenshots: [
           {
-            src: '/favicon.svg',
-            sizes: 'any',
-            type: 'image/svg+xml',
-            purpose: 'any',
+            src: '/images/og-card.png',
+            sizes: '1200x630',
+            type: 'image/png',
+            form_factor: 'wide',
+            label: 'Awesome Temporary Root home page',
           },
+        ],
+        icons: [
+          { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/maskable-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+          { src: '/maskable-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/pwa-monochrome-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'monochrome' },
+          { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
       },
       generateSW: {
-        globPatterns: ['**/*.{css,js,html,svg,ico,woff2,txt}'],
+        globPatterns: ['**/*.{css,js,html,svg,ico,png,webp,woff,woff2,txt,json}'],
+        cleanupOutdatedCaches: true,
+        // Precached pages are served by the precache route first. Any other
+        // same-origin navigation goes to the network and falls back to the
+        // offline page only when the request actually fails, so online 404s
+        // still render VitePress' own 404 page.
+        runtimeCaching: [
+          {
+            urlPattern: ({ request, sameOrigin }) => sameOrigin && request.mode === 'navigate',
+            handler: 'NetworkOnly',
+            options: {
+              precacheFallback: { fallbackURL: '/offline.html' },
+            },
+          },
+        ],
       },
     },
   }),

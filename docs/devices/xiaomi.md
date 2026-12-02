@@ -40,6 +40,15 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | POCO F6<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/32) | peridot | `BP2A.250605.031.A3` (Android 16 / HyperOS 3, SPL `2026-03-01`), `6.1.138-android14-11-g0c3d559bcd85-ab14529422` (4 KB pages)<br>Loader: [GhostLock App](https://github.com/YuKongA/ghostlock-app) v1.2 (597); KernelSU `v3.3.1`; `su -c id` returned `uid=0` with `context=u:r:ksu:s0` |
 | Redmi Note 14 Pro 5G<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/38) | malachite / 24090RA29G | `BP2A.250605.031.A3` (Android 16 / HyperOS `3.0.305.0`, SPL `2026-09-01`), `6.1.138-android14-11-g51f8c580613d-ab13911623` (4 KB pages)<br>Loader: [GhostLock App](https://github.com/YuKongA/ghostlock-app) v1.2; KernelSU `3.3.1`; `su -c id` returned `uid=0` with `context=u:r:ksu:s0` |
 | Redmi Note 14 Pro 5G (TimerRoot)<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/41) | malachite / 24090RA29G | `BP2A.250605.031.A3` (Android 16 / HyperOS `3.0.305.0`, SPL `2026-09-01`), `6.1.138-android14-11-g51f8c580613d-ab13911623` (4 KB pages)<br>Loader: [TimerRoot](https://github.com/MVN123123123123123/TimerRoot) 0.40 beta, auto-matched built-in [lapis config](https://github.com/MVN123123123123123/TimerRoot/blob/main/conf/6.1.138-android14-11-g51f8c580613d-ab13911623.conf) for the Note 15 Pro 5G; KernelSU `3.3.1`; `su -c id` returned `uid=0` with `context=u:r:ksu:s0` |
+| Redmi Note 15 4G (Shark-en)<br><kbd>Tested</kbd> | spinel | `OS4.0.8.0.XPGMIXM` (HyperOS 4), `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k`<br>Loader: [Shark-en 2.5.16](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.16) (`CVE-2026-98260`); upstream reports 3/3 cold-boot runs ([tester report #33](https://github.com/kpgc10kai/Shark-en/issues/33)). |
+| Redmi Turbo 5 Max (Shark-en)<br><kbd>Tested</kbd> | dash | `OS4.0.4.0.XPLCNXM` (HyperOS 4), `6.6.118-android15-8-gb9cc6ec16bc8-abogki536571621-4k`<br>Loader: [Shark-en 2.5.16](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.16) (`CVE-2026-98260`); upstream reports 3/3 cold-boot runs ([tester report #47](https://github.com/kpgc10kai/Shark-en/issues/47)). |
+| POCO F8 Pro (Shark-en)<br><kbd>Tested</kbd> | annibale | HyperOS 4, `6.6.118-android15-8-g0908354dac1b-ab16143355-4k`<br>Loader: [Shark-en 2.5.16](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.16) (`CVE-2026-98260`); upstream reports 3/3 cold-boot runs. |
+| POCO M8 Pro 5G (Shark-en)<br><kbd>Tested</kbd> | flourite | HyperOS 4 / Android 17, `6.1.157-android14-11-g14047afecd8b-ab16012876`<br>Loader: [Shark-en 2.5.16](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.16) (`CVE-2026-98260`); upstream reports 3/3 cold-boot runs ([tester report #30](https://github.com/kpgc10kai/Shark-en/issues/30)). |
+| POCO M8 5G (Shark-en)<br><kbd>Tested</kbd> | kunzite (upstream summary list says `gc4127`) | HyperOS 4 / Android 17, `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k`<br>Loader: [Shark-en 2.5.16](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.16) (`CVE-2026-98260`); upstream reports 3/3 cold-boot runs. |
+| Redmi Note 15 Pro 5G (Shark-en)<br><kbd>Tested</kbd> | lapis | `6.1.157-android14-11-gb3d4cdadf339-ab16160610`<br>Loader: [Shark-en 2.5.16](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.16) (`CVE-2026-98260`); release notes report 3/3 clean boots with `uid=0(root)` / `u:r:ksu:s0`, KernelSU late-load, SELinux Enforcing. |
+| POCO F7 (Shark-en)<br><kbd>Experimental</kbd> | onyx | HyperOS 4, `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` (same kernel string as POCO X7 Pro)<br>Loader: [Shark-en 2.5.16](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.16); hidden experimental profile in stable, separate hardware unverified. |
+| POCO X8 Pro Max (Shark-en)<br><kbd>Experimental</kbd> | — | HyperOS 4, `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k`<br>Loader: [Shark-en 2.5.16](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.16); hidden experimental profile in stable, separate device unverified. |
+| Xiaomi Pad 8 (Shark-en)<br><kbd>Experimental</kbd> | — | HyperOS 4, `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` (same profile as POCO X7 Pro / F7)<br>Loader: [Shark-en 2.5.16](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.16); hidden experimental tablet profile, unverified. |
 
 Ports for Xiaomi and Redmi builds outside the Root My Device, ghostlock-oneplus, and Shark lists:
 
@@ -47,6 +56,33 @@ Ports for Xiaomi and Redmi builds outside the Root My Device, ghostlock-oneplus,
 - [cve-2026-98260-nezha](https://github.com/4627488/cve-2026-98260-nezha) and [CVE-2026-98260_nezha](https://github.com/skyrocketingHong/CVE-2026-98260_nezha) publish Xiaomi 17 Ultra (`nezha`) scripts, logs, and research rather than a verified receiver; use them to port, not as a supported target.
 
 Upstream references: [Maintainer report: Redmi Note 13 4G](https://github.com/fynks/awesome-temporary-root/issues/9#issuecomment-6871968996), [Root My Device targets](https://github.com/WitAqua-tools/Root-My-Device-Payloads/releases/latest/download/targets-v2.json), [ghostlock-oneplus verified devices](https://github.com/JoinChang/ghostlock-oneplus#supported-devices), [GhostLock App profile list](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md).
+
+### Upstream kernel profiles
+
+[GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) ships these `uname -r` profiles. They are candidates until a hardware run is reported here. Run the app's vulnerability check and stop if it fails.
+
+| Device | Kernel (`uname -r`) |
+| --- | --- |
+| Xiaomi MIX Fold 3 | `5.15.178-android13-8-00021-g6f2f96be86b9-ab13729987`, `5.15.194-android13-8-00019-gf4321180a397-ab15212794` |
+| Redmi Note 14 Pro 5G | `6.1.78-android14-11-gb6577b760481-ab12075023` |
+| POCO X6 Pro | `6.1.115-android14-11-ga2521ca27699-ab13294383`, `6.1.138-android14-11-g6ab8c9a86a33-ab14396278`, `6.1.138-android14-11-g44bda9e8f6e9-ab13792638` |
+| Redmi Note 15 Pro+ | `6.1.118-android14-11-ga3b9c44908dd-ab13320413` |
+| Xiaomi 14 | `6.1.118-android14-11-gca0ef6d17716-ab13624819`, `6.1.138-android14-11-g0c3d559bcd85-ab14529422` |
+| REDMI K80 | `6.1.138-android14-11-g965475777129-mi` |
+| Xiaomi Pad 7 Pro | `6.1.138-android14-11-g7b9e94e37cfa-mi` |
+| Xiaomi Civi 5 Pro, REDMI K90 / 4 Turbo, POCO F7 | `6.6.77-android15-8-g4a507830d890-ab13636293-4k` |
+| Xiaomi 15 | `6.6.77-android15-8-g63ce7556864c-ab13994517-4k` |
+| Xiaomi 15 Pro, REDMI K80 Pro / K80 Ultra | `6.6.77-android15-8-gca30f3b4bef6-abogki440974771-4k` |
+| POCO X8 Pro Max | `6.6.89-android15-8-g0889fe95bb10-ab14402178-4k` |
+| POCO X8 Pro | `6.6.89-android15-8-g8e4be6b47e40-ab14134548-4k` |
+| Redmi 15C 4G / POCO C85 4G | `6.6.89-android15-8-g5a0ffb447c1d-ab13771415-4k` |
+| REDMI K90 Ultra | `6.6.118-android15-8-g608a629fedf7-ab15154340-4k` |
+| REDMI K80 Pro / Turbo 5 Max, POCO X8 Pro Max, Xiaomi Pad 7 Ultra, Xiaomi 15 | `6.6.118-android15-8-gc44b714366cc-abogki519650608-4k` |
+| REDMI K90 Ultra, POCO F7, Redmi Note 13 5G | `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k` |
+| Redmi 13c | `6.6.30-android15-8-g6b55ce738535-4k` |
+| REDMI K90 Pro Max | `6.12.23-android16-5-g16e473de48a3-abogki462654244-4k` |
+| Xiaomi 17T | `6.6.102-android15-8-gb01b41c2647c-ab15574720-4k`, `6.6.102-android15-8-gfe76d1bc97fd-ab14689815-4k` |
+| Xiaomi 13T | `6.12.38-android16-5-g3c4da6410bcb-ab13872285-4k` |
 
 ## Compatibility notes
 

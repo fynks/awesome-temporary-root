@@ -12,6 +12,7 @@ description: Find evidence-based temporary Android root reports by device, firmw
     <h1>Root for a session.<br><span>Know your device first.</span></h1>
     <p class="hero-intro">Find temporary-root reports for your Android device, and see exactly which builds and tools they cover.</p>
     <HomeSearch />
+    <PwaStatus />
   </div>
   <div class="hero-aside" aria-hidden="true">
     <img src="/images/ghost-light.svg" class="ghost-light" alt="" />

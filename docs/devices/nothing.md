@@ -21,6 +21,16 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 
 Upstream reference: [Nothing Phone (3a) supported target](https://github.com/tqmane/Root-My-Device/blob/main/devices/nothing-phone-3a/README.md#supported-target).
 
+### Upstream kernel profiles
+
+[GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) ships these `uname -r` profiles. They are candidates until a hardware run is reported here. Run the app's vulnerability check and stop if it fails.
+
+| Device | Kernel (`uname -r`) |
+| --- | --- |
+| Nothing Phone (3a) Pro (A059P) | `6.1.157-android14-11-g82d681c9b06b-ab14634535` |
+| Nothing Phone 3 | `6.6.102-android15-8-gab8eb70a71b8-ab14350911-4k` |
+| CMF Phone 2 Pro | `6.1.162-android14-11-g65896c4edca1-ab15242664` |
+
 ## Compatibility notes
 
 - [GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) also lists Nothing Phone (3a) Pro (`A059P`, `6.1.157-android14-11-g82d681c9b06b-ab14634535`) and Nothing Phone 3 (`6.6.102-android15-8-gab8eb70a71b8-ab14350911-4k`) profiles. They are candidates until a hardware run is recorded here; the CMF Phone 1 profile in the table above has a hardware report.

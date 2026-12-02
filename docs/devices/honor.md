@@ -28,6 +28,17 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 
 Upstream reference: [ANB Root compatibility](https://github.com/Chuniex-0631/honor-anb-an00-root/blob/main/docs/COMPATIBILITY.md).
 
+### Upstream kernel profiles
+
+[GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) ships these `uname -r` profiles. They are candidates until a hardware run is reported here. Run the app's vulnerability check and stop if it fails.
+
+| Device | Kernel (`uname -r`) |
+| --- | --- |
+| Honor 400 (DNY-NX9) | `5.15.180-android13-8-00018-g9b2308ac0ad6-ab14563692` |
+| Honor Magic V5 (10.0.0.164) | `6.6.89-android15-8-g42db9ecb036b-ab14487600-4k` |
+| Honor Magic V5 (9.0.1.160) | `6.6.89-android15-8-gb99b4586a3ee-ab13754593-4k` |
+| Honor Magic V5 (10.0.0.105) | `6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k` |
+
 ## Compatibility notes
 
 - Honor ports listed above each name one or a few exact kernels. The Honor 90 REA-AN00 port keeps 80 GT offsets for older MagicOS builds and only marks `9.0.0.200SP1` as verified, so do not apply the verified row to `8.0.0.128`, `9.0.0.220SP2`, or `9.0.0.230`.

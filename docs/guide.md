@@ -31,6 +31,7 @@ description: Temporary-root basics, safety, supported devices, tools, modules, q
 ## Contents
 
 - [What is temporary root?](#what-is-temporary-root)
+  - [Verify your device before running anything](#verify-your-device-before-running-anything)
 - [Supported devices](#supported-devices)
   - [Browse by brand](#browse-by-brand)
   - [Live upstream tables](#live-upstream-tables)
@@ -77,7 +78,8 @@ Loaders use one of these privilege-escalation routes:
 | LSPromise | `CVE-2026-49881` + DirtyFrag | Android 17-to-KernelSU chain; no Shizuku |
 | GhostLock | CVE-2026-43499 futex use-after-free | Race-based; retries and kernel panics are possible |
 | Adreno GPU | CVE-2025-21479 GPU command-packet defect | Snapdragon devices with firmware before Qualcomm's June 2025 fix |
-| POSIX CPU timer | CVE-2026-98260 use-after-free | Used by timer and device-specific ports |
+| POSIX CPU timer (98260) | CVE-2026-98260 use-after-free | Used by TimerRoot, Shark and device-specific ports; requires exact `uname -r` and page size |
+| POSIX CPU timer (64560) | CVE-2026-64560 use-after-free | Distinct bug from CVE-2026-98260; separate patch floors (see [vulnerabilities](vulnerabilities.md)); used by selected exact-build ports |
 | Vendor / boot-chain | Vendor service, permissive fastboot command, or bootloader bypass | Device-specific; bootloader bypasses can factory-reset or brick |
 
 For CVE-2026-98260, upstream fixed stable branches are `6.1.191`, `6.6.158`, `6.12.112`, `6.18.54`, and `7.2.8`; `7.3` is unaffected. Vendor backports may differ.
@@ -110,6 +112,32 @@ For 5.4 kernels, public upstream DirtyFrag research is considered infeasible bec
 | `adb root` | Works only on builds that allow it. |
 | Virtual-root app | Sandboxes apps; it does not grant UID 0. |
 | Boot-image install | Magisk, KernelSU, or APatch permanent installations require an unlocked bootloader. KernelSU late-load is temporary-root support, not a root method by itself. |
+
+### Verify your device before running anything
+
+Temporary root is not permanent root. Permanent root (Magisk, KernelSU or APatch installed to a boot image) requires an unlocked bootloader and survives reboots; temporary root lives only in RAM for the current boot and leaves the stock kernel untouched. A root shell alone is not a manager: some ports stop at UID 0, while others additionally late-load KernelSU so apps can use `su` and modules.
+
+To check whether a report covers your phone, collect these values with ADB and compare them against the [device finder](devices/index.md) (or the in-page ADB helper, which parses pasted output in your browser):
+
+```sh
+adb shell getprop ro.product.model
+adb shell getprop ro.product.device
+adb shell getprop ro.build.display.id
+adb shell getprop ro.build.version.release
+adb shell getprop ro.build.version.security_patch
+adb shell getprop ro.vendor.build.version.release
+adb shell uname -r
+adb shell getconf PAGE_SIZE
+```
+
+Match the market name, exact model, codename, full firmware build, Android/vendor OS version, security patch, full kernel release (`uname -r`) and page size. A matching kernel version alone does not prove compatibility — two phones on the same Android release can differ in kernel build, page size and vendor hardening. If a value is missing, treat it as unknown. Never share serial numbers or IMEIs when reporting results.
+
+| Method family | What it gives | Typical outcome |
+| --- | --- | --- |
+| Root shell only | UID 0 process for the current boot | Shell commands work; no manager or app `su` unless a module is also loaded |
+| KernelSU late-load | Manager-based root for the current boot | Apps can use `su`, modules load; cleared by a full reboot |
+| Shizuku / ADB transport | Shell-level launchpad (UID 2000) | Not root by itself; the kernel exploit provides the escalation |
+
 
 > [!WARNING]
 > This runs privilege-escalation code in the kernel. Match the exact model, firmware build, and `uname -r`, back up data you cannot lose, and use only hardware you own or are authorized to modify.

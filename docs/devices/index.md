@@ -23,6 +23,20 @@ Match the full kernel release your phone reports (`uname -r`). Two phones on the
 | <kbd>Unverified candidate</kbd> | Matching kernel profile exists, but this model is unconfirmed on hardware. |
 | <kbd>Not supported</kbd> | Hardware run on this exact build reported no root; the loader refused the target or reported the kernel patched. |
 
+### Evidence level versus outcome
+
+The device finder groups statuses into evidence levels, shown with a text label and symbol as well as color:
+
+| Evidence level | Statuses | What it means |
+| --- | --- | --- |
+| Hardware-tested | Maintainer Verified, User Reported, Tested | Someone ran the loader on real hardware on this exact build. *Tested* is the upstream author's own run; it is not an independent or maintainer verification. |
+| Experimental | Experimental | A run happened but was partial, shell-only or unstable, or the profile is hidden or experimental upstream. |
+| Profile only | Upstream profile, Unverified candidate | A kernel profile or matching kernel exists. No hardware run is documented. |
+| Not supported | Not supported | A run on this exact build failed, or the loader refused it. Another loader may still behave differently. |
+
+Each row's notes state the technical outcome where the source gives one: full UID 0 root, a root shell, KernelSU late-load, partial, failed, panic or reboot. QEMU or emulator runs, vulnerability-check results, and generated profiles are not hardware results. A kernel panic does not prove the kernel is patched.
+
+
 ## Browse by brand
 
 | Brand / group | Primary loaders |
