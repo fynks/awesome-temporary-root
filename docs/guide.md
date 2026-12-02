@@ -42,6 +42,7 @@ description: Temporary-root basics, safety, supported devices, tools, modules, q
 - [Quick start](#quick-start)
 - [Troubleshooting and FAQ](#troubleshooting-and-faq)
 - [Contributing and disclaimer](#contributing-and-disclaimer)
+- [As seen on YouTube](#as-seen-on-youtube)
 - [Sources](#sources)
 
 </details><br>
@@ -676,6 +677,14 @@ Contributions must cite primary sources, preserve uncertainty, and exclude crede
 Content is MIT licensed. Contributions are accepted under the same terms. Linked tools carry their own licenses and documentation.
 
 This is a community-maintained index. It does not develop, audit, or guarantee the linked projects, and it is not affiliated with Google, Samsung, KernelSU, NebuSec, or any loader maintainer. Use these tools only on devices you own or have explicit permission to modify.
+
+---
+
+## As seen on YouTube
+
+[![HowToMen: Top 15 Best Android Apps - December 2026](https://img.shields.io/badge/YouTube-HowToMen-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/fGkEOOmwYto?t=859)
+
+[HowToMen](https://www.youtube.com/@howtomen) featured Awesome Temporary Root in [Top 15 Best Android Apps - December 2026](https://youtu.be/fGkEOOmwYto?t=859). The segment starts at 14:19.
 
 ---
 
