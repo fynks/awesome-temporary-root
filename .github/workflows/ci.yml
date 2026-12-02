@@ -99,12 +99,18 @@ jobs:
     environment:
       name: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
       url: ${{ steps.deploy.outputs.deployment-url }}
+    env:
+      HAS_CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
-      - uses: actions/download-artifact@v8
+      - if: env.HAS_CLOUDFLARE_TOKEN != 'true'
+        run: echo "::notice title=Deploy skipped::Set the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to enable Cloudflare Pages deployment."
+      - if: env.HAS_CLOUDFLARE_TOKEN == 'true'
+        uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist
       - id: deploy
+        if: env.HAS_CLOUDFLARE_TOKEN == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
