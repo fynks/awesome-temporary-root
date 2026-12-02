@@ -147,16 +147,18 @@ def main():
     # Regular ("any") PWA icons: rounded teal plate, white ghost. Opaque
     # artwork inside the plate so no launcher can draw it white-on-white.
     for size, name in [(192, "pwa-192x192.png"), (512, "pwa-512x512.png")]:
-        save(plate(size), name)
+        save(plate(size, ghost_fraction=0.50), name)
 
     # Apple touch icon: full-bleed and opaque (iOS applies its own mask and
     # fills transparency with black).
-    save(plate(180, ghost_fraction=0.62, full_bleed=True), "apple-touch-icon.png")
+    save(plate(180, ghost_fraction=0.52, full_bleed=True), "apple-touch-icon.png")
 
-    # Maskable icons: opaque teal background, white ghost kept inside the
-    # central safe zone (60% of the canvas) so platform masks never clip it.
+    # Maskable icons: opaque teal background, white ghost well inside the
+    # safe zone. Android adaptive icons show only the middle ~2/3 of the
+    # canvas (72dp of 108dp), so the ghost spans ~34% of the canvas width
+    # (~38% height), about half the visible icon, leaving padding inside circle/squircle masks.
     for size, name in [(192, "maskable-192x192.png"), (512, "maskable-512x512.png")]:
-        save(compose(size, BG_TEAL, GHOST_LIGHT, ghost_fraction=0.60), name)
+        save(compose(size, BG_TEAL, GHOST_LIGHT, ghost_fraction=0.34), name)
 
     # Monochrome (Android themed icons): transparent, single-color ghost.
     save(draw_ghost(512, BLACK, (0, 0, 0, 0)), "pwa-monochrome-512x512.png")
