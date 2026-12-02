@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="favicon-title">
   <title id="favicon-title">Awesome Temporary Root</title>
-  <style>
-    path { fill: #0f172a; }
-    @media (prefers-color-scheme: dark) { path { fill: #f8fafc; } }
-  </style>
-  <path fill-rule="evenodd" d="M16 112V60C16 33.5 37.5 12 64 12s48 21.5 48 48v52q-12 10-24 0-12 10-24 0-12 10-24 0-12 10-24 0z M45.5 45a6.5 6.5 0 0 1 6.5 6.5v6a6.5 6.5 0 0 1-13 0v-6a6.5 6.5 0 0 1 6.5-6.5z M82.5 45a6.5 6.5 0 0 1 6.5 6.5v6a6.5 6.5 0 0 1-13 0v-6a6.5 6.5 0 0 1 6.5-6.5z M52 80h24v5H52z M52 89h24v5H52z M58 73h5v7h-5z M65 73h5v7h-5z M58 85h5v4h-5z M65 85h5v4h-5z M58 94h5v6h-5z M65 94h5v6h-5z"/>
+  <rect width="128" height="128" rx="28" fill="#0f766e"/>
+  <path transform="translate(64 64) scale(0.68) translate(-64 -64)" fill="#f8fafc" fill-rule="evenodd" d="M16 112V60C16 33.5 37.5 12 64 12s48 21.5 48 48v52q-12 10-24 0-12 10-24 0-12 10-24 0-12 10-24 0z M45.5 45a6.5 6.5 0 0 1 6.5 6.5v6a6.5 6.5 0 0 1-13 0v-6a6.5 6.5 0 0 1 6.5-6.5z M82.5 45a6.5 6.5 0 0 1 6.5 6.5v6a6.5 6.5 0 0 1-13 0v-6a6.5 6.5 0 0 1 6.5-6.5z M52 80h24v5H52z M52 89h24v5H52z M58 73h5v7h-5z M65 73h5v7h-5z M58 85h5v4h-5z M65 85h5v4h-5z M58 94h5v6h-5z M65 94h5v6h-5z"/>
 </svg>

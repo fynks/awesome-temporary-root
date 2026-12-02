@@ -118,6 +118,23 @@ def compose(size, background, ghost_color, ghost_fraction=0.75):
     return base.convert("RGB")
 
 
+def plate(size, ghost_fraction=0.64, radius_ratio=0.22, full_bleed=False):
+    """Teal brand plate with a white ghost.
+
+    Readable on light and dark launchers, browser tabs and Android's white
+    legacy icon backdrop (the previous transparent / white variants could
+    render white-on-white).
+    """
+    base = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(base)
+    if full_bleed:
+        draw.rectangle([0, 0, size - 1, size - 1], fill=BG_TEAL)
+    else:
+        draw.rounded_rectangle([0, 0, size - 1, size - 1], radius=round(size * radius_ratio), fill=BG_TEAL)
+    base.alpha_composite(draw_ghost(size, GHOST_LIGHT, BG_TEAL, ghost_fraction))
+    return base.convert("RGB") if full_bleed else base
+
+
 def save(img, name):
     path = PUBLIC / name
     img.save(path)
@@ -127,10 +144,14 @@ def save(img, name):
 def main():
     PUBLIC.mkdir(parents=True, exist_ok=True)
 
-    # Regular PWA / Apple icons: opaque white background, dark ghost.
-    for size, name in [(192, "pwa-192x192.png"), (512, "pwa-512x512.png"),
-                       (180, "apple-touch-icon.png")]:
-        save(compose(size, BG_WHITE, GHOST_DARK), name)
+    # Regular ("any") PWA icons: rounded teal plate, white ghost. Opaque
+    # artwork inside the plate so no launcher can draw it white-on-white.
+    for size, name in [(192, "pwa-192x192.png"), (512, "pwa-512x512.png")]:
+        save(plate(size), name)
+
+    # Apple touch icon: full-bleed and opaque (iOS applies its own mask and
+    # fills transparency with black).
+    save(plate(180, ghost_fraction=0.62, full_bleed=True), "apple-touch-icon.png")
 
     # Maskable icons: opaque teal background, white ghost kept inside the
     # central safe zone (60% of the canvas) so platform masks never clip it.
@@ -140,20 +161,14 @@ def main():
     # Monochrome (Android themed icons): transparent, single-color ghost.
     save(draw_ghost(512, BLACK, (0, 0, 0, 0)), "pwa-monochrome-512x512.png")
 
-    # Favicon PNGs: transparent background, dark ghost.
+    # Favicon PNGs and ICO: same plate, larger ghost for small-size legibility,
+    # visible on both light and dark browser tabs.
     for size, name in [(16, "favicon-16x16.png"), (32, "favicon-32x32.png")]:
-        save(draw_ghost(size, GHOST_DARK, (0, 0, 0, 0)), name)
-
-    # Multi-size ICO (16/32/48) built from the same renderer.
-    ico = Image.new("RGBA", (48, 48), (0, 0, 0, 0))
-    for size in (16, 32, 48):
-        ico.save(PUBLIC / f"_ico-{size}.png")
-    frames = [Image.open(PUBLIC / f"_ico-{s}.png") for s in (16, 32, 48)]
-    frames[0].save(PUBLIC / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)],
-                   append_images=frames[1:])
-    for s in (16, 32, 48):
-        (PUBLIC / f"_ico-{s}.png").unlink()
-    print(f"wrote docs/public/favicon.ico (16/32/48)")
+        save(plate(size, ghost_fraction=0.68, radius_ratio=0.22), name)
+    frames = [plate(s, ghost_fraction=0.68, radius_ratio=0.22) for s in (16, 32, 48)]
+    frames[-1].save(PUBLIC / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)],
+                    append_images=frames[:-1])
+    print("wrote docs/public/favicon.ico (16/32/48)")
 
     # Safari pinned-tab mask icon: single-color SVG (black ghost).
     outline = ghost_outline()

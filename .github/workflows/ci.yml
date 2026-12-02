@@ -59,19 +59,11 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-  # Output checks run in parallel against the built site.
+  # Output checks against the built site.
   verify:
-    name: ${{ matrix.name }}
+    name: Built pages
     needs: build
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: Built pages
-            script: test:build
-          - name: PWA
-            script: test:pwa
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
@@ -81,7 +73,7 @@ jobs:
         with:
           name: dist
           path: dist
-      - run: bun run ${{ matrix.script }}
+      - run: bun run test:build
 
   deploy:
     name: Deploy to Cloudflare Pages

@@ -198,6 +198,10 @@ export default withPwa(
     pwa: {
       // `prompt`: never reload automatically; PwaNotices asks the user first.
       registerType: 'prompt',
+      // PNG/SVG/ICO files are already matched by globPatterns; adding manifest
+      // and shortcut icons again would duplicate precache entries.
+      includeManifestIcons: false,
+      includeManifestShortcutIcons: false,
       maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       manifest: {
         id: '/',
@@ -213,9 +217,9 @@ export default withPwa(
         background_color: '#0b0f19',
         categories: ['reference', 'utilities'],
         shortcuts: [
-          { name: 'Find device', short_name: 'Devices', url: '/devices/', description: 'Search temporary-root device reports.' },
-          { name: 'Complete guide', short_name: 'Guide', url: '/guide', description: 'Temporary-root basics, safety and quick start.' },
-          { name: 'Vulnerabilities', short_name: 'CVEs', url: '/vulnerabilities', description: 'Methods and vulnerability research.' },
+          { name: 'Find device', short_name: 'Devices', url: '/devices/', description: 'Search temporary-root device reports.', icons: [{ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' }] },
+          { name: 'Complete guide', short_name: 'Guide', url: '/guide', description: 'Temporary-root basics, safety and quick start.', icons: [{ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' }] },
+          { name: 'Vulnerabilities', short_name: 'CVEs', url: '/vulnerabilities', description: 'Methods and vulnerability research.', icons: [{ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' }] },
         ],
         screenshots: [
           {
@@ -232,7 +236,6 @@ export default withPwa(
           { src: '/maskable-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
           { src: '/maskable-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           { src: '/pwa-monochrome-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'monochrome' },
-          { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
       },
       generateSW: {
