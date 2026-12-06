@@ -15,6 +15,8 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 
 | Device / status | Model | Build or kernel / loader |
 | --- | --- | --- |
+| OPPO Find X9 (Shark-en, Japan au)<br><kbd>Tested</kbd><br>[Source](https://github.com/kpgc10kai/Shark-en/blob/2a5851563cf1e542b02c979fff14d305e842df46/ports/opg07-61258/README.md) | OPG07 / OP5E8BL1 | `OPG07_16.0.10.601(EX01)` (ColorOS 16 / Android 16, SPL `2026-09-01`), `6.12.58-android16-6-g925a103d123c-ab15898589-4k`<br>Loader: [Shark-en](https://github.com/kpgc10kai/Shark-en) (`CVE-2026-98260`); APK 2.5.12 completed three clean boots on 2026-12-02 with KernelSU late-load and `uid=0(root)` / `u:r:ksu:s0`; bootloader locked. |
+| OPPO Find X9 Ultra (Shark-en)<br><kbd>Upstream profile</kbd><br>[Source](https://github.com/kpgc10kai/Shark-en/blob/2a5851563cf1e542b02c979fff14d305e842df46/README.md) | PMA110 / CPH2841 (IN/MY) | ColorOS 17; `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`, `6.12.69-android16-6-g5fd39602326e-ab16372235-4k`; full firmware builds not supplied<br>Loader: [Shark-en](https://github.com/kpgc10kai/Shark-en) (`CVE-2026-98260`); profile available, 3/3 verification pending. This does not validate every model/kernel pairing. |
 | OPPO Find X8s<br><kbd>Tested</kbd> | PKT110 | ColorOS 17 / Android 17, `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k`<br>Loader: [oppo-jailbreak](https://github.com/tw0m8/oppo-jailbreak) (app `RootNow`; KernelSU-Next reports Working, LKM, jailbreak mode) |
 | OPPO Find N2<br><kbd>Tested</kbd> | PGU110 (SM8475) | KMI `android12-5.10`, `5.10.236` (post-OTA `5.10.246`) <br>Loader: [findn2-ksu-chain](https://github.com/pubglite55/findn2-ksu-chain) (futex-PI write -> cred overwrite -> self-built KernelSU LKM; SELinux stays Enforcing) |
 | OPPO Pad 3<br><kbd>Tested</kbd> | OPD2405 / OP6159L1 | Android 16, `6.1.157-android14-11` (GKI, 4 KB pages)<br>Loader: [CVE-2026-98260-OPD2405](https://github.com/Yunxi422/CVE-2026-98260-OPD2405) (`adb shell` uid 2000 -> uid 0, optional KernelSU late-load; ReSukiSU 4.2.0-rc3) |
@@ -33,6 +35,8 @@ Additional OPPO ports:
 Upstream references: [ghostlock-oneplus verified devices](https://github.com/JoinChang/ghostlock-oneplus#supported-devices), [not-feasible layouts](https://github.com/JoinChang/ghostlock-oneplus#not-feasible-stack-layout-incompatible), [Root My Device (Witaqua) targets](https://github.com/WitAqua-tools/Root-My-Device-Payloads/releases/latest/download/targets-v2.json).
 
 ## Compatibility notes
+
+Shark-en device sources checked **2026-12-06** against the [pinned support table](https://github.com/kpgc10kai/Shark-en/blob/2a5851563cf1e542b02c979fff14d305e842df46/README.md) and linked port log. The OPG07 result is specific to the Japanese au build; do not transfer it to other Find X9 variants sharing a kernel string. The Find X9 Ultra entries are profiles, not hardware verification by this repository.
 
 - OPPO Pad 4 Pro uses a different root path (UMH) in ghostlock-oneplus.
 - ghostlock-oneplus has extracted offsets awaiting a device run for OPPO Reno10 Pro+ (`CPH2521`, `5.10.236`) and OPPO Find X9 Pro (`PLG110`, `6.12.23`). Its not-feasible list includes OPPO Find X9 Ultra. Check both before trying a build.
