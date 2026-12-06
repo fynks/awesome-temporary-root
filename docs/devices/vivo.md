@@ -17,6 +17,7 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 
 | Device / status | Model | Kernel / loader |
 | --- | --- | --- |
+| vivo X300 Ultra (Shark-en)<br><kbd>Tested</kbd><br>[Source](https://github.com/kpgc10kai/Shark-en/blob/2a5851563cf1e542b02c979fff14d305e842df46/ports/v2562/README.md) | V2562 (SM8750) | OriginOS `16.0.7.10 W30` / `17.1.6.41 W30` (same kernel image), `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k`<br>Loader: [Shark-en](https://github.com/kpgc10kai/Shark-en) (`CVE-2026-98260`); dedicated `v2562` runner (APK version not supplied), KernelSU-Next `3.4.2`, bootloader locked, SELinux Enforcing; upstream reports 10/10 app-driven cold boots. Separate ADB soak had 27/30 roots and three panics; this is not the generic `6.12.58` chain. |
 | vivo X200 Ultra<br><kbd>Tested</kbd> | V2454A / PD2454 | `PD2454_A_17.2.13.3.W10` / `17.2.12.0` / `17.2.11.5`, `6.6.127-android15-8-gd489d4ad2a70-abogki567717946-4k`<br>Loaders: [cve-2026-98260-vivo-x200-ultra-temproot](https://github.com/aoxzh/cve-2026-98260-vivo-x200-ultra-temproot) and [InfinityLock](https://github.com/kailashrs/infinitylock-app) (`CVE-2026-98260` -> KernelSU LKM; firmware and kernel must match as a pair) |
 | vivo X300 Pro (Shark-en)<br><kbd>Tested</kbd> | PD2502 / V2502A (MT6993) | `PD2502_A_17.1.13.6.W10` (OriginOS 7 / Android 17, SPL `2026-10-01`), `6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k` (KMI `android16-6.12`, 4 KB pages)<br>Loader: [Shark-en 2.5.16](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.16) (`CVE-2026-98260` `v2502` chain, KernelSU-Next LKM); upstream reports 3/3 cold-boot runs on 2026-12-02. |
 | iQOO Neo9<br><kbd>Tested</kbd> | PD2338 | GhostLock (futex PI) chain<br>Loader: [iqoo-neo9-ghostlock-pc](https://github.com/AuroraMythweaver/iqoo-neo9-ghostlock-pc) (PC-side ADB driver plus payload pack) |
@@ -47,6 +48,8 @@ Upstream references: [RootMyVivo catalog](https://github.com/zenyxx-xd/RootMyViv
 | iQOO 13 (V2408A / PD2408) | `6.6.89-android15-8-g6bf8136549d7-abogki463261049-4k` |
 
 ## Compatibility notes
+
+Shark-en X300 Ultra evidence checked **2026-12-06** against the [pinned port log](https://github.com/kpgc10kai/Shark-en/blob/2a5851563cf1e542b02c979fff14d305e842df46/ports/v2562/README.md). This is an upstream hardware report, not Maintainer Verified here. Its dedicated vendor-hook handling and exact kernel do not establish support for X300 or X300 Pro builds.
 
 - RootMyVivo's README names iQOO Neo 11 (`PD2520`) on both `6.6.89` and `6.6.127` as verified by the author, and iQOO Z10 Turbo Pro (`PD2453`) as working for users. The active catalog has no Neo 11 entry, so treat the README's Neo 11 result as an upstream author claim rather than a selectable catalog target. It lists iQOO 13 India (`I2401`), iQOO Neo10 Pro (`PD2426`), vivo X200 (`PD2415`), and vivo X200 Pro (`PD2405`) as built ports that still need an on-device run. The X200 row above is confirmed through GhostLock-X200, not RootMyVivo.
 - The catalog also lists experimental iQOO Z9 Turbo (`PD2352`) and iQOO Neo 10 (`PD2425`) builds, but marks both off after a geometry miss: the waiter sits `0x70` shallower and the MCAST copy misses the lock by 8 bytes, so about 36% of runs panic.

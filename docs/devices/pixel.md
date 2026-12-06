@@ -26,7 +26,7 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | Pixel 10a (TimerRoot)<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/47) | `stallion`, US/unlocked (`google/stallion/stallion`); `CP3A.261005.005`, `6.1.162-android14-11-g9dd05ae3a1de-ab16261587` (Android 17, SPL `2026-10-05`, 4 KB pages)<br>Loader: [TimerRoot](https://github.com/MVN123123123123123/TimerRoot) `0.41` (beta-test branch); KernelSU `3.3.1` (`32680-5`, Custom) late-loaded LKM; CVE-2026-98260; manager reported `Working [Jailbreak mode]` | `android14-6.1` |
 | Pixel 9, 9a<br><kbd>Tested</kbd> | `CP2A.260705.006`; Pixel 9 also `AD1A.240905.004` | `android14-6.1` |
 | Pixel 9 (TimerRoot)<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/52) | `tokay_beta`, `DP11.261030.003` (Android 17 QPR3 Beta 4, SPL `2026-10-05`), `6.1.176-android14-11-g6d8630162a37-ab16707926` (4 KB pages)<br>Loader: [TimerRoot](https://github.com/MVN123123123123123/TimerRoot) custom `.conf` with offsets extracted from `boot.img` (push to `/data/local/tmp`, then prepare the binary in the app); SukiSU late-loaded | `android14-6.1` |
-| Pixel 9 Pro, 9 Pro XL, 9 Pro Fold<br><kbd>Tested</kbd> | `CP2A.260705.006` | `android15-6.1` |
+| Pixel 9 Pro, 9 Pro XL, 9 Pro Fold<br><kbd>Tested</kbd> | `CP2A.260705.006` | `android14-6.1` |
 | Pixel 8, 8 Pro<br><kbd>Tested</kbd> | `CP2A.260705.006` | `android14-6.1` |
 | Pixel 8a<br><kbd>Tested</kbd> | `CP2A.260805.005` | `android14-6.1` |
 | Pixel 7, 7 Pro<br><kbd>Tested</kbd> | `CP2A.260705.006`; Pixel 7 also `BP2A.250705.008` | `android14-6.1` |
@@ -42,6 +42,8 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 Upstream reference: [Root My Pixel supported devices](https://github.com/alex193a/Root-My-Pixel#supported-devices--build-profiles), [TimerRoot supported devices](https://github.com/MVN123123123123123/TimerRoot/blob/main/docs/supported-devices.md).
 
 ## Compatibility notes
+
+Root My Pixel KMI checked **2026-12-06** against its [pinned build matrices](https://github.com/alex193a/Root-My-Pixel/blob/00840145fe086cfb086b40a36c4cae3783d48452/README.md): Pixel 9 Pro (`caiman`), 9 Pro XL (`komodo`), and 9 Pro Fold (`comet`) on `CP2A.260705.006` use `android14-6.1` (upstream kernel prefix `6.1.157-android14-11`, full release not supplied in the matrix), not `android15-6.1`. This corrects metadata only and does not verify a new build.
 
 - Root My Pixel reports the exploit is unreliable. Many users needed more than 20 attempts, and a failed attempt can reboot the phone.
 - [GhostLock App](https://github.com/YuKongA/ghostlock-app) also has Pixel 7, 9a, 9 Pro, and 9 Pro Fold profiles, but those are candidates, not confirmed targets.
