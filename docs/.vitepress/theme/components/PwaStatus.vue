@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { useWindowEvents } from './useWindowEvents'
 
 // Install prompt for the home page. Offline and update notices live in
 // PwaNotices.vue so the service worker is registered only once.
@@ -28,15 +29,9 @@ onMounted(() => {
   isStandalone.value = nav.standalone === true
     || window.matchMedia('(display-mode: standalone)').matches
     || window.matchMedia('(display-mode: fullscreen)').matches
-  isIOS.value = /iphone|ipad|ipod/i.test(nav.userAgent)
-    || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1)
-  window.addEventListener('beforeinstallprompt', onBeforeInstall)
-  window.addEventListener('appinstalled', onInstalled)
+  isIOS.value = /iphone|ipad|ipod/i.test(nav.userAgent) || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1)
 })
-onBeforeUnmount(() => {
-  window.removeEventListener('beforeinstallprompt', onBeforeInstall)
-  window.removeEventListener('appinstalled', onInstalled)
-})
+useWindowEvents({ beforeinstallprompt: onBeforeInstall, appinstalled: onInstalled })
 
 async function install() {
   const prompt = deferredPrompt.value

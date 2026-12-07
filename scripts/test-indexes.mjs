@@ -6,44 +6,51 @@ import {
   buildQueryState,
   filterDevices,
   filterModules,
+  KINDS,
+  statusIcon,
+  matchScore,
+  methodOf,
+  METHODS,
   parseDiagnostics,
   parseQueryState,
-  provenanceOf,
+  STATUS_LABELS,
 } from '../docs/.vitepress/theme/filters.ts'
 
 const files = (await Array.fromAsync(new Bun.Glob('docs/devices/*.md').scan())).map(file => `${process.cwd()}/${file}`)
 const devices = await devicesLoader.load(files)
 const modules = await modulesLoader.load([`${process.cwd()}/docs/modules/index.md`])
+const devicePages = files.filter(file => !file.endsWith('/index.md'))
 
 // Every Markdown table row is indexed; nothing is silently dropped.
-const deviceTables = await Promise.all(files.filter(file => !file.endsWith('/index.md')).map(async file => {
+const countRows = (text, heading) =>
+  (text.split(`## ${heading}`)[1]?.split(/^## /m)[0] ?? '')
+    .split('\n').filter(line => line.startsWith('|')).length - 2
+
+const deviceRows = await devicePages.reduce(async (total, file) => {
   const text = await readFile(file, 'utf8')
-  const main = text.split('## Supported builds')[1].trimStart().split('\n\n')[0]
+  const builds = text.split('## Supported builds')[1].trimStart().split('\n\n')[0]
   const profiles = text.split('### Upstream kernel profiles')[1]?.split(/^## /m)[0] ?? ''
-  return [main, profiles].reduce((count, table) => count + Math.max(0, table.split('\n').filter(line => line.startsWith('|')).length - 2), 0)
-}))
-assert.equal(devices.length, deviceTables.reduce((a, b) => a + b, 0), 'every device row is indexed')
+  return (await total) + [builds, profiles].reduce((count, table) =>
+    count + Math.max(0, table.split('\n').filter(line => line.startsWith('|')).length - 2), 0)
+}, Promise.resolve(0))
+assert.equal(devices.length, deviceRows, 'every device row is indexed')
+
 const moduleText = await readFile('docs/modules/index.md', 'utf8')
-const moduleRows = ['Module list', 'App list', 'Not recommended'].reduce((count, heading) => {
-  const table = moduleText.split(`## ${heading}`)[1].split(/^## /m)[0]
-  return count + table.split('\n').filter(line => line.startsWith('|')).length - 2
-}, 0)
-assert.equal(modules.length, moduleRows, 'every module and app row is indexed')
+assert.equal(modules.length,
+  ['Module list', 'App list', 'Not recommended'].reduce((count, heading) => count + countRows(moduleText, heading), 0),
+  'every module and app row is indexed')
 
 // Stable, unique identifiers for Vue keys.
 assert.equal(new Set(devices.map(entry => entry.id)).size, devices.length, 'device ids are unique')
 assert.equal(new Set(modules.map(entry => entry.id)).size, modules.length, 'module ids are unique')
 
-// Status vocabulary, provenance separation, source URLs and sanitized HTML.
-const VOCABULARY = new Set([
-  'Maintainer Verified', 'User Reported', 'Tested', 'Experimental',
-  'Upstream profile', 'Unverified candidate', 'Not supported', 'Unknown',
-])
+// Status vocabulary, evidence levels, source URLs and sanitized HTML.
 for (const entry of devices) {
-  for (const status of entry.statuses) assert(VOCABULARY.has(status), `unknown status "${status}" on ${entry.name}`)
-  if (entry.statuses.includes('Upstream profile')) {
-    assert.equal(provenanceOf(entry), 'profile', `${entry.name}: profile entry stays profile-only`)
-  }
+  for (const status of entry.statuses) assert(status in STATUS_LABELS, `unknown status "${status}" on ${entry.name}`)
+  assert(KINDS.includes(entry.kind), `${entry.name}: known evidence level`)
+  assert.equal(entry.kind, entry.statuses
+    .map(status => STATUS_LABELS[status])
+    .sort((a, b) => KINDS.indexOf(a) - KINDS.indexOf(b))[0] ?? 'hardware', `${entry.name}: strongest evidence level`)
   if (entry.sourceUrl) assert(/^https?:\/\//.test(entry.sourceUrl), `${entry.name}: source URL is http(s)`)
   for (const column of entry.columns) {
     assert(!/<script|\son\w+\s*=|javascript:/i.test(column.html), `${entry.name}: unsafe HTML`)
@@ -53,25 +60,62 @@ for (const entry of devices) {
 // Every date in device sources is a real ISO calendar date.
 for (const file of files) {
   for (const [, value] of (await readFile(file, 'utf8')).matchAll(/\b(\d{4}-\d{2}-\d{2})\b/g)) {
-    const [y, m, d] = value.split('-').map(Number)
-    const date = new Date(Date.UTC(y, m - 1, d))
-    assert(date.getUTCMonth() === m - 1 && date.getUTCDate() === d, `invalid date ${value} in ${file}`)
+    const [year, month, day] = value.split('-').map(Number)
+    const date = new Date(Date.UTC(year, month - 1, day))
+    assert(date.getUTCMonth() === month - 1 && date.getUTCDate() === day, `invalid date ${value} in ${file}`)
   }
 }
 
-// Search and filters.
-assert(filterDevices(devices, 'OPD2415 64560', 'OnePlus', 'Experimental').some(entry => entry.name.includes('Pad 3')))
-assert.equal(filterDevices(devices, 'Sony Xperia 5 IV', '', 'Upstream profile').length, 1)
-assert(filterDevices(devices, 'Root My Pixel', 'Google Pixel', '').length > 0)
-assert.equal(filterDevices(devices, 'OPD2415', 'Google Pixel', '').length, 0)
-assert(filterModules(modules, 'Magisk', 'Not recommended', 'Not recommended', 'Not recommended').some(entry => entry.notes.includes('hardbrick')))
-assert.equal(filterModules(modules, 'certainly-not-a-module-name', '', '', '').length, 0)
-for (const level of ['hardware', 'experimental', 'profile']) {
-  assert(filterDevices(devices, '', '', '', { provenance: level }).every(entry => provenanceOf(entry) === level), `${level} filter`)
+// Search and filters: exact build strings, brands, evidence levels and methods.
+const pad = devices.find(entry => entry.name.includes('Pad 3') && entry.name.includes('64560'))
+assert(pad, 'OnePlus Pad 3 CVE row is indexed')
+const padText = [pad.name, pad.kernel, pad.loader, ...pad.columns.map(column => column.html)].join(' ').toLowerCase()
+for (const token of ['opd2415', '64560']) assert(padText.includes(token), `Pad 3 row carries ${token}`)
+assert.equal(filterDevices([pad], { q: 'OPD2415 64560' }).length, 1, 'model and kernel search')
+assert.equal(filterDevices([pad], { q: 'OPD2415' }).length, 1, 'model search')
+assert.equal(filterDevices(devices, { q: 'Sony Xperia 5 IV', kind: 'profile' }).length, 1, 'one profile match')
+assert.equal(filterDevices(devices, { q: 'OPD2415', brand: 'Google Pixel' }).length, 0, 'facets combine')
+for (const kind of KINDS) {
+  assert(filterDevices(devices, { kind }).every(entry => entry.kind === kind), `${kind} filter`)
 }
+// The method facet only offers methods that match rows, and each option filters.
+for (const method of new Set(devices.map(methodOf).filter(Boolean))) {
+  const matched = filterDevices(devices, { method })
+  assert(matched.length > 0, `${method} has matches`)
+  assert(matched.every(entry => methodOf(entry) === method), `${method} filter is exact`)
+  const named = method === 'Other'
+    ? matched.every(entry => !METHODS.some(name => `${entry.loader} ${entry.kernel}`.toLowerCase().includes(name.toLowerCase())))
+    : matched.every(entry => `${entry.loader} ${entry.kernel}`.toLowerCase().includes(method.toLowerCase()))
+  assert(named, `${method} is named by each row`)
+}
+assert(METHODS.includes('GhostLock') && METHODS.includes('DirtyFrag'), 'method vocabulary covers the main loaders')
+const sorted = filterDevices(devices, { sort: 'name' })
+assert(sorted.every((entry, index) => index === 0 || sorted[index - 1].name.localeCompare(entry.name) <= 0), 'name sort')
+assert(filterModules(modules, { q: 'Magisk', status: 'Not recommended' }).some(entry => entry.notes.includes('hardbrick')), 'module notes are searchable')
+assert.equal(filterModules(modules, { q: 'certainly-not-a-module-name' }).length, 0, 'no match')
 
-// URL query state round-trips.
+// Status icons are per label, not per evidence level: a mere report never
+// renders as a full ✓, and an unlabelled row still gets a marker.
+const reported = devices.find(entry => entry.statuses.includes('User Reported') && !entry.statuses.includes('Tested'))
+assert(reported, 'a User Reported-only row exists')
+assert.equal(statusIcon(reported.status), '◐', 'User Reported renders as a half mark')
+assert.equal(statusIcon('Tested'), '✓', 'Tested renders as a full mark')
+assert.equal(statusIcon('Not supported'), '✕', 'unsupported rows render an ✕')
+assert.equal(statusIcon('nonsense'), '·', 'an unknown label still gets a marker')
+
+// Every row resolves to a method bucket, so no row is unreachable by Method.
+assert(devices.every(entry => typeof methodOf(entry) === 'string'), 'every row has a method bucket')
+assert(devices.some(entry => methodOf(entry) === 'Other'), 'the Other bucket is populated')
+
+// A pasted uname resolves to its own row before any other candidate.
+const ownKernel = devices.find(entry => entry.kernel.startsWith('6.1.162'))
+assert(ownKernel, 'a 6.1.162 row exists')
+assert.equal(matchScore(ownKernel, parseDiagnostics(`[ro.product.model]: [x]\n${ownKernel.kernel}\n4096`)), 4,
+  'an exact kernel dump scores 4')
+
+// URL query state round-trips, and empty values are dropped.
 assert.deepEqual(parseQueryState(buildQueryState({ q: 'OPD2415', brand: 'OnePlus', status: '' })), { q: 'OPD2415', brand: 'OnePlus' })
+assert.deepEqual(parseQueryState(buildQueryState({ q: '', brand: '' })), {}, 'empty query state')
 
 // Pasted getprop / uname output is parsed client-side.
 const diag = parseDiagnostics('[ro.product.model]: [SM-S948B]\n[ro.product.device]: [m3q]\n6.12.30-android16-5-pd30ff70-abogkiS948BXXS4AZHL-4k\n4096')

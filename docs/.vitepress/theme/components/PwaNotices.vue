@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useRegisterSW } from 'virtual:pwa-register/vue'
+import { useWindowEvents } from './useWindowEvents'
 
 // Site-wide PWA notices, mounted once in the layout. The service worker uses
 // `registerType: 'prompt'`, so a new version never reloads the page on its
@@ -9,18 +10,9 @@ const { needRefresh, offlineReady, updateServiceWorker } = useRegisterSW()
 
 const isOnline = ref(true)
 const updating = ref(false)
-const setOnline = () => { isOnline.value = true }
-const setOffline = () => { isOnline.value = false }
 
-onMounted(() => {
-  isOnline.value = window.navigator.onLine
-  window.addEventListener('online', setOnline)
-  window.addEventListener('offline', setOffline)
-})
-onBeforeUnmount(() => {
-  window.removeEventListener('online', setOnline)
-  window.removeEventListener('offline', setOffline)
-})
+onMounted(() => { isOnline.value = window.navigator.onLine })
+useWindowEvents({ online: () => { isOnline.value = true }, offline: () => { isOnline.value = false } })
 
 async function reload() {
   updating.value = true

@@ -1,97 +1,60 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { data as entries } from '../../data/modules.data'
-import { buildQueryState, filterModules, parseQueryState } from '../filters'
+import { filterModules } from '../filters'
+import FacetSelect from './FacetSelect.vue'
+import { useUrlState } from './useUrlState'
 
-const query = ref('')
-const category = ref('')
-const status = ref('')
-const kind = ref('')
+const state = useUrlState(['q', 'category', 'status', 'kind'] as const)
 const limit = ref(30)
 
-const categories = [...new Set(entries.map(e => e.category))].sort()
-const statuses = [...new Set(entries.map(e => e.status))].sort()
-const filtered = computed(() => filterModules(entries, query.value, category.value, status.value, kind.value))
-
-function applyState(state: Record<string, string>) {
-  query.value = state.q ?? ''
-  category.value = state.category ?? ''
-  status.value = state.status ?? ''
-  kind.value = state.kind ?? ''
+/** A dropdown facet: the state key it edits and the options it offers. */
+interface Facet {
+  key: 'kind' | 'category' | 'status'
+  label: string
+  empty: string
+  options: { value: string; label: string }[]
 }
 
-function syncUrl() {
-  if (typeof window === 'undefined') return
-  const qs = buildQueryState({
-    q: query.value.trim(),
-    category: category.value,
-    status: status.value,
-    kind: kind.value,
-  })
-  window.history.replaceState(null, '', `${window.location.pathname}${qs}${window.location.hash}`)
-}
+const values = (items: readonly string[]): { value: string; label: string }[] =>
+  [...new Set(items)].sort().map(value => ({ value, label: value }))
 
-function onPopState() {
-  applyState(parseQueryState(window.location.search))
-}
+/** Every dropdown facet, in one place. */
+const FACETS: Facet[] = [
+  { key: 'kind', label: 'Type', empty: 'All types', options: [...new Set(entries.map(entry => entry.kind))].map(kind => ({ value: kind, label: kind })) },
+  { key: 'category', label: 'Category', empty: 'All categories', options: values(entries.map(entry => entry.category)) },
+  { key: 'status', label: 'Status', empty: 'All statuses', options: values(entries.map(entry => entry.status)) },
+]
+const filtered = computed(() => filterModules(entries, state))
+const visible = computed(() => filtered.value.slice(0, limit.value))
 
-onMounted(() => {
-  applyState(parseQueryState(window.location.search))
-  window.addEventListener('popstate', onPopState)
-})
-onUnmounted(() => {
-  if (typeof window !== 'undefined') window.removeEventListener('popstate', onPopState)
-})
-
-watch([query, category, status, kind], () => {
-  limit.value = 30
-  syncUrl()
-})
-
-function clearAll() {
-  query.value = ''
-  category.value = ''
-  status.value = ''
-  kind.value = ''
-}
+watch(state, () => { limit.value = 30 })
+const clearAll = (): void => { for (const key of Object.keys(state)) state[key] = '' }
 </script>
+
 <template>
   <div class="explorer">
     <div class="explorer-controls module-controls">
       <label class="explorer-search">
         Search modules and apps
-        <input v-model="query" type="search" placeholder="Name, category or note" autocomplete="off">
+        <input v-model="state.q" type="search" placeholder="Name, category or note" autocomplete="off">
       </label>
-      <label>
-        Type
-        <select v-model="kind">
-          <option value="">All types</option>
-          <option>Module</option>
-          <option>App</option>
-          <option>Not recommended</option>
-        </select>
-      </label>
-      <label>
-        Category
-        <select v-model="category">
-          <option value="">All categories</option>
-          <option v-for="c in categories" :key="c" :value="c">{{ c }}</option>
-        </select>
-      </label>
-      <label>
-        Status
-        <select v-model="status">
-          <option value="">All statuses</option>
-          <option v-for="s in statuses" :key="s" :value="s">{{ s }}</option>
-        </select>
-      </label>
+      <FacetSelect
+        v-for="facet in FACETS"
+        :key="facet.key"
+        :model-value="state[facet.key]"
+        :label="facet.label"
+        :empty="facet.empty"
+        :options="facet.options"
+        @update:model-value="state[facet.key] = $event"
+      />
     </div>
     <p class="result-count" role="status" aria-live="polite">
       {{ filtered.length }} matching {{ filtered.length === 1 ? 'entry' : 'entries' }}
       <span>· Reports are not a guarantee for your device.</span>
     </p>
     <div class="module-list">
-      <article v-for="entry in filtered.slice(0, limit)" :key="entry.id" class="module-row">
+      <article v-for="entry in visible" :key="entry.id" class="module-row">
         <div>
           <strong v-html="entry.name"></strong>
           <div class="module-meta">{{ entry.kind }} · {{ entry.category }}</div>
