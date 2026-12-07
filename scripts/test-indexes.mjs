@@ -5,6 +5,7 @@ import modulesLoader from '../docs/.vitepress/data/modules.data.ts'
 import {
   buildQueryState,
   filterDevices,
+  isApproximate,
   filterModules,
   KINDS,
   statusIcon,
@@ -112,6 +113,29 @@ const ownKernel = devices.find(entry => entry.kernel.startsWith('6.1.162'))
 assert(ownKernel, 'a 6.1.162 row exists')
 assert.equal(matchScore(ownKernel, parseDiagnostics(`[ro.product.model]: [x]\n${ownKernel.kernel}\n4096`)), 4,
   'an exact kernel dump scores 4')
+
+// A typo still finds the device instead of an empty page, and says so.
+const typo = filterDevices(devices, { q: 'samsng' })
+assert(typo.length > 0, 'a typo still returns rows')
+assert.equal(filterDevices(devices, { q: 'samsung' }).every(entry => !isApproximate(['samsung'], entry)), true,
+  'an exact query is never marked approximate')
+assert.equal(typo.every(entry => isApproximate(['samsng'], entry)), true,
+  'a typo-only query is marked approximate')
+assert.equal(filterDevices(devices, { q: 'qqqqqqq' }).length, 0, 'gibberish still returns nothing')
+
+// A search ranks by where it matched: the device named comes before its
+// brand-mates, which come before a mention buried in a card field.
+const ranked = filterDevices(devices, { q: 'redmi' })
+assert(/^Redmi/i.test(ranked[0].name), `a name match ranks first (got ${ranked[0].name})`)
+
+// Model and build codes must match exactly: OPD2415 and PD2415 are different
+// devices, so no amount of typo tolerance may merge them.
+const code = filterDevices(devices, { q: 'OPD2415' })
+assert(code.length > 0, 'a model code finds its rows')
+assert(code.every(entry => !entry.name.startsWith('vivo')), 'OPD2415 does not pull in the vivo PD2415 row')
+assert.equal(code.every(entry => !isApproximate(['OPD2415'], entry)), true, 'a code match is exact, not approximate')
+assert.equal(filterDevices(devices, { q: 'PD2415' }).some(entry => entry.name.startsWith('OnePlus Pad 3')), true,
+  'PD2415 finds the Pad 3 as well')
 
 // URL query state round-trips, and empty values are dropped.
 assert.deepEqual(parseQueryState(buildQueryState({ q: 'OPD2415', brand: 'OnePlus', status: '' })), { q: 'OPD2415', brand: 'OnePlus' })

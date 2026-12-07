@@ -7,6 +7,7 @@ import {
   matchScore,
   DIAGNOSTICS,
   KIND_LIST,
+  isApproximate,
   statusIcon,
   methodOf,
   parseDiagnostics,
@@ -44,6 +45,16 @@ const FACETS: Facet[] = [
 ]
 
 const filtered = computed(() => filterDevices(devices, state))
+
+/**
+ * A query containing nothing the index spells exactly is a guess, not a match.
+ * Say so, so an approximate result is never read as a confirmed device.
+ */
+const approximate = computed(() => {
+  const tokens = state.q.toLowerCase().match(/[a-z]{4,}/g) ?? []
+  return tokens.length > 0 && filtered.value.length > 0
+    && filtered.value.every(entry => isApproximate(tokens, entry))
+})
 
 /** The filter chips shown for the facets that are actually set. */
 const active = computed(() => [
@@ -138,8 +149,9 @@ watch(state, () => { limit.value = 24 })
       <button type="button" class="filter-chip filter-chip-clear" @click="clearAll">Clear all</button>
     </div>
     <p class="result-count" role="status" aria-live="polite">
-      {{ filtered.length }} matching {{ filtered.length === 1 ? 'entry' : 'entries' }}
-      <span>· Match the exact build before proceeding.</span>
+      {{ filtered.length }} {{ approximate ? 'possible' : 'matching' }} {{ filtered.length === 1 ? 'entry' : 'entries' }}
+      <span v-if="approximate">· Nothing matches “{{ state.q.trim() }}” exactly. These are close spellings only — confirm the model and build.</span>
+      <span v-else>· Match the exact build before proceeding.</span>
     </p>
     <div class="device-grid">
       <article v-for="device in visible" :key="device.id" class="device-card">
@@ -161,7 +173,9 @@ watch(state, () => { limit.value = 24 })
       </article>
     </div>
     <div v-if="!filtered.length" class="empty-state">
-      <p><strong>No exact match found.</strong> Try a shorter model or kernel string, or clear the filters below.</p>
+      <p v-if="state.q.trim() && !active.length"><strong>Nothing matches “{{ state.q.trim() }}”, even approximately.</strong>
+        Try the model number from <code>adb shell getprop ro.product.model</code>, a kernel string, or a brand name.</p>
+      <p v-else><strong>No exact match found.</strong> Try a shorter model or kernel string, or clear the filters below.</p>
       <p>No result does not prove a device is unsupported — it only means this index has no record matching your query.</p>
       <button type="button" class="show-more" @click="clearAll">Clear all filters</button>
     </div>

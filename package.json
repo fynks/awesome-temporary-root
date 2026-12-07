@@ -12,7 +12,8 @@
     "dev": "bun scripts/sync-readme.mjs && bunx vitepress dev docs --host 0.0.0.0",
     "build": "bun scripts/sync-readme.mjs && bunx vitepress build docs",
     "preview": "bunx vitepress preview docs --host 0.0.0.0",
-    "check": "bun scripts/sync-readme.mjs && bun check",
+    "check": "bun scripts/sync-readme.mjs && bun check && vue-tsc --noEmit -p tsconfig.json",
+    "check:ts": "bun check",
     "test:indexes": "bun scripts/test-indexes.mjs",
     "test:build": "bun scripts/test-build.mjs"
   },
@@ -20,8 +21,10 @@
     "@types/node": "^26.6.11",
     "@vite-pwa/vitepress": "^2.0.6",
     "magicast": "^0.5.5",
+    "typescript": "^5",
     "vitepress": "2.0.0-alpha.21",
     "vitepress-plugin-llms": "^1.15.0",
-    "vue": "^3.5.47"
+    "vue": "^3.5.47",
+    "vue-tsc": "^3"
   }
 }
