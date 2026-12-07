@@ -1,25 +1,17 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { createMarkdownRenderer } from 'vitepress'
-import { parseMarkdownTable, rowId, sanitizeInlineHtml, sectionLines, stripToText } from './markdown-table.ts'
+import { parseTable, plain, rowId, sanitize, section } from './markdown-table.ts'
+import type { ModuleEntry } from '../theme/filters'
 
-export interface ModuleEntry {
-  /** Stable identifier (never an array index). */
-  id: string
-  name: string
-  category: string
-  status: string
-  notes: string
-  kind: string
-  search: string
-}
 declare const data: ModuleEntry[]
 export { data }
 
-const SECTIONS: [string, string, number][] = [
-  ['Module list', 'Module', 4],
-  ['App list', 'App', 4],
-  ['Not recommended', 'Not recommended', 3],
+/** One table per kind; `Not recommended` has no category column. */
+const TABLES: readonly { heading: string; kind: string; columns: number }[] = [
+  { heading: 'Module list', kind: 'Module', columns: 4 },
+  { heading: 'App list', kind: 'App', columns: 4 },
+  { heading: 'Not recommended', kind: 'Not recommended', columns: 3 },
 ]
 
 export default {
@@ -28,30 +20,24 @@ export default {
     const file = files[0]
     const text = await readFile(file, 'utf8')
     const md = await createMarkdownRenderer(resolve(process.cwd(), 'docs'))
-    const entries: ModuleEntry[] = []
-    const seen = new Set<string>()
-    for (const [heading, kind, columns] of SECTIONS) {
-      const section = sectionLines(text, heading)
-      if (!section) throw new Error(`Missing ${heading} in ${file}`)
-      const { rows } = parseMarkdownTable(section.lines, file, section.startLine, columns)
-      for (const { cells, line } of rows) {
+    const render = (markdown: string): string => sanitize(md.renderInline(markdown))
+    return TABLES.flatMap(({ heading, kind, columns }) => {
+      const found = section(text, `## ${heading}`)
+      if (!found) throw new Error(`Missing ${heading} in ${file}`)
+      return parseTable(found.lines, file, found.startLine, columns).rows.map(({ cells, line }) => {
         const [name, category, status, notes] = kind === 'Not recommended'
-          ? [cells[0], 'Not recommended', cells[1], cells[2]]
+          ? [cells[0], kind, cells[1], cells[2]]
           : cells
-        const id = rowId(kind, stripToText(name), String(line))
-        if (seen.has(id)) throw new Error(`Duplicate module entry id ${id} in ${file} at line ${line}`)
-        seen.add(id)
-        entries.push({
-          id,
-          name: sanitizeInlineHtml(md.renderInline(name)),
+        return {
+          id: rowId(kind, plain(name), String(line)),
+          name: render(name),
           category,
           status,
-          notes: sanitizeInlineHtml(md.renderInline(notes)),
+          notes: render(notes),
           kind,
-          search: `${stripToText(cells.join(' '))} ${kind}`.toLowerCase(),
-        })
-      }
-    }
-    return entries
+          search: plain(cells.join(' ')).toLowerCase(),
+        }
+      })
+    })
   },
 }

@@ -1,14 +1,74 @@
-import type { DeviceEntry } from '../data/devices.data'
-import type { ModuleEntry } from '../data/modules.data'
+/** Minimal shape of an indexed device entry, as stored in `devices.data.ts`. */
+/** One rendered table column of a device row. */
+export interface DeviceColumn {
+  label: string
+  html: string
+}
+
+export interface DeviceEntry {
+  /** Stable identifier (never an array index). */
+  id: string
+  brand: string
+  page: string
+  name: string
+  kind: DeviceKind
+  /** The `<kbd>` labels in source order. */
+  statuses: readonly DeviceStatus[]
+  /** The labels as one display string (`Tested · Experimental`). */
+  status: string
+  /** First kernel-looking backtick span, when present. */
+  kernel: string
+  /** Loader text after `Loader:` / `Guide:`, when present. */
+  loader: string
+  sourceUrl: string | null
+  columns: readonly DeviceColumn[]
+}
+
+/** Minimal shape of an indexed module entry, as stored in `modules.data.ts`. */
+export interface ModuleEntry {
+  id: string
+  name: string
+  category: string
+  status: string
+  notes: string
+  kind: string
+  search: string
+}
 
 /**
- * Normalize text for search: lowercase, accent-insensitive, and
- * punctuation-insensitive *between* tokens. Dots, hyphens and underscores
- * inside a token are kept so `6.12.69` or `SM-S948B` match as whole strings
- * instead of loose numeric fragments.
+ * Evidence level of a device row, most specific first. A closed union, so the
+ * UI cannot invent a fifth level: `profile` is a kernel profile with no
+ * hardware run, `failed` is a run that did not root, `experimental` is a
+ * partial or unstable run, and `hardware` is a run that rooted.
  */
-export function normalize(text: string): string {
-  return text
+export type DeviceKind = 'hardware' | 'experimental' | 'profile' | 'failed'
+
+/** The `<kbd>` vocabulary, plus `Unknown` for rows that carry no label. */
+export type DeviceStatus = keyof typeof STATUS_LABELS
+
+/** Statuses that map onto one evidence level; the loader validates the rest. */
+export const STATUS_LABELS = {
+  'Maintainer Verified': 'hardware',
+  'User Reported': 'hardware',
+  Tested: 'hardware',
+  Experimental: 'experimental',
+  'Upstream profile': 'profile',
+  'Unverified candidate': 'profile',
+  'Not supported': 'failed',
+  Unknown: 'hardware',
+} as const satisfies Record<string, DeviceKind>
+
+/**
+ * Client search and filtering for the explorers. Each device row ships its
+ * rendered columns; the folded search text is derived here once per device and
+ * cached, so the client payload carries no duplicate plain-text copy.
+ *
+ * Pure module: no imports at runtime, so it is testable from Node/Bun directly.
+ */
+
+/** Fold for search: lowercase, accent-free, punctuation-free between tokens. */
+export const normalize = (text: string): string =>
+  text
     .toLowerCase()
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -17,157 +77,299 @@ export function normalize(text: string): string {
     .map(token => token.replace(/^[._-]+|[._-]+$/g, ''))
     .filter(Boolean)
     .join(' ')
+
+const ENTITIES: readonly (readonly [string, string])[] = [
+  ['&lt;', '<'],
+  ['&gt;', '>'],
+  ['&quot;', '"'],
+  ['&#0?39;', "'"],
+  ['&amp;', '&'],
+]
+
+/** Fold the plain text of a rendered HTML fragment. */
+const foldHtml = (html: string): string =>
+  normalize(ENTITIES.reduce((text, [pattern, value]) => text.replaceAll(pattern, value), html).replace(/<[^>]+>/g, ' '))
+
+interface Haystack {
+  /** Folded text, for token matching. */
+  text: string
+  /** The same text with no spaces, so a token can span words. */
+  compact: string
+  /** Distinct tokens, for typo tolerance. */
+  tokens: string[]
+  /** Folded device name; the strongest place a query can match. */
+  name: string
+  /** Folded brand; weaker than the name, stronger than a card field. */
+  brand: string
 }
 
-export function tokenize(query: string): string[] {
-  return normalize(query).split(' ').filter(Boolean)
+const haystacks = new WeakMap<DeviceEntry, Haystack>()
+
+/** Searchable text of a device, folded once and cached. */
+function haystack(entry: DeviceEntry): Haystack {
+  const cached = haystacks.get(entry)
+  if (cached) return cached
+  const text = normalize([entry.name, entry.brand, entry.status, ...entry.columns.map(column => foldHtml(column.html))].join(' '))
+  const name = normalize(entry.name)
+  const brand = normalize(entry.brand)
+  const built = { text, compact: text.replaceAll(' ', ''), tokens: [...new Set(text.split(' '))], name, brand }
+  haystacks.set(entry, built)
+  return built
 }
 
-function decodeEntities(text: string): string {
-  return text
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0?39;/g, "'")
-    .replace(/&amp;/g, '&')
-}
+/** Searchable text of a device, folded once and cached. */
+export const searchText = (entry: DeviceEntry): string => haystack(entry).text
 
-const deviceSearchCache = new WeakMap<DeviceEntry, { text: string, compact: string }>()
+/** Fold a query once, then test every entry against the same tokens. */
+const tokensOf = (query: string): string[] => normalize(query).split(' ').filter(Boolean)
+
+/** Every folded token must appear; a 4+ character token may span words. */
+const matches = (tokens: readonly string[], text: string): boolean =>
+  tokens.every(token => text.includes(token) || (token.length >= 4 && text.replaceAll(' ', '').includes(token)))
 
 /**
- * Searchable text for a device, derived on demand from the rendered columns
- * (so the client payload does not ship a duplicate plain-text copy).
+ * How many single-character edits turn `a` into `b`, giving up as soon as the
+ * answer is known to exceed `limit`. Only a short window of each token is
+ * inspected, so a long field cannot dominate the cost.
  */
-export function deviceSearchText(entry: DeviceEntry): { text: string, compact: string } {
-  let cached = deviceSearchCache.get(entry)
-  if (!cached) {
-    const text = normalize([
-      entry.brand,
-      entry.page.split('/').pop() ?? '',
-      entry.name,
-      entry.model,
-      entry.kernel,
-      entry.loader,
-      entry.statuses.join(' '),
-      ...entry.columns.map(column => decodeEntities(column.html.replace(/<[^>]+>/g, ' '))),
-    ].join(' '))
-    cached = { text, compact: text.replace(/ /g, '') }
-    deviceSearchCache.set(entry, cached)
+function editsWithin(a: string, b: string, limit: number): number {
+  if (Math.abs(a.length - b.length) > limit) return limit + 1
+  let previous = Array.from({ length: b.length + 1 }, (_, index) => index)
+  for (let i = 1; i <= a.length; i++) {
+    const current = [i]
+    // |i - j| > limit can never finish within `limit`, so skip that band.
+    let rowBest = current[0]
+    const start = Math.max(1, i - limit)
+    const end = Math.min(b.length, i + limit)
+    if (start > 1) current[start - 1] = limit + 1
+    for (let j = start; j <= end; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      current[j] = Math.min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + cost)
+      if (current[j] < rowBest) rowBest = current[j]
+    }
+    if (rowBest > limit) return limit + 1
+    previous = current
   }
-  return cached
+  return previous[b.length] ?? limit + 1
 }
 
-/** Every query token must appear; `pixel10` also matches `Pixel 10`. */
-function matchesText(haystack: { text: string, compact: string }, query: string): boolean {
-  return tokenize(query).every(term => haystack.text.includes(term) || (term.length >= 4 && haystack.compact.includes(term)))
+/**
+ * Only words get typo tolerance. A model or build code (`OPD2415`, `SM-S948B`)
+ * is one character away from a different device, so those must match exactly.
+ */
+const isWord = (token: string): boolean => /^[a-z]{4,}$/.test(token)
+
+/** One edit per five characters, so `pixel` (5) allows one and `kernelsu` (8) allows one. */
+const typoBudget = (token: string): number => (isWord(token) ? Math.floor(token.length / 5) : 0)
+
+/** True when `word` is within the typo budget of `token`; long tokens also match as prefixes. */
+function nearWord(token: string, word: string): boolean {
+  const budget = typoBudget(token)
+  if (budget === 0) return false
+  if (word.startsWith(token)) return true
+  if (word.length < token.length - budget || word.length > token.length + budget) return false
+  return editsWithin(token, word, budget) <= budget
 }
 
-function matches(search: string, query: string): boolean {
-  const text = normalize(search)
-  return matchesText({ text, compact: text.replace(/ /g, '') }, query)
+const EDITS: readonly (readonly [RegExp, string])[] = [
+  [/[aeiou]+/g, ''],
+  [/([a-z])\1+/g, '$1'],
+]
+
+/** Consonant skeleton, so `samsng`, `samsung` and `sm Sung` compare equal. */
+const skeleton = (token: string): string => EDITS.reduce((text, [pattern, to]) => text.replace(pattern, to), token)
+
+/**
+ * Score one query token against a device: `0` when it does not match, higher
+ * is better. An exact name hit scores 4, a brand hit 3, a brand typo 2, a card
+ * field 1, and a consonant-skeleton hit 0.5 — so a real match always outranks
+ * an approximate one, and the device you named outranks its brand-mates.
+ */
+function tokenScore(token: string, hay: Haystack): number {
+  if (hay.name.includes(token)) return 4
+  if (hay.brand.includes(token)) return 3
+  const inBody = hay.text.includes(token) || (token.length >= 4 && hay.compact.includes(token))
+  if (inBody) return 1
+  if (hay.tokens.some(word => nearWord(token, word))) {
+    return hay.name.split(' ').some(word => nearWord(token, word))
+      || hay.brand.split(' ').some(word => nearWord(token, word)) ? 2 : 1
+  }
+  // Last resort: compare consonant skeletons, which absorbs inserted vowels.
+  if (isWord(token) && token.length >= 5) {
+    const stem = skeleton(token)
+    if (stem.length >= 2 && hay.tokens.some(word => skeleton(word).startsWith(stem))) return 0.5
+  }
+  return 0
 }
 
-export type Provenance = 'hardware' | 'experimental' | 'profile' | 'failed'
-
-/** Map the documented status vocabulary to an evidence level. */
-export function provenanceOf(entry: DeviceEntry): Provenance {
-  const statuses = entry.statuses
-  if (statuses.includes('Upstream profile') || statuses.includes('Unverified candidate')) return 'profile'
-  if (statuses.includes('Not supported')) return 'failed'
-  if (statuses.includes('Experimental')) return 'experimental'
-  return 'hardware'
+/** The outcome of matching one device against a query. */
+interface Scored {
+  score: number
+  /** True when a token only matched approximately, so the result is a guess. */
+  fuzzy: boolean
 }
 
-export const PROVENANCE_LABELS: Record<Provenance, string> = {
-  hardware: 'Hardware-tested',
-  experimental: 'Experimental',
-  profile: 'Profile only',
-  failed: 'Not supported',
+/** Score a device against every query token; `undefined` when one does not match. */
+function scoreEntry(tokens: readonly string[], hay: Haystack): Scored | undefined {
+  let score = 0
+  let fuzzy = false
+  for (const token of tokens) {
+    const value = tokenScore(token, hay)
+    if (!value) return undefined
+    // Below 1 means the token was only guessed at, never truly found.
+    if (value < 1) fuzzy = true
+    score += value
+  }
+  return { score, fuzzy }
 }
 
-/** Root-method keywords recognized in loader / kernel text. */
+/** True when a query only matched through typo tolerance rather than exactly. */
+export const isApproximate = (tokens: readonly string[], entry: DeviceEntry): boolean =>
+  scoreEntry(tokens, haystack(entry))?.fuzzy ?? false
+
+/** Root-method keywords recognized in a device's loader or kernel text. */
 export const METHODS = [
   'GhostLock',
   'DirtyFrag',
+  'TimerRoot',
+  'DFRoot',
+  'Shark',
+  'KernelSU',
   'CVE-2026-98260',
   'CVE-2026-64560',
   'CVE-2026-43499',
   'CVE-2026-43284',
-  'CVE-2025-21479',
   'CVE-2026-49881',
-  'Shark',
-  'TimerRoot',
-  'DFRoot',
-  'KernelSU',
+  'CVE-2025-21479',
 ] as const
 
-export function methodOf(entry: DeviceEntry): string {
-  const haystack = deviceSearchText(entry).text
-  for (const method of METHODS) {
-    if (haystack.toLowerCase().includes(method.toLowerCase())) return method
-  }
-  return 'Other'
+export type Method = (typeof METHODS)[number]
+
+/** A method, or `Other` for a row that names none of them. */
+export type MethodName = Method | 'Other'
+
+/** The method a row names, from its loader or kernel text, else `Other`. */
+export const methodOf = (entry: DeviceEntry): MethodName =>
+  METHODS.find(method => `${entry.loader} ${entry.kernel}`.toLowerCase().includes(method.toLowerCase())) ?? 'Other'
+
+/** Every evidence level, most specific first (the loader keeps the first match). */
+export const KINDS = ['profile', 'failed', 'experimental', 'hardware'] as const
+
+/** Evidence-level labels, in display order. */
+export const KIND_UI: Record<DeviceKind, { label: string }> = {
+  hardware: { label: 'Hardware-tested' },
+  experimental: { label: 'Experimental' },
+  profile: { label: 'Profile only' },
+  failed: { label: 'Not supported' },
 }
 
-export interface DeviceFilters {
-  provenance?: string
-  method?: string
-  sort?: string
+/**
+ * The symbol shown beside a row's status labels. Unlike the evidence level this
+ * is per status: `Tested` outranks a mere `User Reported`, so the two carry
+ * different marks even though both are hardware evidence.
+ */
+export const STATUS_ICONS: readonly (readonly [string, string])[] = [
+  ['Maintainer Verified', '✓'],
+  ['Tested', '✓'],
+  ['User Reported', '◐'],
+  ['Experimental', '⚠'],
+  ['Upstream profile', '○'],
+  ['Unverified', '○'],
+  ['Not supported', '✕'],
+]
+
+/** The symbol for a row's status labels, most specific first. */
+export const statusIcon = (status: string): string =>
+  STATUS_ICONS.find(([label]) => status.includes(label))?.[1] ?? '·'
+
+/** Evidence levels in display order, with their labels for the dropdown. */
+export const KIND_LIST: readonly { value: DeviceKind; label: string }[] = (
+  ['hardware', 'experimental', 'profile', 'failed'] as const
+).map(kind => ({ value: kind, label: KIND_UI[kind].label }))
+
+export const SORTS = ['name', 'brand', 'status'] as const
+export type Sort = (typeof SORTS)[number]
+
+/** Sort orders, with the labels the dropdown shows. */
+export const SORT_LIST: readonly { value: Sort; label: string }[] = [
+  { value: 'name', label: 'Device name A–Z' },
+  { value: 'brand', label: 'Brand A–Z' },
+  { value: 'status', label: 'Status A–Z' },
+]
+
+/** Explorer state as read back from the URL: every value is a string. */
+export type QueryState = Readonly<Record<string, string>>
+
+/** A facet value: one string, several labels, or `undefined` when unset. */
+type FacetValue = string | readonly string[] | undefined
+
+/** An empty filter matches everything; otherwise the value must contain it. */
+const facetMatches = (value: FacetValue, filter: string): boolean =>
+  !filter || (Array.isArray(value) ? value.includes(filter) : value === filter)
+
+/** Every facet is independent, so `{}` matches every row. */
+const allFacetsMatch = (values: Record<string, FacetValue>, filters: QueryState): boolean =>
+  Object.entries(filters).every(([facet, filter]) => facetMatches(values[facet], filter))
+
+/** Sort comparators; ties fall back to the name. */
+const COMPARE: Record<Sort, (a: DeviceEntry, b: DeviceEntry) => number> = {
+  name: (a, b) => a.name.localeCompare(b.name),
+  brand: (a, b) => a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name),
+  status: (a, b) => a.status.localeCompare(b.status) || a.name.localeCompare(b.name),
 }
 
-export function filterDevices(
-  entries: DeviceEntry[],
-  query: string,
-  brand: string,
-  status: string,
-  filters: DeviceFilters = {},
-): DeviceEntry[] {
-  const filtered = entries.filter(entry =>
-    (!brand || entry.brand === brand)
-    && (!status || entry.statuses.includes(status))
-    && (!filters.provenance || provenanceOf(entry) === filters.provenance)
-    && (!filters.method || methodOf(entry) === filters.method)
-    && matchesText(deviceSearchText(entry), query),
-  )
-  switch (filters.sort) {
-    case 'name':
-      return [...filtered].sort((a, b) => a.name.localeCompare(b.name))
-    case 'brand':
-      return [...filtered].sort((a, b) => a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name))
-    case 'status':
-      return [...filtered].sort((a, b) => a.status.localeCompare(b.status) || a.name.localeCompare(b.name))
-    default:
-      return filtered
-  }
+/**
+ * Filter and sort devices; `q` searches and `sort` orders the result.
+ *
+ * A search ranks as well as filters: without an explicit sort, the rows whose
+ * name or brand match come first, then the rest of the matches. A query that
+ * matches nothing exactly falls back to near matches (typos, missing vowels)
+ * so a small slip still finds the device instead of an empty page.
+ */
+export function filterDevices(entries: DeviceEntry[], state: QueryState): DeviceEntry[] {
+  const { q = '', sort = '', ...facets } = state
+  const tokens = tokensOf(q)
+  const candidates = entries.filter(entry =>
+    allFacetsMatch(
+      { brand: entry.brand, status: entry.statuses, kind: entry.kind, method: methodOf(entry) },
+      facets,
+    ))
+
+  // Score everything, then keep the hits; an absent score means "no match".
+  const scored = tokens.length
+    ? candidates.flatMap(entry => {
+        const hit = scoreEntry(tokens, haystack(entry))
+        return hit ? [{ entry, score: hit.score }] : []
+      })
+    : candidates.map(entry => ({ entry, score: 0 }))
+
+  const sortBy = SORTS.find(value => value === sort)
+  if (sortBy) return scored.map(({ entry }) => entry).sort(COMPARE[sortBy])
+  if (!tokens.length) return candidates
+  // Rank by score, but keep the source order inside a score band so the list
+  // reads the same every time (no tie-break by insertion luck).
+  return scored
+    .map((hit, index) => ({ ...hit, index }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .map(({ entry }) => entry)
 }
 
-export function filterModules(entries: ModuleEntry[], query: string, category: string, status: string, kind: string) {
+/** Filter modules; module search text is folded once at load time. */
+export const filterModules = (entries: ModuleEntry[], state: QueryState): ModuleEntry[] => {
+  const { q = '', ...facets } = state
+  const tokens = tokensOf(q)
   return entries.filter(entry =>
-    (!category || entry.category === category)
-    && (!status || entry.status === status)
-    && (!kind || entry.kind === kind)
-    && matches(entry.search, query))
+    allFacetsMatch({ category: entry.category, status: entry.status, kind: entry.kind }, facets)
+    && matches(tokens, entry.search))
 }
 
-/** Parse `?q=…&brand=…` style query state (shared by the explorers). */
-export function parseQueryState(search: string): Record<string, string> {
-  const params = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search)
-  const out: Record<string, string> = {}
-  for (const [key, value] of params) {
-    if (value) out[key] = value
-  }
-  return out
-}
+/** Read explorer state from a `?a=…` URL query, ignoring empty values. */
+export const parseQueryState = (search: string): QueryState =>
+  Object.fromEntries([...new URLSearchParams(search)].filter(([, value]) => value))
 
-/** Build a query string from explorer state (empty values omitted). */
-export function buildQueryState(state: Record<string, string>): string {
-  const params = new URLSearchParams()
-  for (const [key, value] of Object.entries(state)) {
-    if (value) params.set(key, value)
-  }
-  const qs = params.toString()
-  return qs ? `?${qs}` : ''
-}
+/** Build a `?a=…` URL query from explorer state, ignoring empty values. */
+export const buildQueryState = (state: QueryState): string =>
+  new URLSearchParams(Object.entries(state).filter(([, value]) => value)).toString()
 
 export interface Diagnostics {
   model: string
@@ -179,56 +381,39 @@ export interface Diagnostics {
   pageSize: string
 }
 
+/** Each diagnostic field, with its label and the patterns that find it. */
+export const DIAGNOSTICS = {
+  model: { label: 'Model', patterns: [/\[?ro\.product\.model\]?\s*[:=]\s*\[?([^\]\n]*)\]?/] },
+  device: { label: 'Codename', patterns: [/\[?ro\.product\.device\]?\s*[:=]\s*\[?([^\]\n]*)\]?/] },
+  build: { label: 'Build', patterns: [/\[?ro\.build\.display\.id\]?\s*[:=]\s*\[?([^\]\n]*)\]?/, /\[?ro\.build\.fingerprint\]?\s*:\s*\[([^\]]*)\]/] },
+  android: { label: 'Android', patterns: [/\[?ro\.build\.version\.release\]?\s*[:=]\s*\[?([^\]\n]*)\]?/] },
+  patch: { label: 'Security patch', patterns: [/\[?ro\.build\.version\.security_patch\]?\s*[:=]\s*\[?([^\]\n]*)\]?/] },
+  kernel: { label: 'Kernel', patterns: [/Linux version\s+(\S+)/, /uname -r[=:]\s*(\S+)/, /(?:^|\s)(\d+\.\d+\.\d+-[A-Za-z0-9._+-]+)(?=\s|$)/m] },
+  pageSize: { label: 'Page size', patterns: [/PAGE_SIZE[=:]\s*(\d+)/, /^\s*(4096|16384|65536)\s*$/m] },
+} as const satisfies Record<keyof Diagnostics, { label: string; patterns: readonly RegExp[] }>
+
+/** The value of one diagnostic field, read from the pasted text. */
+const diagnosticValue = (text: string, patterns: readonly RegExp[]): string =>
+  patterns.map(pattern => text.match(pattern)?.[1].trim()).find(Boolean) ?? ''
+
 /**
- * Parse pasted `adb shell` output (getprop / uname / getconf) on the client.
+ * Parse pasted `adb shell` output (getprop / uname / getconf) in the browser.
  * Pure and side-effect free: nothing is stored or uploaded.
  */
-export function parseDiagnostics(text: string): Diagnostics {
-  // Accepts `getprop` output (`[ro.product.model]: [X]`), `key=value` or
-  // `key: value` lines, plus raw `uname -r` / `getconf PAGE_SIZE` output.
-  const prop = (key: string): string => {
-    const escaped = key.replace(/\./g, '\\.')
-    const patterns = [
-      new RegExp(`\\[?${escaped}\\]?\\s*:\\s*\\[([^\\]]*)\\]`),
-      new RegExp(`${escaped}\\s*[=:]\\s*(\\S+)`),
-    ]
-    for (const pattern of patterns) {
-      const match = text.match(pattern)
-      if (match && match[1].trim()) return match[1].trim()
-    }
-    return ''
-  }
-  const grab = (patterns: RegExp[]): string => {
-    for (const pattern of patterns) {
-      const match = text.match(pattern)
-      if (match) return match[1].trim()
-    }
-    return ''
-  }
-  return {
-    model: prop('ro.product.model'),
-    device: prop('ro.product.device'),
-    build: prop('ro.build.display.id') || prop('ro.build.fingerprint'),
-    android: prop('ro.build.version.release'),
-    patch: prop('ro.build.version.security_patch'),
-    kernel: grab([/Linux version\s+(\S+)/, /uname -r[=:]\s*(\S+)/, /(?:^|\s)(\d+\.\d+\.\d+-[A-Za-z0-9._+\-]+)(?=\s|$)/m]),
-    pageSize: grab([/PAGE_SIZE[=:]\s*(\d+)/, /^\s*(4096|16384|65536)\s*$/m]),
-  }
-}
+export const parseDiagnostics = (text: string): Diagnostics => ({
+  model: diagnosticValue(text, DIAGNOSTICS.model.patterns),
+  device: diagnosticValue(text, DIAGNOSTICS.device.patterns),
+  build: diagnosticValue(text, DIAGNOSTICS.build.patterns),
+  android: diagnosticValue(text, DIAGNOSTICS.android.patterns),
+  patch: diagnosticValue(text, DIAGNOSTICS.patch.patterns),
+  kernel: diagnosticValue(text, DIAGNOSTICS.kernel.patterns),
+  pageSize: diagnosticValue(text, DIAGNOSTICS.pageSize.patterns),
+})
 
-/** Score how well a device entry matches parsed diagnostics (0 = no match). */
+/** Score a device against parsed diagnostics; 0 means no match at all. */
 export function matchScore(entry: DeviceEntry, diag: Diagnostics): number {
-  let score = 0
-  // Whole-token matching so a short codename never matches inside another.
-  const haystack = ` ${deviceSearchText(entry).text} `
-  const has = (value: string) => {
-    const needle = normalize(value)
-    return Boolean(needle) && haystack.includes(` ${needle} `)
-  }
-  if (diag.kernel && normalize(entry.kernel) && normalize(entry.kernel) === normalize(diag.kernel)) score += 4
-  else if (diag.kernel && has(diag.kernel)) score += 3
-  if (diag.model && has(diag.model)) score += 2
-  if (diag.device && has(diag.device)) score += 2
-  if (diag.build && has(diag.build)) score += 1
-  return score
+  const haystack = ` ${searchText(entry)} `
+  const has = (value: string): number => (value && haystack.includes(` ${normalize(value)} `) ? 1 : 0)
+  const exact = normalize(diag.kernel) === normalize(entry.kernel)
+  return (exact ? 4 : 3 * has(diag.kernel)) + 2 * has(diag.model) + 2 * has(diag.device) + has(diag.build)
 }

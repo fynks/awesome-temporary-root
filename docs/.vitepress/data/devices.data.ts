@@ -1,141 +1,138 @@
 import { readFile } from 'node:fs/promises'
 import { basename, resolve } from 'node:path'
 import { createMarkdownRenderer } from 'vitepress'
-import {
-  extractFirstUrl,
-  extractStatuses,
-  parseMarkdownTable,
-  rowId,
-  sanitizeInlineHtml,
-  sectionLines,
-  stripToText,
-  subsectionLines,
-} from './markdown-table.ts'
+import { firstUrl, parseTable, plain, rowId, sanitize, section, splitRow, type TableRow } from './markdown-table.ts'
+import { KINDS, STATUS_LABELS, type DeviceColumn, type DeviceEntry, type DeviceKind, type DeviceStatus } from '../theme/filters'
 
-export interface DeviceColumn {
-  label: string
-  html: string
-}
+/**
+ * Device index for the explorer, built from the Markdown tables in
+ * `docs/devices/*.md`. Status labels come from `STATUS_LABELS`; every label is
+ * validated here, so a typo in the Markdown fails the build instead of
+ * silently shipping an unstyled row.
+ */
 
-export interface DeviceEntry {
-  /** Stable identifier (never an array index). */
-  id: string
-  brand: string
-  page: string
-  name: string
-  status: string
-  statuses: string[]
-  /** Plain-text model / codename column, when present. */
-  model: string
-  /** First kernel-looking backtick span, when present. */
-  kernel: string
-  /** Loader text after `Loader:` / `Guide:`, when present. */
-  loader: string
-  /** First external source URL in the row, when present. */
-  sourceUrl: string | null
-  columns: DeviceColumn[]
-}
 declare const data: DeviceEntry[]
 export { data }
 
-function extractKernel(cells: string[]): string {
-  for (const cell of cells) {
-    for (const match of cell.matchAll(/`([^`]+)`/g)) {
-      const value = match[1]
-      if (/^\d+\.\d+/.test(value) || /android|gki|qgki/i.test(value)) return value
-    }
-  }
-  return ''
+const kindOf = (statuses: DeviceStatus[]): DeviceKind =>
+  KINDS.find(kind => statuses.some(status => STATUS_LABELS[status] === kind)) ?? 'hardware'
+
+const KBD = /<kbd>(.*?)<\/kbd>/g
+const BACKTICK = /`([^`]+)`/g
+const LOADER = /^(?:Loader|Guide):\s*(.+)$/m
+
+/** Rows without a `Loader:` line are the documented Root My Pixel build. */
+const PIXEL_LOADER = '<a href="https://github.com/alex193a/Root-My-Pixel">Root My Pixel</a> (see brand notes for requirements)'
+const PIXEL_NAME = 'Root My Pixel'
+
+/** Profiles always come from the GhostLock App's upstream kernel list. */
+const PROFILE_LOADER = 'GhostLock App'
+
+/** The two tables every device page carries. */
+const BUILDS = { heading: '## Supported builds', columns: 3 }
+const PROFILES = { heading: '### Upstream kernel profiles', columns: 2 }
+
+/** A table row before it gains the brand, page and id of its file. */
+interface RawRow {
+  profile: boolean
+  /** Pixel rows default to the documented Pixel loader. */
+  pixel: boolean
+  name: string
+  statuses: DeviceStatus[]
+  cells: string[]
+  columns: DeviceColumn[]
+  sourceUrl: string | null
+  line: number
 }
 
-function extractLoader(cells: string[]): string {
-  for (const cell of cells) {
-    const match = cell.match(/^(?:Loader|Guide):\s*(.+)$/m)
-    if (match) return stripToText(match[1])
-  }
-  return ''
+/** The first backtick span that looks like a kernel release. */
+const kernelOf = (cells: string[]): string =>
+  [...cells.join(' ').matchAll(BACKTICK)].map(match => match[1])
+    .find(value => /^\d+\.\d+|android|gki/i.test(value)) ?? ''
+
+/** The row's first `Loader:` / `Guide:` line, as plain text. */
+const loaderOf = (cells: string[]): string =>
+  plain(cells.map(cell => cell.match(LOADER)?.[1]).find(Boolean) ?? '')
+
+/** The status labels a row declares; any unknown label fails the build. */
+const statusesOf = (cell: string, file: string, line: number): DeviceStatus[] => {
+  const statuses = [...cell.matchAll(KBD)].map(match => match[1].trim() as DeviceStatus)
+  const unknown = statuses.filter(status => !(status in STATUS_LABELS))
+  if (unknown.length) throw new Error(`Unknown status ${unknown.join(', ')} in ${file} at line ${line}`)
+  return statuses.length ? statuses : ['Unknown']
 }
 
 export default {
   watch: '../../devices/*.md',
   async load(files: string[]): Promise<DeviceEntry[]> {
     const md = await createMarkdownRenderer(resolve(process.cwd(), 'docs'))
+    const render = (markdown: string): string => sanitize(md.renderInline(markdown))
     const entries: DeviceEntry[] = []
-    const seen = new Set<string>()
-    for (const file of files.sort()) {
-      if (basename(file) === 'index.md') continue
+
+    for (const file of files.sort().filter(path => !path.endsWith('/index.md'))) {
       const text = await readFile(file, 'utf8')
       const brand = text.match(/^# (.+)$/m)?.[1] ?? basename(file, '.md')
       const page = `/devices/${basename(file, '.md')}`
-      const section = sectionLines(text, 'Supported builds')
-      if (!section) throw new Error(`Missing Supported builds table: ${file}`)
-      // The Supported builds section may contain a `### Upstream kernel
-      // profiles` subsection; the main table ends at the first `### ` heading.
-      const mainLines = section.lines.slice(0, section.lines.findIndex(line => line.startsWith('### ')) === -1 ? undefined : section.lines.findIndex(line => line.startsWith('### ')))
-      const { headers, rows } = parseMarkdownTable(mainLines, file, section.startLine)
-      if (headers.length < 2) {
-        throw new Error(`Device table in ${file} needs at least 2 columns, got ${headers.length}`)
+
+          /** Rows of `spec`'s table; a `###` subsection starts the next table. */
+      const rows = (spec: typeof BUILDS): TableRow[] => {
+        const found = section(text, spec.heading)
+        if (!found) return []
+        const subsection = found.lines.findIndex(line => line.startsWith('### '))
+        return parseTable(subsection === -1 ? found.lines : found.lines.slice(0, subsection), file, found.startLine, spec.columns).rows
       }
-      for (const { cells, line } of rows) {
-        const statuses = extractStatuses(cells[0])
-        const name = stripToText(cells[0].split(/<br\s*\/?\s*>/i)[0])
-        if (!name) throw new Error(`Empty device name in ${file} at line ${line}`)
-        const id = rowId(page, brand, name, String(line))
-        if (seen.has(id)) throw new Error(`Duplicate device entry id ${id} in ${file} at line ${line}`)
-        seen.add(id)
-        const columns: DeviceColumn[] = []
-        // Pixel rows without an explicit loader use Root My Pixel (documented
-        // on the Pixel page); keep that mapping explicit and searchable.
-        if (basename(file) === 'pixel.md' && !cells.join(' ').includes('Loader:') && !cells.join(' ').includes('NebuSec PoC')) {
-          columns.push({ label: 'Loader', html: '<a href="https://github.com/alex193a/Root-My-Pixel">Root My Pixel</a> (see brand notes for requirements)' })
+
+      const buildsSection = section(text, BUILDS.heading)
+      if (!buildsSection) throw new Error(`Missing Supported builds table in ${file}`)
+      const headers = splitRow(buildsSection.lines.find(line => line.trim().startsWith('|')) ?? '')
+      const isPixelPage = basename(file) === 'pixel.md'
+      const builds: RawRow[] = rows(BUILDS).map(({ cells, line }) => {
+        // Pixel rows without an explicit loader use the documented Pixel loader.
+        const pixel = isPixelPage && !cells.join(' ').match(/Loader:|NebuSec PoC/)
+        const evidence = cells[0].match(/\[Source\]\([^)]+\)/)?.[0]
+        return {
+          profile: false,
+          pixel,
+          name: plain(cells[0].split(/<br\s*\/?>/i)[0]),
+          statuses: statusesOf(cells[0], file, line),
+          cells,
+          columns: [
+            ...(pixel ? [{ label: 'Loader', html: PIXEL_LOADER }] : []),
+            ...cells.slice(1).map((cell, index) => ({ label: headers[index + 1], html: render(cell) })),
+            ...(evidence ? [{ label: 'Evidence', html: render(evidence) }] : []),
+          ],
+          sourceUrl: firstUrl(cells.join(' ')),
+          line,
         }
-        cells.slice(1).forEach((cell, i) => {
-          columns.push({ label: headers[i + 1], html: sanitizeInlineHtml(md.renderInline(cell)) })
-        })
-        if (cells[0].includes('[Source]')) {
-          const source = cells[0].match(/\[Source\]\([^)]+\)/)?.[0] ?? ''
-          columns.push({ label: 'Evidence', html: sanitizeInlineHtml(md.renderInline(source)) })
-        }
-        const pixelLoader = basename(file) === 'pixel.md' && !cells.join(' ').includes('Loader:') && !cells.join(' ').includes('NebuSec PoC') ? 'Root My Pixel' : ''
-        const loader = extractLoader(cells) || pixelLoader
+      })
+
+      const profileSource = firstUrl(section(text, PROFILES.heading)?.lines.filter(line => !line.startsWith('|')).join(' ') ?? '')
+      const profiles: RawRow[] = rows(PROFILES).map(({ cells, line }) => ({
+        profile: true,
+        pixel: false,
+        name: plain(cells[0]),
+        statuses: ['Upstream profile'],
+        cells,
+        columns: [{ label: 'Kernel / loader', html: render(`${cells[1]}<br>GhostLock App profile; no hardware run recorded.`) }],
+        sourceUrl: firstUrl(cells.join(' ')) ?? profileSource,
+        line,
+      }))
+
+      for (const row of [...builds, ...profiles]) {
+        if (!row.name) throw new Error(`Empty device name in ${file} at line ${row.line}`)
         entries.push({
-          id,
+          id: rowId(page, brand, row.name, ...(row.profile ? ['profile'] : []), String(row.line)),
           brand,
           page,
-          name,
-          status: statuses.join(' · ') || 'Unknown',
-          statuses: statuses.length ? statuses : ['Unknown'],
-          model: stripToText(cells[1] ?? ''),
-          kernel: extractKernel(cells),
-          loader,
-          sourceUrl: extractFirstUrl(cells.join(' ')),
-          columns,
+          name: row.name,
+          kind: row.profile ? 'profile' : kindOf(row.statuses),
+          statuses: row.statuses,
+          status: row.statuses.join(' · '),
+          kernel: kernelOf(row.cells),
+          loader: loaderOf(row.cells) || (row.profile ? PROFILE_LOADER : row.pixel ? PIXEL_NAME : ''),
+          sourceUrl: row.sourceUrl,
+          columns: row.columns,
         })
-      }
-      const profileSection = subsectionLines(text, 'Upstream kernel profiles')
-      if (profileSection) {
-        const { rows: profileRows } = parseMarkdownTable(profileSection.lines, file, profileSection.startLine, 2)
-        const profileSource = extractFirstUrl(profileSection.lines.filter(line => !line.startsWith('|')).join(' '))
-        for (const { cells, line } of profileRows) {
-          const name = stripToText(cells[0])
-          if (!name) throw new Error(`Empty profile name in ${file} at line ${line}`)
-          const id = rowId(page, brand, name, 'profile', String(line))
-          if (seen.has(id)) throw new Error(`Duplicate device entry id ${id} in ${file} at line ${line}`)
-          seen.add(id)
-            entries.push({
-            id,
-            brand,
-            page,
-            name,
-            status: 'Upstream profile',
-            statuses: ['Upstream profile'],
-            model: '',
-            kernel: extractKernel(cells),
-            loader: 'GhostLock App',
-            sourceUrl: extractFirstUrl(cells.join(' ')) ?? profileSource,
-            columns: [{ label: 'Kernel / loader', html: sanitizeInlineHtml(md.renderInline(`${cells[1]}<br>GhostLock App profile; no hardware run recorded.`)) }],
-          })
-        }
       }
     }
     return entries
