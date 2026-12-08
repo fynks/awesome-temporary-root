@@ -58,6 +58,9 @@ export const STATUS_LABELS = {
   Unknown: 'hardware',
 } as const satisfies Record<string, DeviceKind>
 
+/** True when a `<kbd>` label names a known status. */
+export const isDeviceStatus = (value: string): value is DeviceStatus => Object.hasOwn(STATUS_LABELS, value)
+
 /**
  * Client search and filtering for the explorers. Each device row ships its
  * rendered columns; the folded search text is derived here once per device and

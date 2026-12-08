@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { data as entries } from '../../data/modules.data'
-import { filterModules } from '../filters'
+import { data as entries } from '../../data/modules.data.ts'
+import { filterModules } from '../filters.ts'
 import FacetSelect from './FacetSelect.vue'
-import { useUrlState } from './useUrlState'
+import { useUrlState } from './useUrlState.ts'
 
-const state = useUrlState(['q', 'category', 'status', 'kind'] as const)
+const state = useUrlState(['q', 'category', 'status', 'kind'])
 const limit = ref(30)
 
 /** A dropdown facet: the state key it edits and the options it offers. */
@@ -29,7 +29,7 @@ const filtered = computed(() => filterModules(entries, state))
 const visible = computed(() => filtered.value.slice(0, limit.value))
 
 watch(state, () => { limit.value = 30 })
-const clearAll = (): void => { for (const key of Object.keys(state)) state[key] = '' }
+const clearAll = (): void => { for (const key of Object.keys(state) as (keyof typeof state)[]) state[key] = '' }
 </script>
 
 <template>

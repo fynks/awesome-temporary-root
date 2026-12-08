@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { createMarkdownRenderer } from 'vitepress'
 import { parseTable, plain, rowId, sanitize, section } from './markdown-table.ts'
-import type { ModuleEntry } from '../theme/filters'
+import type { ModuleEntry } from '../theme/filters.ts'
 
 declare const data: ModuleEntry[]
 export { data }

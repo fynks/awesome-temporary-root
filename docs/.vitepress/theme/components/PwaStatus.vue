@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { useWindowEvents } from './useWindowEvents'
+import { useWindowEvents } from './useWindowEvents.ts'
 
 // Install prompt for the home page. Offline and update notices live in
 // PwaNotices.vue so the service worker is registered only once.

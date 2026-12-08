@@ -105,7 +105,7 @@ export const sanitize = (html: string): string =>
   html
     .replace(ELEMENT, '')
     .replace(/\s+on\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-    .replace(/\s(href|src|xlink:href)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, (match, attribute, value) =>
+    .replace(/\s(href|src|xlink:href)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, (match: string, attribute: string, value: string) =>
       safeUrl(value) ? match : ` ${attribute}="#"`)
 
 /** Strip HTML tags and Markdown syntax, leaving plain text. */

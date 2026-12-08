@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useRegisterSW } from 'virtual:pwa-register/vue'
-import { useWindowEvents } from './useWindowEvents'
+import { useWindowEvents } from './useWindowEvents.ts'
 
 // Site-wide PWA notices, mounted once in the layout. The service worker uses
 // `registerType: 'prompt'`, so a new version never reloads the page on its

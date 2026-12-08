@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { data as devices } from '../../data/devices.data'
+import { data as devices } from '../../data/devices.data.ts'
 import {
   filterDevices,
   KIND_UI,
@@ -14,11 +14,11 @@ import {
   SORT_LIST,
   type DeviceKind,
   type Diagnostics,
-} from '../filters'
+} from '../filters.ts'
 import FacetSelect from './FacetSelect.vue'
-import { useUrlState } from './useUrlState'
+import { useUrlState } from './useUrlState.ts'
 
-const state = useUrlState(['q', 'brand', 'status', 'kind', 'method', 'sort'] as const)
+const state = useUrlState(['q', 'brand', 'status', 'kind', 'method', 'sort'])
 const limit = ref(24)
 const diagText = ref('')
 const diagResult = ref<Diagnostics | null>(null)
@@ -66,7 +66,7 @@ const active = computed(() => [
 ].filter(Boolean) as { key: keyof typeof state; label: string }[])
 
 const clear = (key: keyof typeof state): void => { state[key] = '' }
-const clearAll = (): void => { for (const key of Object.keys(state)) state[key] = '' }
+const clearAll = (): void => { for (const key of Object.keys(state) as (keyof typeof state)[]) state[key] = '' }
 
 const ADB_COMMANDS = [
   'adb shell getprop ro.product.model',
@@ -84,21 +84,24 @@ async function copyCommand(command: string): Promise<void> {
   await navigator.clipboard.writeText(command).then(() => { copied.value = command }, () => undefined)
 }
 
-const diagMatches = computed(() =>
-  diagResult.value
-    ? devices.map(entry => ({ entry, score: matchScore(entry, diagResult.value!) }))
-        .filter(item => item.score > 0)
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 8)
-    : [],
-)
+const diagMatches = computed(() => {
+  const diag = diagResult.value
+  if (!diag) return []
+  return devices
+    .map(entry => ({ entry, score: matchScore(entry, diag) }))
+    .filter(item => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 8)
+})
 
 /** The diagnostics that were actually found, in display order. */
-const diagFields = computed(() =>
-  diagResult.value
-    ? Object.entries(DIAGNOSTICS).map(([field, { label }]) => ({ label, value: diagResult.value![field as keyof Diagnostics] })).filter(({ value }) => value)
-    : [],
-)
+const diagFields = computed(() => {
+  const diag = diagResult.value
+  if (!diag) return []
+  return Object.entries(DIAGNOSTICS)
+    .map(([field, { label }]) => ({ label, value: diag[field as keyof Diagnostics] }))
+    .filter(({ value }) => value)
+})
 
 const runDiagnostics = (): void => { diagResult.value = parseDiagnostics(diagText.value) }
 

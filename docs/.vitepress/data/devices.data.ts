@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { basename, resolve } from 'node:path'
 import { createMarkdownRenderer } from 'vitepress'
 import { firstUrl, parseTable, plain, rowId, sanitize, section, splitRow, type TableRow } from './markdown-table.ts'
-import { KINDS, STATUS_LABELS, type DeviceColumn, type DeviceEntry, type DeviceKind, type DeviceStatus } from '../theme/filters'
+import { isDeviceStatus, KINDS, STATUS_LABELS, type DeviceColumn, type DeviceEntry, type DeviceKind, type DeviceStatus } from '../theme/filters.ts'
 
 /**
  * Device index for the explorer, built from the Markdown tables in
@@ -56,8 +56,9 @@ const loaderOf = (cells: string[]): string =>
 
 /** The status labels a row declares; any unknown label fails the build. */
 const statusesOf = (cell: string, file: string, line: number): DeviceStatus[] => {
-  const statuses = [...cell.matchAll(KBD)].map(match => match[1].trim() as DeviceStatus)
-  const unknown = statuses.filter(status => !(status in STATUS_LABELS))
+  const labels = [...cell.matchAll(KBD)].map(match => match[1].trim())
+  const statuses = labels.filter(isDeviceStatus)
+  const unknown = labels.filter(label => !isDeviceStatus(label))
   if (unknown.length) throw new Error(`Unknown status ${unknown.join(', ')} in ${file} at line ${line}`)
   return statuses.length ? statuses : ['Unknown']
 }
