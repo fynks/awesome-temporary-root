@@ -1,18 +1,23 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "module": "ESNext",
     "moduleResolution": "bundler",
-    "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    "isolatedModules": true,
-    "esModuleInterop": true,
-    "resolveJsonModule": true,
+    "moduleDetection": "force",
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "types": ["node", "vitepress/client"]
   },
-  "include": ["docs/.vitepress/**/*.ts", "docs/.vitepress/**/*.d.ts", "docs/.vitepress/**/*.vue", "scripts/**/*.mjs"],
+  "contentMappers": [
+    {
+      "package": "@vue/content-mapper",
+      "extensions": [".vue"],
+      "options": { "target": 3.5, "dataAttributes": ["data-*"] }
+    }
+  ],
+  "include": ["docs/.vitepress/**/*.ts", "docs/.vitepress/**/*.d.ts", "docs/.vitepress/**/*.vue", "scripts/**/*.ts"],
   "exclude": ["node_modules", "dist", "docs/.vitepress/cache", "docs/.vitepress/dist"]
 }
