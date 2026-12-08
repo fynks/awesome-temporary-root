@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFile, readdir } from 'node:fs/promises'
+import { glob, readFile, readdir } from 'node:fs/promises'
 
 const home = await readFile('dist/index.html', 'utf8')
 const devices = await readFile('dist/devices/index.html', 'utf8')
@@ -22,7 +22,7 @@ for (const page of ['index.html', 'devices/index.html', 'devices/samsung.html', 
 
 // Static HTML quality checks across every generated page.
 const { existsSync } = await import('node:fs')
-const htmlFiles = (await Array.fromAsync(new Bun.Glob('**/*.html').scan('dist'))).filter(file => !['404.html', 'offline.html'].includes(file))
+const htmlFiles = (await Array.fromAsync(glob('**/*.html', { cwd: 'dist' }))).filter(file => !['404.html', 'offline.html'].includes(file))
 const broken = []
 for (const file of htmlFiles) {
   const html = await readFile(`dist/${file}`, 'utf8')

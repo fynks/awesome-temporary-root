@@ -5,10 +5,10 @@ import { dirname, join } from "node:path";
 const readmePath = join(import.meta.dirname, "../README.md");
 const guidePath = join(import.meta.dirname, "../docs/guide.md");
 
-const readme = await readFile(readmePath, "utf8");
+const readme: string = await readFile(readmePath, "utf8");
 
 // Rewrite repo-relative GitHub paths so the same Markdown renders in VitePress under docs/.
-const body = readme
+const body: string = readme
   .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "")
   .replace(/<!--\s*web-app-link:start\s*-->[\s\S]*?<!--\s*web-app-link:end\s*-->\r?\n?/g, "")
   .replaceAll("docs/public/images/", "/images/")
@@ -21,7 +21,7 @@ const body = readme
   .trimStart()
   .replace(/\s*$/, "\n");
 
-const page = `---
+const page: string = `---
 title: Complete Guide
 description: Temporary-root basics, safety, supported devices, tools, modules, quick start, troubleshooting, and sources.
 ---

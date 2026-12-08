@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { glob, readFile } from 'node:fs/promises'
 import devicesLoader from '../docs/.vitepress/data/devices.data.ts'
 import modulesLoader from '../docs/.vitepress/data/modules.data.ts'
 import {
@@ -17,13 +17,13 @@ import {
   STATUS_LABELS,
 } from '../docs/.vitepress/theme/filters.ts'
 
-const files = (await Array.fromAsync(new Bun.Glob('docs/devices/*.md').scan())).map(file => `${process.cwd()}/${file}`)
+const files = (await Array.fromAsync(glob('docs/devices/*.md'))).map(file => `${process.cwd()}/${file}`)
 const devices = await devicesLoader.load(files)
 const modules = await modulesLoader.load([`${process.cwd()}/docs/modules/index.md`])
 const devicePages = files.filter(file => !file.endsWith('/index.md'))
 
 // Every Markdown table row is indexed; nothing is silently dropped.
-const countRows = (text, heading) =>
+const countRows = (text: string, heading: string): number =>
   (text.split(`## ${heading}`)[1]?.split(/^## /m)[0] ?? '')
     .split('\n').filter(line => line.startsWith('|')).length - 2
 
