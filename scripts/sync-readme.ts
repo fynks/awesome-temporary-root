@@ -26,7 +26,7 @@ title: Complete Guide
 description: Temporary-root basics, safety, supported devices, tools, modules, quick start, troubleshooting, and sources.
 ---
 
-<!-- Generated from README.md by scripts/sync-readme.mjs. Edit README.md, not this file. -->
+<!-- Generated from README.md by scripts/sync-readme.ts. Edit README.md, not this file. -->
 
 ${body}`;
 
