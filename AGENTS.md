@@ -23,11 +23,10 @@ VitePress 2 documentation site and GitHub reference for temporary Android root o
 - `bun run test:indexes`: Check index coverage and search filters against the Markdown source tables.
 - `bun run test:build`: After building, check home preloads, server-rendered explorers, and offline precache entries.
 - All scripts are TypeScript and run under Bun, including the VitePress CLI and the sync script.
-- `.github/workflows/ci.yml` installs Node from `.nvmrc` in the check job for the TypeScript content mapper.
 
 ## CI and deployment
 
-- `.github/workflows/ci.yml` runs the type check and index tests in parallel with the build, then runs `test:build` against the built `dist/` artifact.
+- `.github/workflows/ci.yml` runs the type check and index tests in parallel with the build, then runs `test:build` against the built `dist/` artifact. The check job installs Node from `.nvmrc` for the TypeScript content mapper.
 - After all checks pass, the workflow deploys `dist/` to Cloudflare Pages with Wrangler (`wrangler pages deploy`). Pushes to `main` deploy to production; pull requests from this repository get preview deployments.
 - Required repository secrets: `CLOUDFLARE_API_TOKEN` (Pages edit permission) and `CLOUDFLARE_ACCOUNT_ID`. The optional repository variable `CLOUDFLARE_PAGES_PROJECT` defaults to `awesome-temporary-root`. Without the token the deploy job is skipped with a notice. Disable the Pages Git integration's automatic builds once Wrangler deploys are active to avoid duplicate deployments.
 
