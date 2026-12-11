@@ -29,6 +29,7 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | Galaxy S23 Ultra<br><kbd>Tested</kbd> | SM-S918B | `S918BXXSAFZF5`, `5.15.189`<br>Loader: Root My Galaxy (Shizuku mode) |
 | Galaxy S23+<br><kbd>Experimental</kbd> | SM-S916B | `S916BXXSAFZG1`, `5.15.189`<br>Loader: Root My Galaxy (shell-only profile) |
 | Galaxy A56 5G<br><kbd>Tested</kbd> | SM-A566E | `A566EXXSCCZG6`, `6.6.102`<br>Loader: Root My Galaxy |
+| Galaxy A55 5G<br><kbd>Tested</kbd><br>[Source](https://github.com/minhmc2007/CVE-2026-98260-My-A55) | SM-A556E (`A556EXXUIEZJ1`) | `6.1.162-android14-11` (full kernel release not supplied)<br>Loader: [CVE-2026-98260-My-A55](https://github.com/minhmc2007/CVE-2026-98260-My-A55); upstream reports uid-0 and KernelSU integration. The project warns of kernel panic risk unless soft-rebooted from KernelSU after a successful run; exact full `uname -r` is not documented. |
 | Galaxy A36 5G<br><kbd>Tested</kbd> | SM-A366W | `A366WVLS3AYG1`, `6.6.46`<br>Loader: Root My Galaxy |
 | Galaxy A53 5G<br><kbd>Tested</kbd> | SM-A536E | `A536EXXSNGZG3`, `5.10.237`<br>Loader: Root My Galaxy |
 | Galaxy Tab S9 (Wi-Fi)<br><kbd>Tested</kbd> | SM-X710 | `X710XXS6EZF1`, `5.15.189`<br>Loader: Root My Galaxy |
