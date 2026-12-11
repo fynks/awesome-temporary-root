@@ -15,19 +15,19 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 
 | Model / status | Supported build | KMI |
 | --- | --- | --- |
-| Pixel 11, 11 Pro, 11 Pro XL<br><kbd>Tested</kbd> | `CD1A.260618.001.C2` | `android16-6.12` |
-| Pixel 11 Pro Fold<br><kbd>Tested</kbd> | `CD1A.260618.001.C3` | `android16-6.12` |
-| Pixel 10, 10 Pro, 10 Pro Fold<br><kbd>Tested</kbd> | `CP2A.260705.006` | `android15-6.6` |
+| Pixel 11, 11 Pro, 11 Pro XL<br><kbd>Tested</kbd> | `CD1A.260618.001.C2` through `CD1A.261005.003.B1` (six upstream builds) | `android16-6.12` |
+| Pixel 11 Pro Fold<br><kbd>Tested</kbd> | `CD1A.260618.001.C3` through `CD1A.261005.003.B1` (six upstream builds) | `android16-6.12` |
+| Pixel 10, 10 Pro, 10 Pro Fold<br><kbd>Tested</kbd> | `CP2A.260705.006` through `CP2A.260805.005` (upstream lists 35/30 builds by model) | `android15-6.6` |
 | Pixel 10 Pro (CVE-2026-64560 research)<br><kbd>Experimental</kbd> | `blazer`, `CP2A.260705.006`, `6.6.118-android15-8-g53e6e091166e-ab15266607-4k` (4 KB)<br>[NebuSec PoC](https://github.com/NebuSec/CyberMeowfia/tree/main/security-research/Ndays/Android-CVE-2026-64560) reports a root shell with SELinux disabled; not a KernelSU loader. | `android15-6.6` |
 | Pixel 10 (LSPromise)<br><kbd>Tested</kbd> | Android 17 initial release (pre-`2026-09-01` SPL)<br>Loader: [LSPromise](https://github.com/LSPosed/LSPromise) (`CVE-2026-49881` + DirtyFrag `CVE-2026-43284`); KernelSU | `android15-6.6` / `android16-6.12` |
 | Pixel 10 Pro (TimerRoot)<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/26) | `blazer`, global; Android 17, November 2026 SPL, 4 KB pages; reporter gave no build or `uname -r` (upstream November profile: `CP4A.261105.040.A1`, `6.12.81-android16-6-g4a1a020d156e-ab16388316-4k`, QEMU-only)<br>Loader: [TimerRoot](https://github.com/MVN123123123123123/TimerRoot) `0.40` beta; KernelSU-Next `33355-5` | `android16-6.12` (upstream) |
 | Pixel 10 Pro XL<br><kbd>Tested</kbd> | `CP2A.260705.006`, `CP2A.260805.005` | `android15-6.6` |
 | Pixel 10a<br><kbd>Tested</kbd> | `CP2A.260705.006`, `CP2A.260805.005` | `android14-6.1` |
 | Pixel 10a (TimerRoot)<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/47) | `stallion`, US/unlocked (`google/stallion/stallion`); `CP3A.261005.005`, `6.1.162-android14-11-g9dd05ae3a1de-ab16261587` (Android 17, SPL `2026-10-05`, 4 KB pages)<br>Loader: [TimerRoot](https://github.com/MVN123123123123123/TimerRoot) `0.41` (beta-test branch); KernelSU `3.3.1` (`32680-5`, Custom) late-loaded LKM; CVE-2026-98260; manager reported `Working [Jailbreak mode]` | `android14-6.1` |
-| Pixel 9, 9a<br><kbd>Tested</kbd> | `CP2A.260705.006`; Pixel 9 also `AD1A.240905.004` | `android14-6.1` |
+| Pixel 9, 9a<br><kbd>Tested</kbd> | `CP2A.260705.006` through `CP2A.260805.005`; Pixel 9 also `AD1A.240905.004` | `android14-6.1` |
 | Pixel 9 (TimerRoot)<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/52) | `tokay_beta`, `DP11.261030.003` (Android 17 QPR3 Beta 4, SPL `2026-10-05`), `6.1.176-android14-11-g6d8630162a37-ab16707926` (4 KB pages)<br>Loader: [TimerRoot](https://github.com/MVN123123123123123/TimerRoot) custom `.conf` with offsets extracted from `boot.img` (push to `/data/local/tmp`, then prepare the binary in the app); SukiSU late-loaded | `android14-6.1` |
 | Pixel 9 Pro, 9 Pro XL, 9 Pro Fold<br><kbd>Tested</kbd> | `CP2A.260705.006` | `android14-6.1` |
-| Pixel 8, 8 Pro<br><kbd>Tested</kbd> | `CP2A.260705.006` | `android14-6.1` |
+| Pixel 8, 8 Pro<br><kbd>Tested</kbd> | `CP2A.260705.006` through `CP2A.260805.005` | `android14-6.1` |
 | Pixel 8a<br><kbd>Tested</kbd> | `CP2A.260805.005` | `android14-6.1` |
 | Pixel 7, 7 Pro<br><kbd>Tested</kbd> | `CP2A.260705.006`; Pixel 7 also `BP2A.250705.008` | `android14-6.1` |
 | Pixel 7a<br><kbd>Tested</kbd> | `CP2A.260705.006` | `android14-6.1` |
@@ -43,7 +43,7 @@ Upstream reference: [Root My Pixel supported devices](https://github.com/alex193
 
 ## Compatibility notes
 
-Root My Pixel KMI checked **2026-12-06** against its [pinned build matrices](https://github.com/alex193a/Root-My-Pixel/blob/00840145fe086cfb086b40a36c4cae3783d48452/README.md): Pixel 9 Pro (`caiman`), 9 Pro XL (`komodo`), and 9 Pro Fold (`comet`) on `CP2A.260705.006` use `android14-6.1` (upstream kernel prefix `6.1.157-android14-11`, full release not supplied in the matrix), not `android15-6.1`. This corrects metadata only and does not verify a new build.
+Root My Pixel build matrix checked **2026-12-11** against the [pinned upstream README](https://github.com/alex193a/Root-My-Pixel/blob/34ede24c953eb002457a505f8651dda62314fcc8/README.md). Pixel 9 Pro (`caiman`), 9 Pro XL (`komodo`), and 9 Pro Fold (`comet`) on `CP2A.260705.006` use `android14-6.1` (upstream kernel prefix `6.1.157-android14-11`, full release not supplied in the matrix), not `android15-6.1`. The same matrix now spans Pixel 11 builds through `CD1A.261005.003.B1`, Pixel 10 builds through `CP2A.260805.005`, and lists newer Pixel 10/11 `CP4A` builds as patched; those patched builds are not added as supported. Matrix build counts and payload availability are upstream claims, not new hardware validation by this repository.
 
 - Root My Pixel reports the exploit is unreliable. Many users needed more than 20 attempts, and a failed attempt can reboot the phone.
 - [GhostLock App](https://github.com/YuKongA/ghostlock-app) also has Pixel 7, 9a, 9 Pro, and 9 Pro Fold profiles, but those are candidates, not confirmed targets.
