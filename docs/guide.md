@@ -156,7 +156,7 @@ Device tables, status definitions, and per-brand compatibility notes live on ded
 
 | Brand / group | Loaders |
 | --- | --- |
-| [Samsung Galaxy](devices/samsung.md) | Root My Galaxy, Root My Galaxy Next, Root My Galaxy Ultra, Root My Galaxy Extended, RootMyS24, GhostSam, SamTimer, GhostKey, GhostLock-Galaxy, UniRoot, ghostlock-a17, SM-A166W port |
+| [Samsung Galaxy](devices/samsung.md) | Root My Galaxy, Root My Galaxy Next, Root My Galaxy Ultra, Root My Galaxy Extended, RootMyS24, GhostSam, SamTimer, GhostKey, GhostLock-Galaxy, UniRoot, ghostlock-a17, SM-A166W port, Galaxy A55 CVE-2026-98260 port |
 | [Google Pixel](devices/pixel.md) | Root My Pixel, TimerRoot, LSPromise |
 | [OnePlus](devices/oneplus.md) | ghostlock-oneplus, Anchor, Root My Device (tqmane), Shark, OnePlus 16 PYB110 kit |
 | [OPPO](devices/oppo.md) | ghostlock-oneplus, Root My Device (Witaqua), Shark, CVE-2025-21479-FX5P |
@@ -251,6 +251,7 @@ A temporary root setup needs a loader, a KernelSU-compatible manager, and whatev
 | [Root My Galaxy Ultra](https://github.com/xorpix/Root-My-Galaxy-Ultra) | GhostLock + DirtyFrag | Fork of Root My Galaxy Next for Galaxy S26 Ultra (`m3q`), on-device/Shizuku; KernelSU, KernelSU-Next, BakaSU, and KowSU managers |
 | [Root My Galaxy Extended](https://github.com/igorcv88/Root-My-Galaxy-Extended) | GhostLock + 98260 UAF | Fork of Root My Galaxy for Galaxy S25 series (`SM-S931B`, `SM-S936B` unvalidated, `SM-S937B` `CZF1`, `SM-S938B` `CZG3`/`CZZI4` One UI 9 beta), on-device/Shizuku |
 | [SamTimer](https://github.com/Leo141212/SamTimer) | 98260 UAF | Samsung Galaxy `CVE-2026-98260` Shizuku app -> KernelSU-Next 3.4.2 (`ksud-next-generic-kdp`), auto-root + safe-boot module disabler; tested `SM-S921N` (`6.1.162`, One UI 9) |
+| [CVE-2026-98260-My-A55](https://github.com/minhmc2007/CVE-2026-98260-My-A55) | 98260 UAF | Galaxy A55 5G (`SM-A556E`, `6.1.162-android14-11`); upstream reports uid-0 / KernelSU and warns of panic risk unless soft-rebooted after a successful run |
 | [GhostKey](https://github.com/Feiman55/CVE-2026-98260-GhostKey) | 98260 UAF | `CVE-2026-98260` Shizuku + NDK app, version `1.1.5`, with exact-`uname -r` built-in profiles, `boot.img` profile parsing, and KernelSU staging; no GitHub Releases and no documented Samsung run |
 | [Root My Pixel](https://github.com/alex193a/Root-My-Pixel) | GhostLock | Pixel 6 to 11, Shizuku; retries common |
 | [TimerRoot](https://github.com/MVN123123123123123/TimerRoot) | 98260 UAF | Pixel 6 to 11 (4 KB and 16 KB profiles), Samsung mode, and selected Xiaomi/Redmi/OPPO/realme/Meizu kernels, Shizuku; Pixel 7a and 9a have documented hardware runs, most other profiles are QEMU-only; exact `uname -r`, page size, and on Samsung the model, are required. Rolling `beta` assets were refreshed 2026-11-24; post-2026-11-22 work sits on the unmerged `beta-test` branch |
