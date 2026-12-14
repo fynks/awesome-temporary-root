@@ -52,7 +52,7 @@ Each row's notes state the technical outcome where the source gives one: full UI
 | [Nothing](./nothing.md) | Root My Device (tqmane), GhostLock App |
 | [Honor](./honor.md) | ANB Root, CVE-2026-98260-BRM-AN00 |
 | [HMD and Nokia](./nokia.md) | DFRoot |
-| [Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL](./other.md) | R0rt1z2/GhostLock, GhostLock NVIDIA Shield, Root My Device (Witaqua), Meizu 20 Pro / 21, Rokid RV101 GhostLock, Fire TV one-tap ports |
+| [Amazon, NVIDIA, Meta, Meizu, PICO, Rokid, and TCL](./other.md) | R0rt1z2/GhostLock, GhostLock NVIDIA Shield, Root My Device (Witaqua), Meizu 20 Pro / 21 / Note 16 Pro, PicoBox, Rokid RV101 GhostLock, Fire TV one-tap ports |
 | [Other brands](./other-brands.md) | Huawei, Motorola, Lenovo, Sony, TECNO, Infinix, RedMagic, Sharp, and Boox device ports plus GhostLock App kernel profiles |
 
 ## Live upstream tables

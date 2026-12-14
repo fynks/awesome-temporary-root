@@ -1,9 +1,9 @@
 ---
-title: Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL
-description: Temporary-root device reports and compatibility notes for Amazon Fire, NVIDIA Shield, Meta Quest, Meizu, Rokid Glasses, and TCL Android devices.
+title: Amazon, NVIDIA, Meta, Meizu, PICO, Rokid, and TCL
+description: Temporary-root device reports and compatibility notes for Amazon Fire, NVIDIA Shield, Meta Quest, Meizu, PICO, Rokid Glasses, and TCL Android devices.
 ---
 
-# Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL
+# Amazon, NVIDIA, Meta, Meizu, PICO, Rokid, and TCL
 
 [R0rt1z2/GhostLock](https://github.com/R0rt1z2/GhostLock) maintains separate kernel branches. The [4.14 branch](https://github.com/R0rt1z2/GhostLock/tree/4.14) is the repository default and targets the Fire TV Stick 4K Max 1st Gen. Fire HD 8 12th Gen uses [5.4](https://github.com/R0rt1z2/GhostLock/tree/5.4); Fire TV Stick Lite, Fire TV Stick 3rd Gen, and Fire TV Stick 4K 1st Gen use [4.4](https://github.com/R0rt1z2/GhostLock/tree/4.4); Fire Max 11 and Fire TV Stick 4K 2nd Gen use [5.10](https://github.com/R0rt1z2/GhostLock/tree/5.10); TCL uses [5.15](https://github.com/R0rt1z2/GhostLock/tree/5.15). The Shield TV, Quest, Meizu, and Rokid devices have dedicated ports or guides.
 
@@ -31,7 +31,9 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | Fire TV Stick 3rd Gen<br><kbd>Tested</kbd> | sheldonp / AFTSSS | Fire OS `7.7.1.7`, build `PS7717/5746` (incremental `0036408029828`)<br>Loader: [make-it-root](https://github.com/DarkDevil-937/make-it-root) (one-tap APK wrapping GhostLock; on/off root from the TV, no PC) |
 | Fire TV Stick 2nd Gen<br><kbd>Tested</kbd> | tank / AFTT (MT8127) | Fire OS `5.2.9.5` builds `288.6.8.8_user_688805020` and `288.6.8.8_user_688806320`, `3.10.54+` (ARM32)<br>Loader: [ghostlock-firetv-tank](https://github.com/Anezium/ghostlock-firetv-tank) (build-guarded PC CLI; one command, no test point) |
 | Meizu 20 Pro<br><kbd>Tested</kbd> | meizu_20Pro_CN (SM8550) | Flyme `12.6` / `12.7` (Android 16, SPL `2026-10-01`), `5.15.119-android13-8-gdae8b7f03305-ab1764145455`<br>Guide: [meizu20pro-temp-root](https://github.com/h5hg6vy8nt-hue/meizu20pro-temp-root) (`DirtyFrag` v1.17 deterministic and `GhostLock` probabilistic -> KernelSU 3.3.0) |
+| Meizu Note 16 Pro<br><kbd>Tested</kbd> | MeizuNote16Pro / SM7635 (volcano) | Flyme 12.0.2.4A / Android 15 (SPL `2025-04-05`), `6.1.112-android14-11-maybe-dirty`<br>Loader: [Meizu-Note16Pro-TempRoot](https://github.com/AlingQ/Meizu-Note16Pro-TempRoot) (`CVE-2026-98260`; exact-kernel `uname -r` match required; per-boot temporary root, KernelSU late-load documented) |
 | Meizu 21<br><kbd>Tested</kbd> | — | `GhostLock`<br>Loader: [Meizu 21 GhostLock](https://github.com/ymh001/meizu21-ghostlock-root) |
+| PICO Space Pro<br><kbd>Tested</kbd> | B3110 / swan | PICO OS 6 / Android 16 (SDK 36), firmware `20261205033947` (6.4.0), `6.12.58-android16-6-maybe-dirty-4k`<br>Loader: [PicoBox](https://github.com/Dounx/pico-box) (`CVE-2026-99491` temp root + KernelSU LKM late-load via Shizuku; per-boot, no partition writes) |
 | Rokid Glasses<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/28) | RG-glasses / glasses (RV101) | `1.22.009-20260710-150201`, Android 12, `5.10.209-perf-gd908d71a0404-ab1.22.009-20260710-150201` (4 KB pages)<br>Loader: [ghostlock_rv101](https://github.com/zero2005x/rokid-rv101-research) (`CVE-2026-43499`), ADB shell to UID 0 via a custom root daemon |
 
 Upstream references: [Fire Max 11 tested builds](https://xdaforums.com/t/temp-root-fire-max-11-2023-sunstone.4798590/), [Fire TV Stick 4K 2nd-gen tested builds](https://xdaforums.com/t/temp-root-fire-tv-stick-4k-2nd-gen-series-karat-mantra.4798627/), [GhostLock 4.14 kara builds](https://xdaforums.com/t/temp-root-fire-tv-stick-4k-max-1st-gen-kara.4801361/), [GhostLock 4.4 sheldon builds](https://xdaforums.com/t/temp-root-downgrade-fire-tv-stick-lite-3rd-gen-sheldon-sheldonp.4800976/), [GhostLock 4.4 mantis builds](https://xdaforums.com/t/temp-root-downgrade-fire-tv-stick-4k-1st-gen-mantis.4808520/), [GhostLock 5.15 TCL profiles](https://github.com/R0rt1z2/GhostLock/tree/5.15), [NVIDIA Shield validated target](https://github.com/cyberbalsa/GhostLock-NVIDIA-Shield-9.2.4#validated-target), [Root My Device targets](https://github.com/WitAqua-tools/Root-My-Device-Payloads/releases/latest/download/targets-v2.json), [Rokid RV101 research and firmware diff](https://github.com/zero2005x/rokid-rv101-research).
