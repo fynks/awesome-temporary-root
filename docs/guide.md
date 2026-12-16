@@ -79,7 +79,7 @@ Loaders use one of these privilege-escalation routes:
 | LSPromise | `CVE-2026-49881` + DirtyFrag | Android 17-to-KernelSU chain; no Shizuku |
 | GhostLock | CVE-2026-43499 futex use-after-free | Race-based; retries and kernel panics are possible |
 | Adreno GPU | CVE-2025-21479 GPU command-packet defect | Snapdragon devices with firmware before Qualcomm's June 2025 fix |
-| POSIX CPU timer (98260) | CVE-2026-98260 use-after-free | Used by TimerRoot, Shark and device-specific ports; requires exact `uname -r` and page size |
+| POSIX CPU timer (98260) | CVE-2026-98260 use-after-free | Used by Chillet's Laboratory, Shark and device-specific ports; requires exact `uname -r` and page size |
 | POSIX CPU timer (64560) | CVE-2026-64560 use-after-free | Distinct bug from CVE-2026-98260; separate patch floors (see [vulnerabilities](vulnerabilities.md)); used by selected exact-build ports |
 | Vendor / boot-chain | Vendor service, permissive fastboot command, or bootloader bypass | Device-specific; bootloader bypasses can factory-reset or brick |
 
@@ -157,12 +157,12 @@ Device tables, status definitions, and per-brand compatibility notes live on ded
 | Brand / group | Loaders |
 | --- | --- |
 | [Samsung Galaxy](devices/samsung.md) | Root My Galaxy, Root My Galaxy Next, Root My Galaxy Ultra, Root My Galaxy Extended, RootMyS24, GhostSam, SamTimer, GhostKey, GhostLock-Galaxy, UniRoot, ghostlock-a17, SM-A166W port, Galaxy A55 CVE-2026-98260 port |
-| [Google Pixel](devices/pixel.md) | Root My Pixel, TimerRoot, LSPromise |
+| [Google Pixel](devices/pixel.md) | Root My Pixel, Chillet's Laboratory, LSPromise |
 | [OnePlus](devices/oneplus.md) | ghostlock-oneplus, Anchor, Root My Device (tqmane), Shark, OnePlus 16 PYB110 kit |
 | [OPPO](devices/oppo.md) | ghostlock-oneplus, Root My Device (Witaqua), Shark, CVE-2025-21479-FX5P |
 | [Realme](devices/realme.md) | ghostlock-rmx5085, DirtyFrag, Shark |
 | [vivo and iQOO](devices/vivo.md) | RootMyVivo, DirtyFalg-vr, yuehong-privilege-assistant, GhostLock-X200, DirtyFrag, DFRoot, iQOO Z9 / vivo T3 port, Adreno port |
-| [Xiaomi and Redmi](devices/xiaomi.md) | ghostlock-oneplus, Root My Device (Witaqua), DirtyFrag, GhostLock App, DFRoot, TimerRoot, Shark, CVE-2026-43499-popsicle |
+| [Xiaomi and Redmi](devices/xiaomi.md) | ghostlock-oneplus, Root My Device (Witaqua), DirtyFrag, GhostLock App, DFRoot, Chillet's Laboratory, Shark, CVE-2026-43499-popsicle |
 | [ASUS](devices/asus.md) | zenfone9-ghostlock |
 | [Nothing](devices/nothing.md) | Root My Device (tqmane), GhostLock App |
 | [Honor](devices/honor.md) | ANB Root, CVE-2026-98260-BRM-AN00, WysseTemp |
@@ -171,7 +171,7 @@ Device tables, status definitions, and per-brand compatibility notes live on ded
 | [Amazon, NVIDIA, Meta, Meizu, PICO, Rokid, and TCL](devices/other.md) | R0rt1z2/GhostLock, GhostLock NVIDIA Shield, Root My Device (Witaqua), Meizu 20 Pro / 21 / Note 16 Pro, PicoBox, Rokid RV101 GhostLock, Fire TV one-tap ports |
 
 > [!WARNING]
-> Pixel 7a TimerRoot runs started after first unlock (AFU) fail far more often: background apps and services can win the race. This repeats on `CP4A.261105.040.A1` after the earlier report. See [Google Pixel](devices/pixel.md) for details.
+> Chillet's Laboratory runs on the Pixel 7a started after first unlock (AFU) fail far more often: background apps and services can win the race. This repeats on `CP4A.261105.040.A1` after the earlier report. See [Google Pixel](devices/pixel.md) for details.
 
 See the [Supported Devices overview](devices/index.md) for all brand pages in one index.
 
@@ -199,7 +199,7 @@ These tables are maintained upstream and change more often than this README. Che
 | [ExtractKit](https://github.com/qq2770355800/ExtractKit) | Honor / MagicOS calibration, 74 kernel profiles | [Supported kernels](https://github.com/qq2770355800/ExtractKit/blob/main/docs/supported-kernels.md) |
 | [GhostLock-HonorFne](https://github.com/MSEDGE-CORE/GhostLock-HonorFne) | Honor 70 / 60 / 60 Pro | [README targets](https://github.com/MSEDGE-CORE/GhostLock-HonorFne#readme) |
 | [Root My Pixel](https://github.com/alex193a/Root-My-Pixel) | Pixel 6 to 11 | [Build list](https://github.com/alex193a/Root-My-Pixel#supported-devices--build-profiles) |
-| [TimerRoot](https://github.com/MVN123123123123123/TimerRoot) | Pixel 6 to 11, Samsung mode, selected Xiaomi/Redmi and imported vendor profiles | [Supported devices](https://github.com/MVN123123123123123/TimerRoot/blob/main/docs/supported-devices.md) |
+| [Chillet's Laboratory](https://github.com/MVN123123123123123/chillets-laboratory) (formerly TimerRoot) | Pixel 6 to 11, Samsung mode, selected Xiaomi/Redmi and imported vendor profiles | [Supported devices](https://github.com/MVN123123123123123/chillets-laboratory/blob/main/docs/supported-devices.md) |
 | [ghostlock-oneplus](https://github.com/JoinChang/ghostlock-oneplus) | OnePlus, OPPO, Xiaomi | [Verified list](https://github.com/JoinChang/ghostlock-oneplus#supported-devices), [Infeasible layouts](https://github.com/JoinChang/ghostlock-oneplus#not-feasible-stack-layout-incompatible) |
 | [Root My Device (tqmane)](https://github.com/tqmane/Root-My-Device) | Nothing Phone (3a), OnePlus Pad 3 | [Nothing list](https://github.com/tqmane/Root-My-Device/blob/main/devices/nothing-phone-3a/README.md#supported-target), [Pad 3 list](https://github.com/tqmane/Root-My-Device/blob/main/devices/oneplus-pad-3/README.md#supported-target) |
 | [Root My Device (Witaqua)](https://github.com/WitAqua-tools/Root-My-Device) | Xiaomi, OPPO, and Meta Quest | [Target list](https://github.com/WitAqua-tools/Root-My-Device-Payloads/releases/latest/download/targets-v2.json), [Notes](https://github.com/WitAqua-tools/Root-My-Device-Payloads#supported-targets) |
@@ -234,7 +234,7 @@ A temporary root setup needs a loader, a KernelSU-compatible manager, and whatev
 | [GhostSam](https://github.com/snothin/GhostSam) | Both | Galaxy S22, S26, Z Fold8, ADB; the upstream repository is `snothin/GhostSam`, and `MocLG/GhostSam` is a fork with the same description |
 | [GalaxyCrash](https://github.com/RemiPelloux/GalaxyCrash) | DirtyFrag | Stability fork of DirtyFrag for Galaxy devices; one `SM-S948B` build verified, reboot clears root |
 | [Samsung Root Kit](https://github.com/shangu2003/SamsungRootKit) | DirtyFrag + GhostLock | Offline Samsung toolbox: DirtyFrag first, GhostLock fallback, then DFReroot persistence; per-model firmware counts, no hardware run claimed |
-| [Samsung Root Managers](https://github.com/thecaticorn01/Samsung-Root-Managers) | KernelSU-Next + BakaSU | Continuously rebuilt Samsung managers with `ksud` and `.ko` for LKM late-load on `SM-S948U1` |
+| [Samsung Root Managers](https://github.com/thecaticorn01/Samsung-Root-Managers) | KernelSU-Next + BakaSU + FinaSU | Continuously rebuilt Samsung managers with `ksud` and `.ko` for LKM late-load on `SM-S948U1` |
 | [root-my-s23](https://github.com/zxsos/root-my-s23) | GhostLock | Galaxy S23 (`SM-S9110`) boot-time re-arm: re-runs `CVE-2026-43499` and the KernelSU late-load without a PC |
 | [Time-My-Galaxy](https://github.com/MocLG/Time-My-Galaxy) | 98260 UAF | Samsung `CVE-2026-98260` Shizuku launcher that downloads a signed per-build bundle keyed on `ro.build.version.incremental` |
 | [galaxyxr-root](https://github.com/booinspace/galaxyxr-root) | DirtyFrag | Galaxy XR (`SM-I610`) AZJ2 build with a locally built DirtyFrag helper and KernelSU GXR manager |
@@ -256,7 +256,7 @@ A temporary root setup needs a loader, a KernelSU-compatible manager, and whatev
 | [CVE-2026-98260-My-A55](https://github.com/minhmc2007/CVE-2026-98260-My-A55) | 98260 UAF | Galaxy A55 5G (`SM-A556E`, `6.1.162-android14-11`); upstream reports uid-0 / KernelSU and warns of panic risk unless soft-rebooted after a successful run |
 | [GhostKey](https://github.com/Feiman55/CVE-2026-98260-GhostKey) | 98260 UAF | `CVE-2026-98260` Shizuku + NDK app, version `1.1.5`, with exact-`uname -r` built-in profiles, `boot.img` profile parsing, and KernelSU staging; no GitHub Releases and no documented Samsung run |
 | [Root My Pixel](https://github.com/alex193a/Root-My-Pixel) | GhostLock | Pixel 6 to 11, Shizuku; retries common |
-| [TimerRoot](https://github.com/MVN123123123123123/TimerRoot) | 98260 UAF | Pixel 6 to 11 (4 KB and 16 KB profiles), Samsung mode, and selected Xiaomi/Redmi/OPPO/realme/Meizu kernels, Shizuku; Pixel 7a and 9a have documented hardware runs, most other profiles are QEMU-only; exact `uname -r`, page size, and on Samsung the model, are required. Rolling `beta` assets were refreshed 2026-11-24; post-2026-11-22 work sits on the unmerged `beta-test` branch |
+| [Chillet's Laboratory](https://github.com/MVN123123123123123/chillets-laboratory) | 98260 UAF | Pixel 6 to 11 (4 KB and 16 KB profiles), Samsung mode, and selected Xiaomi/Redmi/OPPO/realme/Meizu kernels, Shizuku; Pixel 7a and 9a have documented hardware runs, most other profiles are QEMU-only; exact `uname -r`, page size, and on Samsung the model, are required. Rolling `beta` assets were refreshed 2026-11-24; post-2026-11-22 work sits on the unmerged `beta-test` branch |
 | [RootMyVivo](https://github.com/zenyxx-xd/RootMyVivo) | GhostLock + DirtyFrag | vivo/iQOO GhostLock and DirtyFrag targets, Shizuku/ADB |
 | [Root My Device (Witaqua)](https://github.com/WitAqua-tools/Root-My-Device) | GhostLock | Xiaomi 17T Pro, 14T Japan, Quest 3, on-device |
 | [Root My Device (tqmane)](https://github.com/tqmane/Root-My-Device) | GhostLock | Nothing Phone (3a), OnePlus Pad 3, Shizuku |
@@ -348,10 +348,10 @@ A multi-device repack can bundle legitimate payloads and still add code. Do not 
 | [KernelSU](https://github.com/tiann/KernelSU) | Upstream kernel-based root manager | GKI devices; late-load support |
 | [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) | KernelSU fork | Devices a loader names it for |
 | [KowSU](https://github.com/KOWX712/KernelSU) | KernelSU fork | Alternative manager for loaders that support it; the fork's own repository is archived, so use a loader-pinned build |
-| [SukiSU Nova](https://github.com/SukiSU-Nova/SukiSU-Nova) | KernelSU fork, formerly SukiSU Ultra | Pixel TimerRoot profiles and other targets that name it or SukiSU Ultra |
+| [SukiSU Nova](https://github.com/SukiSU-Nova/SukiSU-Nova) | KernelSU fork, formerly SukiSU Ultra | Pixel profiles and other targets that name it or SukiSU Ultra |
 | [BakaSU](https://github.com/Baka-SU/BakaSU) | KernelSU fork, formerly ReSukiSU | Pixel profiles and other targets that name it; payload feeds still label the flavour `resukisu` |
 | [diabl0w KernelSU](https://github.com/diabl0w/KernelSU) | Samsung-patched KernelSU | Samsung DirtyFrag and several Galaxy ports |
-| [Samsung Root Managers](https://github.com/thecaticorn01/Samsung-Root-Managers) | Rebuilt KernelSU-Next and BakaSU managers | `SM-S948U1` late-load pairings; each release carries the manager APK, `ksud`, and KMI-matched `.ko` |
+| [Samsung Root Managers](https://github.com/thecaticorn01/Samsung-Root-Managers) | Rebuilt KernelSU-Next, BakaSU, and FinaSU managers | `SM-S948U1` late-load pairings; each release carries the manager APK, `ksud`, and KMI-matched `.ko` |
 
 Use the manager the loader names. On Samsung, use diabl0w's build. A manager alone does not provide temporary root.
 
@@ -722,7 +722,7 @@ This is a community-maintained index. It does not develop, audit, or guarantee t
 - Manager version matching: [KernelSU-Next UAPI check](https://github.com/KernelSU-Next/KernelSU-Next/commit/e1f4fec), [Build Manager CI](https://github.com/KernelSU-Next/KernelSU-Next/actions/workflows/build-manager-ci.yml), [Root My Galaxy Ultra manager table](https://github.com/xorpix/Root-My-Galaxy-Ultra#backends-and-manager-apps).
 - Module/app compatibility: community lists from r/androidroot and r/HyperOS, and the [XDA testing thread](https://xdaforums.com/t/list-of-modules-working-on-temporal-root.4796105/).
 - Maintainer reports: [Redmi Note 13 4G (sapphire), DirtyFrag](https://github.com/fynks/awesome-temporary-root/issues/9#issuecomment-6871968996), [NeoZygisk confirmation](https://github.com/fynks/awesome-temporary-root/pull/10).
-- Update checks: [DirtyFrag v1.19](https://github.com/mitschud/DirtyFrag/releases/tag/v1.19), [Root My Galaxy v0.2.65](https://github.com/BuSung-dev/Root-My-Galaxy/releases/tag/v0.2.65), [Root My Galaxy Next ci-1.0-59](https://github.com/rushiranpise/Root-My-Galaxy-Next/releases), [Root My Galaxy Extended v0.3.104](https://github.com/igorcv88/Root-My-Galaxy-Extended/releases/tag/v0.3.104), [RootMyS24 v3.7.2](https://github.com/NanoTurtle1145/root-my-s24/releases/tag/v3.7.2), [Root My Pixel v1.5](https://github.com/alex193a/Root-My-Pixel/releases/tag/v1.5), [DFRoot v4.7](https://github.com/diabl0w/DFRoot/releases/tag/v4.7), [UniRoot v5.0.0](https://github.com/kuuky29/UniRoot/releases/tag/v5.0.0), [DFReroot v2.2.0](https://github.com/polygraphene/DFReroot/releases/tag/v2.2.0), [Shark-en 2.6.1](https://github.com/kpgc10kai/Shark-en/releases/tag/v2.6.1), [Shark Releases v2.6.28](https://github.com/Yunnijian/Shark-Releases/releases/tag/v2.6.28), [DirtyFalg-vr v1.16-vr.2](https://github.com/DONGDERS/DirtyFalg-vr/releases/tag/v1.16-vr.2), [RootMyVivo 1.5.6](https://github.com/zenyxx-xd/RootMyVivo/releases/tag/1.5.6), [Root My Galaxy Ultra 1.4.18](https://github.com/xorpix/Root-My-Galaxy-Ultra/releases/tag/1.4.18), [TimerRoot `timer-p7a` beta](https://github.com/MVN123123123123123/TimerRoot/releases/tag/beta) (tag 2026-11-15, assets refreshed 2026-11-24, active work on unmerged `beta-test`), [ANB Root v2.4.1](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/tag/v2.4.1), [GalaxyCrash v1.17](https://github.com/RemiPelloux/GalaxyCrash/releases/tag/v1.17), [Time-My-Galaxy v1.7.4](https://github.com/MocLG/Time-My-Galaxy/releases/tag/v1.7.4), [ExtractKit v9.553](https://github.com/Subtle-profound/ExtractKit/releases/tag/v9.553), [HMA late-load issue #130](https://github.com/frknkrc44/HMA-OSS/issues/130).
+- Update checks: [DirtyFrag v1.19](https://github.com/mitschud/DirtyFrag/releases/tag/v1.19), [Root My Galaxy v0.2.65](https://github.com/BuSung-dev/Root-My-Galaxy/releases/tag/v0.2.65), [Root My Galaxy Next ci-1.0-59](https://github.com/rushiranpise/Root-My-Galaxy-Next/releases), [Root My Galaxy Extended v0.3.104](https://github.com/igorcv88/Root-My-Galaxy-Extended/releases/tag/v0.3.104), [RootMyS24 v3.7.2](https://github.com/NanoTurtle1145/root-my-s24/releases/tag/v3.7.2), [Root My Pixel v1.5](https://github.com/alex193a/Root-My-Pixel/releases/tag/v1.5), [DFRoot v4.7](https://github.com/diabl0w/DFRoot/releases/tag/v4.7), [UniRoot v5.0.0](https://github.com/kuuky29/UniRoot/releases/tag/v5.0.0), [DFReroot v2.2.0](https://github.com/polygraphene/DFReroot/releases/tag/v2.2.0), [Shark-en 2.6.1](https://github.com/kpgc10kai/Shark-en/releases/tag/v2.6.1), [Shark Releases v2.6.28](https://github.com/Yunnijian/Shark-Releases/releases/tag/v2.6.28), [DirtyFalg-vr v1.16-vr.2](https://github.com/DONGDERS/DirtyFalg-vr/releases/tag/v1.16-vr.2), [RootMyVivo 1.5.6](https://github.com/zenyxx-xd/RootMyVivo/releases/tag/1.5.6), [Root My Galaxy Ultra 1.4.18](https://github.com/xorpix/Root-My-Galaxy-Ultra/releases/tag/1.4.18), [Chillet's Laboratory `timer-p7a` beta](https://github.com/MVN123123123123123/chillets-laboratory/releases/tag/beta) (tag 2026-11-15, assets refreshed 2026-11-24, active work on unmerged `beta-test`), [ANB Root v2.4.1](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/tag/v2.4.1), [GalaxyCrash v1.17](https://github.com/RemiPelloux/GalaxyCrash/releases/tag/v1.17), [Time-My-Galaxy v1.7.4](https://github.com/MocLG/Time-My-Galaxy/releases/tag/v1.7.4), [ExtractKit v9.553](https://github.com/Subtle-profound/ExtractKit/releases/tag/v9.553), [HMA late-load issue #130](https://github.com/frknkrc44/HMA-OSS/issues/130).
 - Background: [awesome-android-root](https://github.com/awesome-android-root/awesome-android-root), [NebuSec IonStack](https://github.com/NebuSec/CyberMeowfia/tree/main/IonStack/CVE-2026-43499), [Samsung 5.4 DirtyFrag research map](https://github.com/Jean7z/temporary-root-samsung-5.4-research).
 
 </details>

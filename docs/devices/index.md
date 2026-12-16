@@ -42,12 +42,12 @@ Each row's notes state the technical outcome where the source gives one: full UI
 | Brand / group | Primary loaders |
 | --- | --- |
 | [Samsung Galaxy](./samsung.md) | Root My Galaxy, Root My Galaxy Next, Root My Galaxy Ultra, Root My Galaxy Extended, RootMyS24, GhostSam, SamTimer, GhostKey, GhostLock-Galaxy, UniRoot, ghostlock-a17, SM-A166W port |
-| [Google Pixel](./pixel.md) | Root My Pixel, TimerRoot, LSPromise |
+| [Google Pixel](./pixel.md) | Root My Pixel, Chillet's Laboratory, LSPromise |
 | [OnePlus](./oneplus.md) | ghostlock-oneplus, Anchor, Root My Device (tqmane), Shark, OnePlus 16 PYB110 kit |
 | [OPPO](./oppo.md) | ghostlock-oneplus, Root My Device (Witaqua), Shark, CVE-2025-21479-FX5P |
 | [Realme](./realme.md) | ghostlock-rmx5085, DirtyFrag, Shark |
 | [vivo and iQOO](./vivo.md) | RootMyVivo, DirtyFalg-vr, yuehong-privilege-assistant, GhostLock-X200, DirtyFrag, DFRoot, iQOO Z9 / vivo T3 port, Adreno port |
-| [Xiaomi and Redmi](./xiaomi.md) | ghostlock-oneplus, Root My Device (Witaqua), DirtyFrag, GhostLock App, DFRoot, TimerRoot, Shark, CVE-2026-43499-popsicle |
+| [Xiaomi and Redmi](./xiaomi.md) | ghostlock-oneplus, Root My Device (Witaqua), DirtyFrag, GhostLock App, DFRoot, Chillet's Laboratory, Shark, CVE-2026-43499-popsicle |
 | [ASUS](./asus.md) | zenfone9-ghostlock |
 | [Nothing](./nothing.md) | Root My Device (tqmane), GhostLock App |
 | [Honor](./honor.md) | ANB Root, CVE-2026-98260-BRM-AN00 |

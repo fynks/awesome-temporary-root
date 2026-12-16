@@ -234,6 +234,7 @@ export const isApproximate = (tokens: readonly string[], entry: DeviceEntry): bo
 export const METHODS = [
   'GhostLock',
   'DirtyFrag',
+  "Chillet's Laboratory",
   'TimerRoot',
   'DFRoot',
   'Shark',

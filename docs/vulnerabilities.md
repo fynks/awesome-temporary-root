@@ -40,9 +40,9 @@ The futex priority-inheritance issue is a use-after-free in `remove_waiter()`: i
 
 ### POSIX CPU timers · CVE-2026-98260 and CVE-2026-64560
 
-**In plain language:** two separate bugs in the kernel's per-thread CPU timer handling can free a timer object while it is still queued, letting a compatible loader reuse the freed memory. They are **not** the same bug and do not share patch boundaries — never merge them. [TimerRoot](https://github.com/MVN123123123123123/TimerRoot) and [Shark](https://github.com/kpgc10kai/Shark) use CVE-2026-98260 on specific builds; [NebuSec's CVE-2026-64560 research](https://github.com/NebuSec/CyberMeowfia/tree/main/security-research/Ndays/Android-CVE-2026-64560) includes an Android root-shell proof of concept for an exact Pixel 10 Pro build. Some ports add KernelSU; a root shell alone is not a manager or a late-load solution. Races can fail, freeze or reboot the device.
+**In plain language:** two separate bugs in the kernel's per-thread CPU timer handling can free a timer object while it is still queued, letting a compatible loader reuse the freed memory. They are **not** the same bug and do not share patch boundaries — never merge them. [Chillet's Laboratory](https://github.com/MVN123123123123123/chillets-laboratory) and [Shark](https://github.com/kpgc10kai/Shark) use CVE-2026-98260 on specific builds; [NebuSec's CVE-2026-64560 research](https://github.com/NebuSec/CyberMeowfia/tree/main/security-research/Ndays/Android-CVE-2026-64560) includes an Android root-shell proof of concept for an exact Pixel 10 Pro build. Some ports add KernelSU; a root shell alone is not a manager or a late-load solution. Races can fail, freeze or reboot the device.
 
-**What they permit:** a root shell at minimum; KernelSU late-load only where the port stages a compatible module. TimerRoot additionally requires the exact `uname -r`, page size, and (on some builds) `CONFIG_POSIX_CPU_TIMERS_TASK_WORK` — a QEMU check is not a hardware run.
+**What they permit:** a root shell at minimum; KernelSU late-load only where the port stages a compatible module. Chillet's Laboratory additionally requires the exact `uname -r`, page size, and (on some builds) `CONFIG_POSIX_CPU_TIMERS_TASK_WORK` — a QEMU check is not a hardware run.
 
 <details>
 <summary>Technical details and sources</summary>
