@@ -17,7 +17,7 @@
     "test:build": "bun scripts/test-build.ts"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vite-pwa/vitepress": "^2.0.6",
     "@vue/content-mapper": "4.0.0-alpha.10",
     "magicast": "^0.5.5",
