@@ -44,7 +44,7 @@ Each row's notes state the technical outcome where the source gives one: full UI
 | [Samsung Galaxy](./samsung.md) | Root My Galaxy, Root My Galaxy Next, Root My Galaxy Ultra, Root My Galaxy Extended, RootMyS24, GhostSam, SamTimer, GhostKey, GhostLock-Galaxy, UniRoot, 1Root-S26, IonStack-S22U, ghostlock-a17, SM-A166W port |
 | [Google Pixel](./pixel.md) | Root My Pixel, Chillet's Laboratory, LSPromise |
 | [OnePlus](./oneplus.md) | ghostlock-oneplus, Anchor, Root My Device (tqmane), Shark, uhidroot, Oplus Multi Root, OnePlus 16 PYB110 kit |
-| [OPPO](./oppo.md) | ghostlock-oneplus, Root My Device (Witaqua), Shark, uhidroot, Oplus Multi Root, GhostLock App, CVE-2025-21479-FX5P |
+| [OPPO](./oppo.md) | ghostlock-oneplus, Root My Device (Witaqua), Shark, uhidroot, Oplus Multi Root, GhostLock App |
 | [Realme](./realme.md) | ghostlock-rmx5085, DirtyFrag, Shark, Chillet's Laboratory |
 | [vivo and iQOO](./vivo.md) | RootMyVivo, DirtyFalg-vr, yuehong-privilege-assistant, GhostLock-X200, DirtyFrag, DFRoot, VivoRoot, ic-timer-lpe, iQOO 12 TimerRoot port, Chillet's Laboratory, iQOO Z9 / vivo T3 port, Adreno port |
 | [Xiaomi and Redmi](./xiaomi.md) | ghostlock-oneplus, Root My Device (Witaqua), DirtyFrag, GhostLock App, DFRoot, Chillet's Laboratory, Shark, CVE-2026-43499-popsicle, CVE-2026-43499-root-KernelSU, KSU Root (K90 Max) |

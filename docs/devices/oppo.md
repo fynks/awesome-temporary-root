@@ -5,7 +5,7 @@ description: Temporary-root device reports, exact firmware builds, and compatibi
 
 # OPPO
 
-[ghostlock-oneplus](https://github.com/JoinChang/ghostlock-oneplus) and [Root My Device (Witaqua)](https://github.com/WitAqua-tools/Root-My-Device) provide OPPO payloads matched on exact kernel builds, while [CVE-2025-21479-FX5P](https://github.com/diyiqiuye/CVE-2025-21479-FX5P) covers Find X5 Pro `5.10` Adreno builds and [Shark](https://github.com/kpgc10kai/Shark) targets selected `CVE-2026-98260` ColorOS kernels.
+[ghostlock-oneplus](https://github.com/JoinChang/ghostlock-oneplus) and [Root My Device (Witaqua)](https://github.com/WitAqua-tools/Root-My-Device) provide OPPO payloads matched on exact kernel builds, and [Shark](https://github.com/kpgc10kai/Shark) targets selected `CVE-2026-98260` ColorOS kernels.
 
 ## Status definitions
 
@@ -33,7 +33,6 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | OPPO K15 Pro+<br><kbd>Experimental</kbd> | PMG110 | `PMG110_16.0.9.400(CN01)`, `6.6.118-android15-8-g93e223c276e7-abogki500782043-4k`<br>Loader: [Root My Device (Witaqua)](https://github.com/WitAqua-tools/Root-My-Device) |
 | OPPO Find X7<br><kbd>Upstream profile</kbd> | Dimensity 9300 | `6.1.157-android14-11-o-ga8ed1c96e9fd`, `6.1.157-android14-11-o-g2d576b643492` (exact-kernel match required)<br>Loader: [zjns/CVE-2026-98260](https://github.com/zjns/CVE-2026-98260) (`CVE-2026-98260` timer LPE; upstream lists both kernels in the supported table) |
 | OPPO Pad 4 Pro<br><kbd>Tested</kbd> | n/a | `6.6.89-android15-8-g096cdb6ecefc-ab14358676-4k`<br>Loader: ghostlock-oneplus |
-| OPPO Find X5 Pro<br><kbd>Tested</kbd> | PFEM00 | `5.10.198-android12-9`, `5.10.168` (`14.0.0.81(CN01)`)<br>Loader: [CVE-2025-21479-FX5P](https://github.com/diyiqiuye/CVE-2025-21479-FX5P) (`CVE-2025-21479` Adreno KGSL, PC/ADB; KernelSU 3.3.0) |
 
 Additional OPPO ports:
 
