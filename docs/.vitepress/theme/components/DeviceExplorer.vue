@@ -11,11 +11,14 @@ import {
   statusIcon,
   methodOf,
   parseDiagnostics,
+  facetOptions,
   SORT_LIST,
   type DeviceKind,
   type Diagnostics,
 } from '../filters.ts'
 import FacetSelect from './FacetSelect.vue'
+import FilterChips from './FilterChips.vue'
+import { useSearchHotkey } from './useSearchHotkey.ts'
 import { useUrlState } from './useUrlState.ts'
 
 const state = useUrlState(['q', 'brand', 'status', 'kind', 'method', 'sort'])
@@ -23,6 +26,8 @@ const limit = ref(24)
 const diagText = ref('')
 const diagResult = ref<Diagnostics | null>(null)
 const copied = ref('')
+const searchInput = ref<HTMLInputElement | null>(null)
+useSearchHotkey(searchInput)
 
 /** A dropdown facet: the state key it edits and the options it offers. */
 interface Facet {
@@ -32,15 +37,12 @@ interface Facet {
   options: readonly { value: string; label: string }[]
 }
 
-const values = (items: readonly string[]): { value: string; label: string }[] =>
-  [...new Set(items)].sort().map(value => ({ value, label: value }))
-
 /** Every dropdown facet, in one place. */
 const FACETS: Facet[] = [
-  { key: 'brand', label: 'Brand', empty: 'All brands', options: values(devices.map(device => device.brand)) },
-  { key: 'status', label: 'Status', empty: 'All statuses', options: values(devices.flatMap(device => device.statuses)) },
+  { key: 'brand', label: 'Brand', empty: 'All brands', options: facetOptions(devices.map(device => device.brand)) },
+  { key: 'status', label: 'Status', empty: 'All statuses', options: facetOptions(devices.flatMap(device => device.statuses)) },
   { key: 'kind', label: 'Evidence', empty: 'All evidence levels', options: KIND_LIST },
-  { key: 'method', label: 'Method', empty: 'All methods', options: values(devices.map(methodOf).filter(method => method !== undefined)) },
+  { key: 'method', label: 'Method', empty: 'All methods', options: facetOptions(devices.map(methodOf).filter(method => method !== undefined)) },
   { key: 'sort', label: 'Sort', empty: 'Default order', options: SORT_LIST },
 ]
 
@@ -65,7 +67,7 @@ const active = computed(() => [
   state.sort && { key: 'sort', label: `Sort: ${state.sort}` },
 ].filter(Boolean) as { key: keyof typeof state; label: string }[])
 
-const clear = (key: keyof typeof state): void => { state[key] = '' }
+const clear = (key: string): void => { state[key as keyof typeof state] = '' }
 const clearAll = (): void => { for (const key of Object.keys(state) as (keyof typeof state)[]) state[key] = '' }
 
 const ADB_COMMANDS = [
@@ -114,13 +116,16 @@ watch(state, () => { limit.value = 24 })
   <div class="explorer">
     <div class="explorer-controls">
       <label class="explorer-search">
-        Search devices
+        <span>Search devices <kbd class="hotkey" aria-hidden="true">/</kbd></span>
         <input
+          ref="searchInput"
           v-model="state.q"
           type="search"
           placeholder="Model, codename, kernel, tool or Android version"
           autocomplete="off"
+          enterkeyhint="search"
           aria-describedby="device-search-hint"
+          @keydown.esc="state.q = ''"
         >
       </label>
       <FacetSelect
@@ -137,22 +142,10 @@ watch(state, () => { limit.value = 24 })
       Search matches brand, model, codename, build, kernel, page size, loader and CVE text.
       Filters are stored in the URL, so results can be shared and the back button works.
     </p>
-    <div v-if="active.length" class="active-filters" aria-label="Active filters">
-      <span>Active filters:</span>
-      <button
-        v-for="filter in active"
-        :key="filter.key"
-        type="button"
-        class="filter-chip"
-        :aria-label="`Remove filter ${filter.label}`"
-        @click="clear(filter.key)"
-      >
-        {{ filter.label }} <span aria-hidden="true">×</span>
-      </button>
-      <button type="button" class="filter-chip filter-chip-clear" @click="clearAll">Clear all</button>
-    </div>
+    <FilterChips :active="active" @remove="clear" @clear="clearAll" />
     <p class="result-count" role="status" aria-live="polite">
       {{ filtered.length }} {{ approximate ? 'possible' : 'matching' }} {{ filtered.length === 1 ? 'entry' : 'entries' }}
+      <span v-if="filtered.length > limit">· showing the first {{ limit }}</span>
       <span v-if="approximate">· Nothing matches “{{ state.q.trim() }}” exactly. These are close spellings only — confirm the model and build.</span>
       <span v-else>· Match the exact build before proceeding.</span>
     </p>

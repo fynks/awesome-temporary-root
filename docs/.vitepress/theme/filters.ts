@@ -332,6 +332,20 @@ export const SORT_LIST: readonly { value: Sort; label: string }[] = [
   { value: 'status', label: 'Status A–Z' },
 ]
 
+/**
+ * Facet options for one facet: distinct values, alphabetical, each carrying how
+ * many rows offer it so a dropdown says where the data actually is. Counts are
+ * totals for the whole index, not just the current query.
+ */
+export const facetOptions = (items: readonly string[]): { value: string; label: string }[] => {
+  const counts = new Map<string, number>()
+  for (const item of items) {
+    if (item) counts.set(item, (counts.get(item) ?? 0) + 1)
+  }
+  return [...counts].sort(([a], [b]) => a.localeCompare(b))
+    .map(([value, count]) => ({ value, label: `${value} (${count})` }))
+}
+
 /** Explorer state as read back from the URL: every value is a string. */
 export type QueryState = Readonly<Record<string, string>>
 
