@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { glob, readFile } from 'node:fs/promises'
 import devicesLoader from '../docs/.vitepress/data/devices.data.ts'
 import modulesLoader from '../docs/.vitepress/data/modules.data.ts'
+import { parseTable, section } from '../docs/.vitepress/data/markdown-table.ts'
 import {
   buildQueryState,
   filterDevices,
@@ -22,26 +23,33 @@ const devices = await devicesLoader.load(files)
 const modules = await modulesLoader.load([`${process.cwd()}/docs/modules/index.md`])
 const devicePages = files.filter(file => !file.endsWith('/index.md'))
 
-// Every Markdown table row is indexed; nothing is silently dropped.
-const countRows = (text: string, heading: string): number =>
-  (text.split(`## ${heading}`)[1]?.split(/^## /m)[0] ?? '')
-    .split('\n').filter(line => line.startsWith('|')).length - 2
+// Every Markdown table row is indexed; nothing is silently dropped. The
+// tables are counted with the same parser the loaders use, so a malformed row
+// fails here as well instead of only on a build.
+const countRows = (text: string, file: string, marker: string, columns: number): number => {
+  const found = section(text, marker)
+  if (!found) return 0
+  // A `###` subsection starts the next table.
+  const subsection = found.lines.findIndex(line => line.startsWith('### '))
+  const table = subsection === -1 ? found.lines : found.lines.slice(0, subsection)
+  return parseTable(table, file, found.startLine, columns).rows.length
+}
 
-// Read the pages in parallel, then count rows in one pass.
+// Read the pages in parallel, then count parsed rows in one pass.
 const devicePagesText = await Promise.all(
   devicePages.map(async file => ({ file, text: await readFile(file, 'utf8') })),
 )
-const deviceRows = devicePagesText.reduce((total, { text }) => {
-  const builds = text.split('## Supported builds')[1].trimStart().split('\n\n')[0]
-  const profiles = text.split('### Upstream kernel profiles')[1]?.split(/^## /m)[0] ?? ''
-  return total + [builds, profiles].reduce((count, table) =>
-    count + Math.max(0, table.split('\n').filter(line => line.startsWith('|')).length - 2), 0)
-}, 0)
+const deviceRows = devicePagesText.reduce((total, { file, text }) =>
+  total
+  + countRows(text, file, '## Supported builds', 3)
+  + countRows(text, file, '### Upstream kernel profiles', 2), 0)
 assert.equal(devices.length, deviceRows, 'every device row is indexed')
 
-const moduleText = await readFile('docs/modules/index.md', 'utf8')
+const moduleFile = 'docs/modules/index.md'
+const moduleText = await readFile(moduleFile, 'utf8')
 assert.equal(modules.length,
-  ['Module list', 'App list', 'Not recommended'].reduce((count, heading) => count + countRows(moduleText, heading), 0),
+  ([['## Module list', 4], ['## App list', 4], ['## Not recommended', 3]] as const)
+    .reduce((count, [marker, columns]) => count + countRows(moduleText, moduleFile, marker, columns), 0),
   'every module and app row is indexed')
 
 // Stable, unique identifiers for Vue keys.

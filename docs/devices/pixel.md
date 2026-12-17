@@ -45,6 +45,16 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | Pixel 10, 10 Pro XL, 10 Pro Fold (Chillet's Laboratory, December 2026)<br><kbd>Experimental</kbd> | `CP4A.261205.008.B3`, `6.12.81-android16-6-ge0dafbce8d5c-ab16588451` (all four factory images share this kernel; QEMU only)<br>Loader: Chillet's Laboratory `6.12.81` 4K and 16 KB profiles | `android16-6.12` |
 | Pixel 11, 11 Pro, 11 Pro XL, 11 Pro Fold (Chillet's Laboratory, December 2026)<br><kbd>Experimental</kbd> | `CP4A.261205.008.B2`, `6.12.81-android16-6-gda51e9e59a3c-ab16583845` (both page sizes booted in QEMU only)<br>Loader: Chillet's Laboratory `6.12.81` 4K and 16 KB profiles | `android16-6.12` |
 
+### Upstream kernel profiles
+
+[GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) also carries Pixel kernels. These are candidates: the app ships a profile, and no hardware run is recorded here or upstream (checked 2026-12-17).
+
+| Device | Kernel (`uname -r`) |
+| --- | --- |
+| Pixel 7, Pixel 9a | `6.1.157-android14-11-gbd23337e42e7-ab14791245` |
+| Pixel 9 Pro, 9 Pro Fold | `6.1.162-android14-11-g752d9c17787d-ab15574904` |
+| Pixel 9a | `6.1.162-android14-11-g5e8b0cffebd1-ab15202165` |
+
 Upstream reference: [Root My Pixel supported devices](https://github.com/alex193a/Root-My-Pixel#supported-devices--build-profiles), [Chillet's Laboratory supported devices](https://github.com/MVN123123123123123/chillets-laboratory/blob/main/docs/supported-devices.md).
 
 ## Compatibility notes
@@ -52,7 +62,7 @@ Upstream reference: [Root My Pixel supported devices](https://github.com/alex193
 Root My Pixel build matrix checked **2026-12-11** against the [pinned upstream README](https://github.com/alex193a/Root-My-Pixel/blob/34ede24c953eb002457a505f8651dda62314fcc8/README.md). Pixel 9 Pro (`caiman`), 9 Pro XL (`komodo`), and 9 Pro Fold (`comet`) on `CP2A.260705.006` use `android14-6.1` (upstream kernel prefix `6.1.157-android14-11`, full release not supplied in the matrix), not `android15-6.1`. The same matrix now spans Pixel 11 builds through `CD1A.261005.003.B1`, Pixel 10 builds through `CP2A.260805.005`, and lists newer Pixel 10/11 `CP4A` builds as patched; those patched builds are not added as supported. Matrix build counts and payload availability are upstream claims, not new hardware validation by this repository.
 
 - Root My Pixel reports the exploit is unreliable. Many users needed more than 20 attempts, and a failed attempt can reboot the phone.
-- [GhostLock App](https://github.com/YuKongA/ghostlock-app) also has Pixel 7, 9a, 9 Pro, and 9 Pro Fold profiles, but those are candidates, not confirmed targets.
+- [GhostLock App](https://github.com/YuKongA/ghostlock-app) also has Pixel 7, 9a, 9 Pro, and 9 Pro Fold profiles (listed under Upstream kernel profiles above), but those are candidates, not confirmed targets.
 - Chillet's Laboratory selects a `conf/` profile from the full kernel release and the userspace page size, so the 4 KB and 16 KB builds of `6.1.162` need different profiles. The Pixel 7a report used the 4 KB profile.
 - The December 2026 upstream release adds `6.1.172` hardware runs for Pixel 6a (2026-12-04) and Pixel 10 Pro (`6.12.81`, 2026-12-04); every other December row (Pixel 7 through 9 Pro Fold, Pixel 10a `.B4`, Pixel 10/10 Pro XL/10 Pro Fold and the Pixel 11 series) is a QEMU check of the factory `Image`, not a hardware run. Pixel 10a (`stallion`) ships its own `CP4A.261205.008.B4` kernel (`6.1.172-android14-11-g7275f8d02a81-ab16585500`), so do not reuse the shared `.B2` profile on it.
 - Upstream hardware runs cover Pixel 7a and 9a on `6.1.162`; Pixel 6a is `tested, flinky`, and other rows are byte-identical QEMU checks, not hardware runs. The `6.1.172` release adds a Pixel 7a hardware run (2026-11-16). Pixel 10 Pro `6.12.81`, Pixel 10 `6.6.127`, and Pixel 11 `6.12.69`/`6.12.81` (4 KB and 16 KB; `6.12.81-android16-6-gf5369e7496cb-ab16467452` on `CP4A.261105.040.D1`) are QEMU-only. A 2026-11-22 Pixel 8 Pro `husky` run reached a root shell but missed every fake-credential stage; the fix has only a syntax/QEMU check, so no new tested row.

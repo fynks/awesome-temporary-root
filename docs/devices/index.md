@@ -45,12 +45,12 @@ Each row's notes state the technical outcome where the source gives one: full UI
 | [Google Pixel](./pixel.md) | Root My Pixel, Chillet's Laboratory, LSPromise |
 | [OnePlus](./oneplus.md) | ghostlock-oneplus, Anchor, Root My Device (tqmane), Shark, uhidroot, Oplus Multi Root, OnePlus 16 PYB110 kit |
 | [OPPO](./oppo.md) | ghostlock-oneplus, Root My Device (Witaqua), Shark, uhidroot, Oplus Multi Root, GhostLock App, CVE-2025-21479-FX5P |
-| [Realme](./realme.md) | ghostlock-rmx5085, DirtyFrag, Shark |
-| [vivo and iQOO](./vivo.md) | RootMyVivo, DirtyFalg-vr, yuehong-privilege-assistant, GhostLock-X200, DirtyFrag, DFRoot, VivoRoot, ic-timer-lpe, iQOO 12 TimerRoot port, iQOO Z9 / vivo T3 port, Adreno port |
+| [Realme](./realme.md) | ghostlock-rmx5085, DirtyFrag, Shark, Chillet's Laboratory |
+| [vivo and iQOO](./vivo.md) | RootMyVivo, DirtyFalg-vr, yuehong-privilege-assistant, GhostLock-X200, DirtyFrag, DFRoot, VivoRoot, ic-timer-lpe, iQOO 12 TimerRoot port, Chillet's Laboratory, iQOO Z9 / vivo T3 port, Adreno port |
 | [Xiaomi and Redmi](./xiaomi.md) | ghostlock-oneplus, Root My Device (Witaqua), DirtyFrag, GhostLock App, DFRoot, Chillet's Laboratory, Shark, CVE-2026-43499-popsicle, CVE-2026-43499-root-KernelSU, KSU Root (K90 Max) |
 | [ASUS](./asus.md) | zenfone9-ghostlock |
 | [Nothing](./nothing.md) | Root My Device (tqmane), GhostLock App |
-| [Honor](./honor.md) | ANB Root, CVE-2026-98260-BRM-AN00, ExtractKit, GTPro-TempRoot |
+| [Honor](./honor.md) | ANB Root, CVE-2026-98260-BRM-AN00, ExtractKit, GTPro-TempRoot, Chillet's Laboratory |
 | [HMD and Nokia](./nokia.md) | DFRoot |
 | [Amazon, NVIDIA, Meta, Meizu, PICO, Rokid, and TCL](./other.md) | R0rt1z2/GhostLock, GhostLock NVIDIA Shield, Root My Device (Witaqua), Meizu 20 Pro / 21 / Note 16 Pro, PicoBox, Rokid RV101 GhostLock, Fire TV one-tap ports |
 | [Other brands](./other-brands.md) | Huawei, Motorola, Lenovo, Sony, TECNO, Infinix, RedMagic, Sharp, and Boox device ports plus GhostLock App kernel profiles |
