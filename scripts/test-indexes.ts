@@ -27,13 +27,16 @@ const countRows = (text: string, heading: string): number =>
   (text.split(`## ${heading}`)[1]?.split(/^## /m)[0] ?? '')
     .split('\n').filter(line => line.startsWith('|')).length - 2
 
-const deviceRows = await devicePages.reduce(async (total, file) => {
-  const text = await readFile(file, 'utf8')
+// Read the pages in parallel, then count rows in one pass.
+const devicePagesText = await Promise.all(
+  devicePages.map(async file => ({ file, text: await readFile(file, 'utf8') })),
+)
+const deviceRows = devicePagesText.reduce((total, { text }) => {
   const builds = text.split('## Supported builds')[1].trimStart().split('\n\n')[0]
   const profiles = text.split('### Upstream kernel profiles')[1]?.split(/^## /m)[0] ?? ''
-  return (await total) + [builds, profiles].reduce((count, table) =>
+  return total + [builds, profiles].reduce((count, table) =>
     count + Math.max(0, table.split('\n').filter(line => line.startsWith('|')).length - 2), 0)
-}, Promise.resolve(0))
+}, 0)
 assert.equal(devices.length, deviceRows, 'every device row is indexed')
 
 const moduleText = await readFile('docs/modules/index.md', 'utf8')

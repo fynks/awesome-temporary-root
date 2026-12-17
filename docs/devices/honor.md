@@ -30,6 +30,7 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | HONOR Magic9 Pro Max<br><kbd>Experimental</kbd> | WKL-AN20 / WKL-AN80 | Three verified `6.18.21` builds: `6.18.21-android17-5-g928d1bb4f1d7-abogki542339678-4k` (`CVE-2026-64560` / `CVE-2026-98260`), `...ge186062ea75f-abogki564062290-4k`, `...gfee2325de189-abogki572422516-4k`<br>Loader: [HOneClick](https://github.com/superboyyy/HOneClick) (on-device exploit generator for `6.18` KMI images) |
 | HONOR 80 Pro Flat<br><kbd>Tested</kbd> | ANB-AN00 / HNANB | MagicOS `9.0.0.230` (`ANB-AN00 9.0.0.230(CHNC00E230R2P5)`), `5.10.236-android12-9-gd671cf8c2b02`<br>Loader: [ANB Root](https://github.com/Chuniex-0631/honor-anb-an00-root) |
 | HONOR Win2<br><kbd>Tested</kbd> | BRM-AN00 | MagicOS `11.0.0.115` (`BRM-AN00 11.0.0.115(SP7C00E115R101P3)`, Android 17), `6.18.21-android17-5-ge186062ea75f-abogki564062290-4k`<br>Loader: [CVE-2026-98260-BRM-AN00](https://github.com/sganggs/CVE-2026-98260-BRM-AN00) (`CVE-2026-98260`, `BRM ReSuki` Shizuku app or ADB -> BakaSU) |
+| HONOR GT Pro (GTPro-TempRoot)<br><kbd>Tested</kbd> | PPG-AN00 | MagicOS `11.0.0.125(SP1C00E125R104P1)`, `6.6.139-android15-8-g160d27909d27-abogki586174352-4k` (exact-`uname -r` gate)<br>Loader: [GTPro-TempRoot](https://github.com/xiaoyuyu6420/GTPro-TempRoot) (`CVE-2026-99491` Wacom UAF through Shizuku, official KernelSU LKM; upstream records 2026-12-07 and 2026-12-08 runs) |
 
 Upstream reference: [ANB Root compatibility](https://github.com/Chuniex-0631/honor-anb-an00-root/blob/main/docs/COMPATIBILITY.md).
 

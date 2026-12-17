@@ -61,6 +61,7 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | Infinix GT 30 Pro (X6873) | `6.1.157-android14-11-ga8b0b542991e-ab15601211` |
 | Boox Onyx NoteAir6C | `6.1.134-android14-11-maybe-dirty` |
 | NX809J / NX888J | `6.12.38-android16-5-g665eafb62659-ab14778838-4k` |
+| Telekom T-Phone 3 / T-Mobile REVVL 8 (Lynx) | `6.6.98-android15-8-g8bbec8bf8976-ab14106085-4k` |
 
 Upstream references: [GhostLock App profile list](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md), [TB710FU port](https://github.com/aoxzh/cve-2026-98260-tb710fu#readme), [TB320FC port](https://github.com/armyja/tb320fc-temp-root#readme), [P50 Pro port](https://github.com/anVzdGFtb25/GhostLock-P50Pro-JAD-AL00#readme), [Xperia 1 VI port](https://github.com/RetributionByRevenue/xperia1vi-root#readme), [Edge 60 Pro report](https://github.com/BKV0369/CVE-2026-98260-Motorola#readme).
 

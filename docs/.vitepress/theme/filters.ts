@@ -104,6 +104,10 @@ interface Haystack {
   name: string
   /** Folded brand; weaker than the name, stronger than a card field. */
   brand: string
+  /** Name words, split once so typo scoring allocates nothing per query. */
+  nameWords: string[]
+  /** Brand words, split once for the same reason. */
+  brandWords: string[]
 }
 
 const haystacks = new WeakMap<DeviceEntry, Haystack>()
@@ -112,10 +116,20 @@ const haystacks = new WeakMap<DeviceEntry, Haystack>()
 function haystack(entry: DeviceEntry): Haystack {
   const cached = haystacks.get(entry)
   if (cached) return cached
-  const text = normalize([entry.name, entry.brand, entry.status, ...entry.columns.map(column => foldHtml(column.html))].join(' '))
   const name = normalize(entry.name)
   const brand = normalize(entry.brand)
-  const built = { text, compact: text.replaceAll(' ', ''), tokens: [...new Set(text.split(' '))], name, brand }
+  // `name` and `brand` are already folded, so folding them again with the rest
+  // costs one pass instead of three.
+  const text = normalize([name, brand, entry.status, ...entry.columns.map(column => foldHtml(column.html))].join(' '))
+  const built = {
+    text,
+    compact: text.replaceAll(' ', ''),
+    tokens: [...new Set(text.split(' '))],
+    name,
+    brand,
+    nameWords: name.split(' '),
+    brandWords: brand.split(' '),
+  }
   haystacks.set(entry, built)
   return built
 }
@@ -127,8 +141,13 @@ export const searchText = (entry: DeviceEntry): string => haystack(entry).text
 const tokensOf = (query: string): string[] => normalize(query).split(' ').filter(Boolean)
 
 /** Every folded token must appear; a 4+ character token may span words. */
-const matches = (tokens: readonly string[], text: string): boolean =>
-  tokens.every(token => text.includes(token) || (token.length >= 4 && text.replaceAll(' ', '').includes(token)))
+const matches = (tokens: readonly string[], text: string): boolean => {
+  // The space-free copy is only needed for one or more 4+ character tokens, and
+  // building it once per row beats rebuilding it once per token.
+  const compact = tokens.some(token => token.length >= 4) ? text.replaceAll(' ', '') : ''
+  return tokens.every(token =>
+    text.includes(token) || (token.length >= 4 && compact.includes(token)))
+}
 
 /**
  * How many single-character edits turn `a` into `b`, giving up as soon as the
@@ -194,8 +213,8 @@ function tokenScore(token: string, hay: Haystack): number {
   const inBody = hay.text.includes(token) || (token.length >= 4 && hay.compact.includes(token))
   if (inBody) return 1
   if (hay.tokens.some(word => nearWord(token, word))) {
-    return hay.name.split(' ').some(word => nearWord(token, word))
-      || hay.brand.split(' ').some(word => nearWord(token, word)) ? 2 : 1
+    return hay.nameWords.some(word => nearWord(token, word))
+      || hay.brandWords.some(word => nearWord(token, word)) ? 2 : 1
   }
   // Last resort: compare consonant skeletons, which absorbs inserted vowels.
   if (isWord(token) && token.length >= 5) {
@@ -252,9 +271,21 @@ export type Method = (typeof METHODS)[number]
 /** A method, or `Other` for a row that names none of them. */
 export type MethodName = Method | 'Other'
 
+/** Method names pre-folded once, so a facet pass does not lowercase them again. */
+const METHOD_KEYS: readonly (readonly [Method, string])[] =
+  METHODS.map(method => [method, method.toLowerCase()] as const)
+
+const methods = new WeakMap<DeviceEntry, MethodName>()
+
 /** The method a row names, from its loader or kernel text, else `Other`. */
-export const methodOf = (entry: DeviceEntry): MethodName =>
-  METHODS.find(method => `${entry.loader} ${entry.kernel}`.toLowerCase().includes(method.toLowerCase())) ?? 'Other'
+export const methodOf = (entry: DeviceEntry): MethodName => {
+  const cached = methods.get(entry)
+  if (cached) return cached
+  const text = `${entry.loader} ${entry.kernel}`.toLowerCase()
+  const found = METHOD_KEYS.find(([, key]) => text.includes(key))?.[0] ?? 'Other'
+  methods.set(entry, found)
+  return found
+}
 
 /** Every evidence level, most specific first (the loader keeps the first match). */
 export const KINDS = ['profile', 'failed', 'experimental', 'hardware'] as const
