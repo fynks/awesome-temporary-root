@@ -13,8 +13,7 @@
     "build": "bun scripts/sync-readme.ts && bunx vitepress build docs",
     "preview": "bunx vitepress preview docs --host 0.0.0.0",
     "check": "bun scripts/sync-readme.ts && tsc --runExternalCode --noEmit -p tsconfig.json",
-    "test:indexes": "bun scripts/test-indexes.ts",
-    "test:build": "bun scripts/test-build.ts"
+    "test": "bun scripts/test.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
