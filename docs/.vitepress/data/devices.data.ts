@@ -70,8 +70,14 @@ export default {
     const render = (markdown: string): string => sanitize(md.renderInline(markdown))
     const entries: DeviceEntry[] = []
 
-    for (const file of files.sort().filter(path => !path.endsWith('/index.md'))) {
-      const text = await readFile(file, 'utf8')
+    // Read every brand page at once: the parse below is pure, so the only
+    // serial cost was the file I/O.
+    const pages = await Promise.all(
+      files.sort().filter(path => !path.endsWith('/index.md'))
+        .map(async file => ({ file, text: await readFile(file, 'utf8') })),
+    )
+
+    for (const { file, text } of pages) {
       const brand = text.match(/^# (.+)$/m)?.[1] ?? basename(file, '.md')
       const page = `/devices/${basename(file, '.md')}`
 

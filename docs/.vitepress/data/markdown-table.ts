@@ -74,15 +74,22 @@ export function parseTable(lines: string[], file: string, startLine = 1, columns
   }
 }
 
-/** Slice a `##`/`###` section: from `marker` to the next `## ` heading. */
+const escapePattern = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/**
+ * Slice a `##`/`###` section: from `marker` to the next `## ` heading.
+ *
+ * The marker must own its line, so a heading quoted in prose or inside a code
+ * fence cannot shift every line number that follows.
+ */
 export function section(text: string, marker: string): Section | null {
-  const index = text.indexOf(marker)
-  if (index === -1) return null
-  const rest = text.slice(index + marker.length)
+  const heading = new RegExp(`^${escapePattern(marker)}[ \\t]*$`, 'm').exec(text)
+  if (!heading) return null
+  const rest = text.slice(heading.index + heading[0].length)
   const end = rest.search(/^## /m)
   return {
     lines: (end === -1 ? rest : rest.slice(0, end)).split('\n'),
-    startLine: text.slice(0, index).split('\n').length + 1,
+    startLine: text.slice(0, heading.index).split('\n').length + 1,
   }
 }
 

@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { data as entries } from '../../data/modules.data.ts'
-import { filterModules } from '../filters.ts'
+import { facetOptions, filterModules } from '../filters.ts'
 import FacetSelect from './FacetSelect.vue'
+import FilterChips from './FilterChips.vue'
+import { useSearchHotkey } from './useSearchHotkey.ts'
 import { useUrlState } from './useUrlState.ts'
 
 const state = useUrlState(['q', 'category', 'status', 'kind'])
 const limit = ref(30)
+const searchInput = ref<HTMLInputElement | null>(null)
+useSearchHotkey(searchInput)
 
 /** A dropdown facet: the state key it edits and the options it offers. */
 interface Facet {
@@ -16,28 +20,41 @@ interface Facet {
   options: { value: string; label: string }[]
 }
 
-const values = (items: readonly string[]): { value: string; label: string }[] =>
-  [...new Set(items)].sort().map(value => ({ value, label: value }))
-
 /** Every dropdown facet, in one place. */
 const FACETS: Facet[] = [
-  { key: 'kind', label: 'Type', empty: 'All types', options: [...new Set(entries.map(entry => entry.kind))].map(kind => ({ value: kind, label: kind })) },
-  { key: 'category', label: 'Category', empty: 'All categories', options: values(entries.map(entry => entry.category)) },
-  { key: 'status', label: 'Status', empty: 'All statuses', options: values(entries.map(entry => entry.status)) },
+  { key: 'kind', label: 'Type', empty: 'All types', options: facetOptions(entries.map(entry => entry.kind)) },
+  { key: 'category', label: 'Category', empty: 'All categories', options: facetOptions(entries.map(entry => entry.category)) },
+  { key: 'status', label: 'Status', empty: 'All statuses', options: facetOptions(entries.map(entry => entry.status)) },
 ]
 const filtered = computed(() => filterModules(entries, state))
 const visible = computed(() => filtered.value.slice(0, limit.value))
 
 watch(state, () => { limit.value = 30 })
 const clearAll = (): void => { for (const key of Object.keys(state) as (keyof typeof state)[]) state[key] = '' }
+const clear = (key: string): void => { state[key as keyof typeof state] = '' }
+
+/** The filter chips shown for the facets that are actually set. */
+const active = computed(() => [
+  state.kind && { key: 'kind', label: `Type: ${state.kind}` },
+  state.category && { key: 'category', label: `Category: ${state.category}` },
+  state.status && { key: 'status', label: `Status: ${state.status}` },
+].filter(Boolean) as { key: keyof typeof state; label: string }[])
 </script>
 
 <template>
   <div class="explorer">
     <div class="explorer-controls module-controls">
       <label class="explorer-search">
-        Search modules and apps
-        <input v-model="state.q" type="search" placeholder="Name, category or note" autocomplete="off">
+        <span>Search modules and apps <kbd class="hotkey" aria-hidden="true">/</kbd></span>
+        <input
+          ref="searchInput"
+          v-model="state.q"
+          type="search"
+          placeholder="Name, category or note"
+          autocomplete="off"
+          enterkeyhint="search"
+          @keydown.esc="state.q = ''"
+        >
       </label>
       <FacetSelect
         v-for="facet in FACETS"
@@ -49,8 +66,10 @@ const clearAll = (): void => { for (const key of Object.keys(state) as (keyof ty
         @update:model-value="state[facet.key] = $event"
       />
     </div>
+    <FilterChips :active="active" @remove="clear" @clear="clearAll" />
     <p class="result-count" role="status" aria-live="polite">
       {{ filtered.length }} matching {{ filtered.length === 1 ? 'entry' : 'entries' }}
+      <span v-if="filtered.length > limit">· showing the first {{ limit }}</span>
       <span>· Reports are not a guarantee for your device.</span>
     </p>
     <div class="module-list">

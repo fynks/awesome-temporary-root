@@ -14,22 +14,17 @@ permissions:
   contents: read
 
 jobs:
-  # Fast source checks run in parallel with the build.
-  check:
-    name: ${{ matrix.name }}
+  # One runner does everything that touches the source: the type check needs
+  # Node, and the tests read the build output, so splitting them into parallel
+  # jobs cost more in runner setup than it saved in wall time.
+  ci:
+    name: Check, build and test
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: Type check
-            script: check
-          - name: Device and module indexes
-            script: test:indexes
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       # The TypeScript content mapper runs `node server.js`.
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
       - uses: oven-sh/setup-bun@v2
@@ -38,24 +33,11 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('package.json') }}
+          key: bun-${{ runner.os }}-${{ hashFiles('package.json', '.bun-version') }}
       - run: bun install
-      - run: bun run ${{ matrix.script }}
-
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: .bun-version
-      - uses: actions/cache@v6
-        with:
-          path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('package.json') }}
-      - run: bun install
+      - run: bun run check
       - run: bun run build
+      - run: bun run test
       - uses: actions/upload-artifact@v7
         with:
           name: dist
@@ -63,25 +45,9 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-  # Output checks against the built site.
-  verify:
-    name: Built pages
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: .bun-version
-      - uses: actions/download-artifact@v8
-        with:
-          name: dist
-          path: dist
-      - run: bun run test:build
-
   deploy:
     name: Deploy to Cloudflare Pages
-    needs: [check, verify]
+    needs: ci
     # Production on pushes to main; previews for same-repository pull requests
     # (fork pull requests do not receive secrets).
     if: >-
@@ -89,6 +55,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       deployments: write
@@ -111,7 +78,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: '4.170.0'
+          wranglerVersion: '4.175.0'
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
           command: >-
             pages deploy dist

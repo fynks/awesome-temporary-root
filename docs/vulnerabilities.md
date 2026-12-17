@@ -51,6 +51,19 @@ For CVE-2026-64560, the [CVE record](https://www.cve.org/CVERecord?id=CVE-2026-6
 
 </details>
 
+### Wacom HID · CVE-2026-99491 and CVE-2026-98499
+
+**In plain language:** a stylus driver keeps a pointer to a sibling input device after that device is freed, and the freed slot can be reclaimed with attacker-controlled data. `/dev/uhid` lets the `shell` domain create the keyboard-and-stylus pair and supply every report, so both the free and the reuse are scriptable without root. A second bug, CVE-2026-98499, reads past a ToolSerial array and leaks the KASLR slide. [uhidroot](https://github.com/aapplle/uhidroot), [1Root-S26](https://github.com/jonrazta89/1Root-S26), [diting-temp-root](https://github.com/KrisTHL181/diting-temp-root) and the [6.18 port](https://github.com/Yunnijian/CVE-2026-99491) build on the pair. These are **different bugs** from the timer and futex chains above; never mix their offsets.
+
+**What it permits:** a root shell, or a KernelSU late-load where the port stages a matching module. Several ports write only the fields they need: Yunnijian leaves `uid`/`euid` at 2000 and grants `CAP_SYS_MODULE` instead, because ColorOS's `oplus_secure_guard_new` reboots a tracked process that turns uid 0 without a setuid call.
+
+<details>
+<summary>Technical details and sources</summary>
+
+`wacom_wac_shared` caches the sibling `input_dev` of a stylus-and-touch pair in `shared->touch_input`. Removing the sibling frees that `input_dev` without clearing the pointer, so the surviving pad keeps reporting switches into freed memory. On the 6.18 layout the cached pointer sits 8 bytes deeper than on 5.15, and the ToolSerial read lands at `uhid_device + 0x50 + 4*index` (5.15 uses `+0x58`), which is how the leak addresses KASLR. The upstream fix is `ef32877368a7`, with `1178927ffa54` backporting it to 6.12; the 6.18 OnePlus 16 builds in the reference port predate both. Offsets are per-build, so a profile from one firmware will write into the wrong object on another. Treat an unlisted `uname -r` as unsupported. See the [CVE-2026-99491 record](https://www.cve.org/CVERecord?id=CVE-2026-99491), [CVE-2026-98499 record](https://www.cve.org/CVERecord?id=CVE-2026-98499) and the per-device rows.
+
+</details>
+
 ### Adreno GPU · CVE-2025-21479
 
 **In plain language:** a Qualcomm GPU authorization bug lets specific Adreno commands run without proper permission, which device-specific ports turn into privilege escalation. For example, [zenfone9-root](https://github.com/RamenFast/zenfone9-root) names an exact ASUS build; other Snapdragon devices should not be assumed compatible. GPU and kernel modifications can be risky — some ports write kernel text and restore it, so a crash mid-run is a harder failure than a lost race.
