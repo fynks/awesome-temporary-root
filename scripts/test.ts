@@ -61,7 +61,7 @@ if (existsSync('dist/devices/index.html')) {
   const html = await readFile('dist/devices/index.html', 'utf8')
   const moduleHtml = await readFile('dist/modules/index.html', 'utf8')
   assert(html.includes('class="device-card"'), 'device results are server-rendered')
-  assert(html.includes('class="module-row"') || moduleHtml.includes('class="module-row"'), 'module results are server-rendered')
+  assert(moduleHtml.includes('class="module-row"'), 'module results are server-rendered')
   assert(existsSync('dist/guide.html'), 'the generated guide is built')
 }
 
