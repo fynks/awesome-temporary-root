@@ -9,9 +9,11 @@
   },
   "scripts": {
     "sync:readme": "bun scripts/sync-readme.ts",
-    "dev": "bun scripts/sync-readme.ts && bunx vitepress dev docs --host 0.0.0.0",
-    "build": "bun scripts/sync-readme.ts && bunx vitepress build docs",
-    "preview": "bunx vitepress preview docs --host 0.0.0.0",
+    "dev": "bun scripts/sync-readme.ts && vitepress dev docs",
+    "dev:host": "bun scripts/sync-readme.ts && vitepress dev docs --host 0.0.0.0",
+    "build": "bun scripts/sync-readme.ts && vitepress build docs",
+    "preview": "vitepress preview docs",
+    "preview:host": "vitepress preview docs --host 0.0.0.0",
     "check": "bun scripts/sync-readme.ts && tsc --runExternalCode --noEmit -p tsconfig.json",
     "test": "bun scripts/test.ts"
   },
@@ -20,7 +22,7 @@
     "@vite-pwa/vitepress": "^2.0.6",
     "@vue/content-mapper": "4.0.0-alpha.13",
     "magicast": "^0.5.5",
-    "typescript": "7.1.1-rc",
+    "typescript": "7.1.2",
     "vitepress": "2.0.0-alpha.21",
     "vitepress-plugin-llms": "^1.15.0",
     "vue": "^3.5.47"

@@ -20,7 +20,6 @@ export interface DeviceEntry {
   kernel: string
   /** Loader text after `Loader:` / `Guide:`, when present. */
   loader: string
-  sourceUrl: string | null
   columns: readonly DeviceColumn[]
 }
 

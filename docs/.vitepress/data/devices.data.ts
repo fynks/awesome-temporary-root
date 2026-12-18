@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { basename, resolve } from 'node:path'
 import { createMarkdownRenderer } from 'vitepress'
-import { firstUrl, parseTable, plain, rowId, sanitize, section, splitRow, type TableRow } from './markdown-table.ts'
+import { parseTable, plain, rowId, sanitize, section, splitRow, type TableRow } from './markdown-table.ts'
 import { isDeviceStatus, KINDS, STATUS_LABELS, type DeviceColumn, type DeviceEntry, type DeviceKind, type DeviceStatus } from '../theme/filters.ts'
 
 /**
@@ -41,7 +41,6 @@ interface RawRow {
   statuses: DeviceStatus[]
   cells: string[]
   columns: DeviceColumn[]
-  sourceUrl: string | null
   line: number
 }
 
@@ -108,12 +107,10 @@ export default {
             ...cells.slice(1).map((cell, index) => ({ label: headers[index + 1], html: render(cell) })),
             ...(evidence ? [{ label: 'Evidence', html: render(evidence) }] : []),
           ],
-          sourceUrl: firstUrl(cells.join(' ')),
           line,
         }
       })
 
-      const profileSource = firstUrl(section(text, PROFILES.heading)?.lines.filter(line => !line.startsWith('|')).join(' ') ?? '')
       const profiles: RawRow[] = rows(PROFILES).map(({ cells, line }) => ({
         profile: true,
         pixel: false,
@@ -121,7 +118,6 @@ export default {
         statuses: ['Upstream profile'],
         cells,
         columns: [{ label: 'Kernel / loader', html: render(`${cells[1]}<br>GhostLock App profile; no hardware run recorded.`) }],
-        sourceUrl: firstUrl(cells.join(' ')) ?? profileSource,
         line,
       }))
 
@@ -137,7 +133,6 @@ export default {
           status: row.statuses.join(' · '),
           kernel: kernelOf(row.cells),
           loader: loaderOf(row.cells) || (row.profile ? PROFILE_LOADER : row.pixel ? PIXEL_NAME : ''),
-          sourceUrl: row.sourceUrl,
           columns: row.columns,
         })
       }

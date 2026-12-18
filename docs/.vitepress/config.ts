@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { withPwa } from '@vite-pwa/vitepress'
 import { defineConfig, type DefaultTheme, type HeadConfig } from 'vitepress'
@@ -10,7 +11,7 @@ const site = {
   hostname: 'https://awesome-temporary-root.pages.dev',
   themeColor: '#0f766e',
   // The social card doubles as the wide PWA screenshot.
-  socialImage: { path: '/images/og-card.png', width: 1200, height: 630 },
+  socialImage: { path: '/images/og-card.jpg', width: 1200, height: 630 },
   shortName: 'Temp Root',
 } as const
 
@@ -20,6 +21,26 @@ const canonicalUrl = (page: string): string => {
   const cleanPath = isIndex ? path.replace(/(?:^|\/)index$/, '') : path
   const url = `${site.hostname}/${cleanPath}`
   return isIndex && cleanPath ? `${url}/` : url
+}
+
+const modifiedCache = new Map<string, string>()
+
+/** Last git commit date for a page, so schema dates only change with content. */
+const pageModified = (page: string): string => {
+  const cached = modifiedCache.get(page)
+  if (cached) return cached
+  const root = resolve(import.meta.dirname, '../..')
+  let date = ''
+  try {
+    date = execFileSync('git', ['log', '-1', '--format=%cs', '--', resolve(import.meta.dirname, '..', page)], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+  } catch {}
+  const value = date || new Date().toISOString().slice(0, 10)
+  modifiedCache.set(page, value)
+  return value
 }
 
 /** Device pages: brand label and page path, shared by nav, sidebar and llms. */
@@ -176,20 +197,22 @@ export default withPwa(
     transformHead(ctx): HeadConfig[] {
       const url = canonicalUrl(ctx.page)
       const title = ctx.title || site.title
+      const cleanTitle = title.replace(new RegExp(`\\s*\\|\\s*${site.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`), '')
       const description = ctx.description || site.description
       const image = `${site.hostname}${site.socialImage.path}`
       const pagePath = ctx.page.replace(/\.md$/, '').replace(/(^|\/)index$/, '')
       const isHome = pagePath === ''
       const isDeviceListing = pagePath.startsWith('devices')
       const base = {
-        name: title,
+        name: cleanTitle,
         description,
         url,
         inLanguage: 'en-US',
         isPartOf: { '@type': 'WebSite', name: site.title, url: `${site.hostname}/` },
       }
       const publisher = { '@type': 'Organization', name: site.title, url: `${site.hostname}/` }
-      const modified = new Date().toISOString().slice(0, 10)
+      const modified = pageModified(ctx.page)
+
       const schema = isHome
         ? {
             '@context': 'https://schema.org',
@@ -212,7 +235,7 @@ export default withPwa(
           : {
               '@context': 'https://schema.org',
               '@type': 'Article',
-              headline: title,
+              headline: cleanTitle,
               description,
               mainEntityOfPage: url,
               url,
@@ -301,14 +324,15 @@ export default withPwa(
         screenshots: [{
           src: site.socialImage.path,
           sizes: `${site.socialImage.width}x${site.socialImage.height}`,
-          type: 'image/png',
+          type: 'image/jpeg',
           form_factor: 'wide',
           label: `${site.title} home page`,
         }],
         icons: ICONS,
       },
       generateSW: {
-        globPatterns: ['**/*.{css,js,html,svg,ico,png,webp,woff,woff2,txt,json}'],
+        globPatterns: ['**/*.{css,js,html,svg,ico,png,webp,jpg,woff,woff2,txt,json}'],
+        globIgnores: ['llms.txt', 'llms-full.txt'],
         cleanupOutdatedCaches: true,
         // Precached pages are served by the precache route first. Any other
         // same-origin navigation goes to the network and falls back to the
