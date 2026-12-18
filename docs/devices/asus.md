@@ -1,6 +1,6 @@
 ---
 title: ASUS
-description: Temporary-root device reports and exact kernel release details for ASUS Zenfone devices.
+description: Temporary-root device reports and exact kernel release details for ASUS Zenfone devices, including tested builds, loaders, and compatibility notes.
 ---
 
 # ASUS

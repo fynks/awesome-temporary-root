@@ -159,7 +159,7 @@ Device tables, status definitions, and per-brand compatibility notes live on ded
 
 | Brand / group | Loaders |
 | --- | --- |
-| [Samsung Galaxy](docs/devices/samsung.md) | Root My Galaxy, Root My Galaxy Next, Root My Galaxy Ultra, Root My Galaxy Extended, RootMyS24, GhostSam, SamTimer, GhostKey, GhostLock-Galaxy, UniRoot, ghostlock-a17, SM-A166W port, Galaxy A55 CVE-2026-98260 port |
+| [Samsung Galaxy](docs/devices/samsung.md) | Root My Galaxy, Root My Galaxy Next, Root My Galaxy Ultra, Root My Galaxy Extended, RootMyS24, GhostSam, SamTimer, GhostKey, GhostLock-Galaxy, UniRoot, ghostlock-a17, SM-A166W port, Galaxy A55 CVE-2026-98260 port, 1Root-S26 |
 | [Google Pixel](docs/devices/pixel.md) | Root My Pixel, Chillet's Laboratory, LSPromise |
 | [OnePlus](docs/devices/oneplus.md) | ghostlock-oneplus, Anchor, Root My Device (tqmane), Shark, OnePlus 16 PYB110 kit |
 | [OPPO](docs/devices/oppo.md) | ghostlock-oneplus, Root My Device (Witaqua), Shark, uhidroot, Oplus Multi Root, GhostLock App |

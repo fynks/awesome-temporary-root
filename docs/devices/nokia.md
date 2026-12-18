@@ -1,6 +1,6 @@
 ---
 title: HMD and Nokia
-description: Temporary-root device reports, exact firmware builds, and module notes for HMD and Nokia phones.
+description: Temporary-root device reports, exact firmware builds, and module notes for HMD and Nokia phones, including loaders, statuses, and compatibility details.
 ---
 
 # HMD and Nokia

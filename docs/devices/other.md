@@ -1,5 +1,5 @@
 ---
-title: Amazon, NVIDIA, Meta, Meizu, PICO, Rokid, and TCL
+title: Other Android Brands
 description: Temporary-root device reports and compatibility notes for Amazon Fire, NVIDIA Shield, Meta Quest, Meizu, PICO, Rokid Glasses, and TCL Android devices.
 ---
 

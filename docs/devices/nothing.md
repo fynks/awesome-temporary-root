@@ -1,6 +1,6 @@
 ---
 title: Nothing
-description: Temporary-root device reports, exact firmware builds, and compatibility notes for Nothing phones.
+description: Temporary-root device reports, exact firmware builds, and compatibility notes for Nothing phones, including tested loaders and status details.
 ---
 
 # Nothing

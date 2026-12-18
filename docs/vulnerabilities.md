@@ -1,6 +1,6 @@
 ---
 title: Vulnerabilities and methods
-description: Temporary-root methods, their limitations, and research that does not yet establish device support.
+description: Temporary-root methods, their limitations, and research that does not yet establish device support, with kernel patch floors and source links.
 ---
 
 # Vulnerabilities and methods

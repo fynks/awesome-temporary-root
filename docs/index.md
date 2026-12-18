@@ -3,7 +3,7 @@ title: Awesome Temporary Root
 pageClass: atr-home-page
 sidebar: false
 aside: false
-description: Find evidence-based temporary Android root reports by device, firmware, kernel and method.
+description: Find evidence-based temporary Android root reports by device, firmware, kernel, and method, with build-specific status, loaders, and safety guidance.
 ---
 
 <div class="home-hero">

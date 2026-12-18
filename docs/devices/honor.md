@@ -1,6 +1,6 @@
 ---
 title: Honor
-description: Temporary-root device reports, MagicOS builds, and compatibility notes for Honor phones.
+description: Temporary-root device reports, MagicOS builds, and compatibility notes for Honor phones, including loaders, tested builds, and status details.
 ---
 
 # Honor

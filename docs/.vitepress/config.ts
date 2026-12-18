@@ -178,9 +178,55 @@ export default withPwa(
       const title = ctx.title || site.title
       const description = ctx.description || site.description
       const image = `${site.hostname}${site.socialImage.path}`
+      const pagePath = ctx.page.replace(/\.md$/, '').replace(/(^|\/)index$/, '')
+      const isHome = pagePath === ''
+      const isDeviceListing = pagePath.startsWith('devices')
+      const base = {
+        name: title,
+        description,
+        url,
+        inLanguage: 'en-US',
+        isPartOf: { '@type': 'WebSite', name: site.title, url: `${site.hostname}/` },
+      }
+      const publisher = { '@type': 'Organization', name: site.title, url: `${site.hostname}/` }
+      const modified = new Date().toISOString().slice(0, 10)
+      const schema = isHome
+        ? {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: site.title,
+            url: `${site.hostname}/`,
+            description,
+            inLanguage: 'en-US',
+            publisher,
+          }
+        : isDeviceListing
+          ? {
+              '@context': 'https://schema.org',
+              '@type': 'CollectionPage',
+              ...base,
+              datePublished: '2026-10-19',
+              dateModified: modified,
+              publisher,
+            }
+          : {
+              '@context': 'https://schema.org',
+              '@type': 'Article',
+              headline: title,
+              description,
+              mainEntityOfPage: url,
+              url,
+              inLanguage: 'en-US',
+              datePublished: '2026-10-19',
+              dateModified: modified,
+              author: publisher,
+              publisher,
+              isPartOf: base.isPartOf,
+            }
       return [
         ['link', { rel: 'canonical', href: url }],
         ...socialMeta(title, description, url, image),
+        ['script', { type: 'application/ld+json' }, JSON.stringify(schema).replace(/</g, '\\u003c')],
       ]
     },
     markdown: {

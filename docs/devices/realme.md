@@ -1,6 +1,6 @@
 ---
 title: Realme
-description: Temporary-root device reports, exact firmware builds, and compatibility notes for Realme phones.
+description: Temporary-root device reports, exact firmware builds, and compatibility notes for Realme phones, including tested loaders and status details.
 ---
 
 # Realme
