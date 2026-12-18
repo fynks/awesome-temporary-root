@@ -109,6 +109,7 @@ input:disabled,
   white-space: nowrap;
 }
 
+
 /* Tables: horizontal scroll inside container, never overflow viewport */
 .vp-doc table {
   display: block;
