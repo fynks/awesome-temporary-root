@@ -152,7 +152,12 @@ watch(state, () => { limit.value = 24 })
         </div>
         <h3>{{ device.name }}</h3>
         <p class="provenance-note">{{ KIND_UI[device.kind].label }}</p>
-        <div v-for="column in device.columns" :key="column.label" class="device-field">
+        <div
+          v-for="column in device.columns"
+          :key="column.label"
+          class="device-field"
+          :class="{ 'device-field-primary': column.label === 'Model or codename' }"
+        >
           <span>{{ column.label }}</span>
           <div v-html="column.html"></div>
         </div>
