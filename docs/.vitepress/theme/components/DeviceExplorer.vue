@@ -71,14 +71,7 @@ const clear = (key: string): void => { state[key as keyof typeof state] = '' }
 const clearAll = (): void => { for (const key of Object.keys(state) as (keyof typeof state)[]) state[key] = '' }
 
 const ADB_COMMANDS = [
-  'adb shell getprop ro.product.model',
-  'adb shell getprop ro.product.device',
-  'adb shell getprop ro.build.display.id',
-  'adb shell getprop ro.build.version.release',
-  'adb shell getprop ro.build.version.security_patch',
-  'adb shell getprop ro.vendor.build.version.release',
-  'adb shell uname -r',
-  'adb shell getconf PAGE_SIZE',
+  'adb shell \'for p in ro.product.model ro.product.device ro.build.display.id ro.build.version.release ro.build.version.security_patch ro.vendor.build.version.release; do echo "$p=$(getprop $p)"; done; echo "uname -r=$(uname -r)"; echo "PAGE_SIZE=$(getconf PAGE_SIZE)"\'',
 ]
 
 async function copyCommand(command: string): Promise<void> {
@@ -182,7 +175,7 @@ watch(state, () => { limit.value = 24 })
     <details class="device-helper">
       <summary>Identify your device (ADB helper)</summary>
       <p>
-        Run these commands on a computer connected to your phone, then paste the output below.
+        Run this command on a computer connected to your phone, then paste the output below.
         The parser runs entirely in your browser — nothing is uploaded or stored, and you do not
         need to share serial numbers or IMEIs.
       </p>
@@ -199,7 +192,7 @@ watch(state, () => { limit.value = 24 })
         id="diag-input"
         v-model="diagText"
         rows="6"
-        placeholder="Paste the output of the commands above…"
+        placeholder="Paste the output of the command above…"
       ></textarea>
       <button type="button" class="show-more" @click="runDiagnostics">Compare against known entries</button>
       <div v-if="diagResult" class="diag-result" aria-live="polite">
