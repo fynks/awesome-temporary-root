@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "engines": {
-    "bun": ">=1.4.5"
+    "bun": ">=1.5.0"
   },
   "scripts": {
     "sync:readme": "bun scripts/sync-readme.ts",
@@ -14,17 +14,19 @@
     "build": "bun scripts/sync-readme.ts && vitepress build docs",
     "preview": "vitepress preview docs",
     "preview:host": "vitepress preview docs --host 0.0.0.0",
-    "check": "bun scripts/sync-readme.ts && tsc --runExternalCode --noEmit -p tsconfig.json",
+    "check": "bun scripts/sync-readme.ts && bun check --runExternalCode",
+    "lint": "bun lint --no-script",
     "test": "bun scripts/test.ts"
   },
   "devDependencies": {
+    "@types/bun": "^1.5.0",
     "@types/node": "^26.6.12",
     "@vite-pwa/vitepress": "^2.0.6",
-    "@vue/content-mapper": "4.0.0-alpha.13",
+    "@vue/content-mapper": "4.0.0-alpha.14",
     "magicast": "^0.5.5",
     "typescript": "7.1.2",
     "vitepress": "2.0.0-alpha.21",
     "vitepress-plugin-llms": "^1.15.0",
-    "vue": "^3.5.47"
+    "vue": "^3.5.48"
   }
 }

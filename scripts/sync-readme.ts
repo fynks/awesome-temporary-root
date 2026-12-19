@@ -1,11 +1,8 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
-
 // Generate docs/guide.md from README.md on every dev and build run. Do not hand-edit docs/guide.md.
-const readmePath = join(import.meta.dirname, "../README.md");
-const guidePath = join(import.meta.dirname, "../docs/guide.md");
+const readmePath = `${import.meta.dir}/../README.md`;
+const guidePath = `${import.meta.dir}/../docs/guide.md`;
 
-const readme: string = await readFile(readmePath, "utf8");
+const readme: string = await Bun.file(readmePath).text();
 
 // Rewrite repo-relative GitHub paths so the same Markdown renders in VitePress under docs/.
 const body: string = readme
@@ -30,11 +27,10 @@ description: Temporary-root basics, safety, supported devices, tools, modules, q
 
 ${body}`;
 
-await mkdir(dirname(guidePath), { recursive: true });
-
 // Skip writing when unchanged so VitePress dev does not loop on file watcher events.
-const current = await readFile(guidePath, "utf8").catch(() => null);
+const current = await Bun.file(guidePath).text().catch(() => null);
 if (current !== page) {
-  await writeFile(guidePath, page);
+  // Bun.write creates docs/ when it is missing.
+  await Bun.write(guidePath, page);
   console.log("[sync-readme] README.md -> docs/guide.md");
 }

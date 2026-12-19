@@ -14,16 +14,17 @@ permissions:
   contents: read
 
 jobs:
-  # One runner does everything that touches the source: the type check needs
-  # Node, and the tests read the build output, so splitting them into parallel
-  # jobs cost more in runner setup than it saved in wall time.
+  # One runner does everything that touches the source: the Vue content mapper
+  # needs Node, and the tests read the build output, so splitting them into
+  # parallel jobs cost more in runner setup than it saved in wall time.
   ci:
     name: Check, build and test
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      # The TypeScript content mapper runs `node server.js`.
+      # The Vue content mapper runs `node server.js`; the type checker itself is
+      # Bun 1.5's built-in one.
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -35,6 +36,7 @@ jobs:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('package.json', '.bun-version') }}
       - run: bun install
+      - run: bun run lint
       - run: bun run check
       - run: bun run build
       - run: bun run test

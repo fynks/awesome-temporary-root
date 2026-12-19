@@ -37,7 +37,9 @@ const pageModified = (page: string): string => {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim()
-  } catch {}
+  } catch {
+    // No git (a tarball or a shallow container): fall back to today's date.
+  }
   const value = date || new Date().toISOString().slice(0, 10)
   modifiedCache.set(page, value)
   return value
