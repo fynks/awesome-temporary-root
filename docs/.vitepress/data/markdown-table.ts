@@ -28,12 +28,32 @@ export interface Section {
   startLine: number
 }
 
-/** Split one table row into trimmed cells, honouring `\|`. */
-export const splitRow = (line: string): string[] =>
-  line.trim().replace(/\\\|/g, '\u0000').split('|')
-    .map(cell => cell.replace(/\u0000/g, '|').trim())
-    // A leading and trailing pipe only delimit the row; both cells are empty.
-    .filter((cell, index, cells) => cell !== '' || (index > 0 && index < cells.length - 1))
+/**
+ * Split one table row into trimmed cells, honouring `\|`.
+ *
+ * One pass, so an escaped pipe is never mistaken for a real delimiter and no
+ * placeholder character is needed.
+ */
+export const splitRow = (line: string): string[] => {
+  const text = line.trim()
+  const cells: string[] = []
+  let cell = ''
+  for (let index = 0; index < text.length; index++) {
+    const char = text[index]
+    if (char === '\\' && text[index + 1] === '|') {
+      cell += '|'
+      index++
+    } else if (char === '|') {
+      cells.push(cell.trim())
+      cell = ''
+    } else {
+      cell += char
+    }
+  }
+  cells.push(cell.trim())
+  // A leading and trailing pipe only delimit the row; both cells are empty.
+  return cells.filter((value, index) => value !== '' || (index > 0 && index < cells.length - 1))
+}
 
 const SEPARATOR = /^:?-{3,}:?$/
 

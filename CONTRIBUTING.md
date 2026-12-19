@@ -51,7 +51,7 @@ Do not self-assign Maintainer Verified. Keep disputes and missing evidence visib
 
 1. Keep changes focused and cite primary sources: upstream README/support data, release notes, CVE records, or a linked hardware report. Include the date checked when updating live information.
 2. Edit `README.md` for guide content, `docs/modules/index.md` for module and app tables, or `docs/devices/*.md` for brand device tables. Do not hand-edit `docs/guide.md`.
-3. Run `bun run sync:readme` and review the generated output. Use the Bun version in `.bun-version` and `package.json`, and the Node version in `.nvmrc`. Run `bun run check` and `bun run build`.
+3. Run `bun run sync:readme` and review the generated output. Use the Bun version in `.bun-version` and `package.json`, and the Node version in `.nvmrc`. Run `bun run lint`, `bun run check` and `bun run build`.
 4. Check links, table columns, and status wording. Keep the generated guide in sync. Run `bun run test`; it verifies that every table row reached the index and that ids stay unique, and the build itself reports the file and line of any malformed row.
 5. Explain what changed, link the evidence, and distinguish hardware verification from source-only checks.
 
@@ -63,9 +63,9 @@ The site is a static build. Configure the Pages project with:
 
 - Build command: `bun install && bun run build`
 - Build output directory: `dist`
-- Build environment variable `BUN_VERSION`: `1.4.5`, to match `.bun-version` and `package.json`
+- Build environment variable `BUN_VERSION`: `1.5.0`, to match `.bun-version` and `package.json`
 
-Cloudflare's build image ships Bun 1.4.4 by default. The explicit install step avoids relying on automatic dependency detection because `bun.lock` is not committed. `bun run check` is optional in deployment and runs the TypeScript 7 checker with the Vue content mapper locally.
+Cloudflare's build image ships an older Bun by default. The explicit install step avoids relying on automatic dependency detection because `bun.lock` is not committed. `bun run check` is optional in deployment and runs Bun's built-in type checker with the Vue content mapper locally.
 
 ## Safety and privacy
 

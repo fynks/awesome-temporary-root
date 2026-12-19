@@ -1,6 +1,4 @@
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
-import { glob, readFile } from 'node:fs/promises'
 import devicesLoader from '../docs/.vitepress/data/devices.data.ts'
 import modulesLoader from '../docs/.vitepress/data/modules.data.ts'
 import { parseTable, section } from '../docs/.vitepress/data/markdown-table.ts'
@@ -17,7 +15,10 @@ import { filterDevices } from '../docs/.vitepress/theme/filters.ts'
  * errors — already fails during `bun run check` or `bun run build`.
  */
 
-const files = (await Array.fromAsync(glob('docs/devices/*.md'))).map(file => `${process.cwd()}/${file}`)
+// Bun.Glob lists the source pages; the loaders still read them themselves.
+const files = (await Array.fromAsync(
+  new Bun.Glob('docs/devices/*.md').scan({ cwd: process.cwd(), absolute: true }),
+)).sort()
 const devices = await devicesLoader.load(files)
 const modules = await modulesLoader.load([`${process.cwd()}/docs/modules/index.md`])
 
@@ -31,7 +32,7 @@ const tableRows = (text: string, file: string, marker: string, columns: number):
 
 const pages = await Promise.all(
   files.filter(file => !file.endsWith('/index.md'))
-    .map(async file => ({ file, text: await readFile(file, 'utf8') })),
+    .map(async file => ({ file, text: await Bun.file(file).text() })),
 )
 const deviceRows = pages.reduce((total, { file, text }) =>
   total
@@ -40,7 +41,7 @@ const deviceRows = pages.reduce((total, { file, text }) =>
 assert.equal(devices.length, deviceRows, 'every device row is indexed')
 
 const moduleFile = 'docs/modules/index.md'
-const moduleText = await readFile(moduleFile, 'utf8')
+const moduleText = await Bun.file(moduleFile).text()
 assert.equal(modules.length,
   ([['## Module list', 4], ['## App list', 4], ['## Not recommended', 3]] as const)
     .reduce((count, [marker, columns]) => count + tableRows(moduleText, moduleFile, marker, columns), 0),
@@ -57,12 +58,12 @@ assert(!filterDevices(devices, { q: 'OPD2415' }).some(entry => /^(vivo|iQOO)/.te
   'a search for OPD2415 does not return the vivo PD2415 row')
 
 // Page smoke, only when a build output is present.
-if (existsSync('dist/devices/index.html')) {
-  const html = await readFile('dist/devices/index.html', 'utf8')
-  const moduleHtml = await readFile('dist/modules/index.html', 'utf8')
+if (await Bun.file('dist/devices/index.html').exists()) {
+  const html = await Bun.file('dist/devices/index.html').text()
+  const moduleHtml = await Bun.file('dist/modules/index.html').text()
   assert(html.includes('class="device-card"'), 'device results are server-rendered')
   assert(moduleHtml.includes('class="module-row"'), 'module results are server-rendered')
-  assert(existsSync('dist/guide.html'), 'the generated guide is built')
+  assert(await Bun.file('dist/guide.html').exists(), 'the generated guide is built')
 }
 
 console.log(`Indexed ${devices.length} device rows and ${modules.length} module/app rows.`)

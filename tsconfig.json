@@ -2,6 +2,7 @@
   "compilerOptions": {
     "target": "ESNext",
     "moduleResolution": "bundler",
+    "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
@@ -9,7 +10,7 @@
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "types": ["node", "vitepress/client"]
+    "types": ["bun", "node", "vitepress/client"]
   },
   "contentMappers": [
     {

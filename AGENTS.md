@@ -2,7 +2,7 @@
 
 ## Overview
 
-VitePress 2 documentation site and GitHub reference for temporary Android root on locked bootloaders (Bun `1.4.5`, Node `26`).
+VitePress 2 documentation site and GitHub reference for temporary Android root on locked bootloaders (Bun `1.5.0`, Node `26`).
 
 ## Source of Truth
 
@@ -18,14 +18,15 @@ VitePress 2 documentation site and GitHub reference for temporary Android root o
 
 - `bun run sync:readme`: Sync `README.md` to `docs/guide.md`.
 - `bun run dev`: Sync guide and start VitePress dev server.
-- `bun run check`: Sync guide and type-check every `.ts` and `.vue` file with TypeScript 7.1 and `@vue/content-mapper`. The mapper starts a Node process, so Node from `.nvmrc` must be available.
+- `bun run check`: Sync guide and type-check every `.ts` and `.vue` file with Bun 1.5's built-in checker (`bun check --runExternalCode`) and TypeScript 7.1 through `@vue/content-mapper`. The mapper starts a Node process, so Node from `.nvmrc` must be available.
+- `bun run lint`: Lint `scripts/` and `docs/.vitepress/` with Bun's built-in linter (no ESLint install). It covers `.ts` files; Vue single-file components need an ESLint config, which this repository does not carry.
 - `bun run build`: Sync guide and build static site into `dist/`.
 - `bun run test`: Check that every Markdown table row is indexed and that ids stay unique, then smoke-test the built pages when `dist/` exists.
-- All scripts are TypeScript and run under Bun, including the VitePress CLI and the sync script.
+- All scripts are TypeScript and run under Bun, including the VitePress CLI and the sync script. `scripts/sync-readme.ts` and `scripts/test.ts` use Bun's own APIs (`Bun.file`, `Bun.write`, `Bun.Glob`, `import.meta.dir`); the VitePress config and data loaders stay on `node:` APIs because VitePress runs them under Node.
 
 ## CI and deployment
 
-- `.github/workflows/ci.yml` runs the type check, build and tests in one job (Node from `.nvmrc` is installed for the TypeScript content mapper), then deploys `dist/`.
+- `.github/workflows/ci.yml` runs the lint, type check, build and tests in one job (Node from `.nvmrc` is installed for the Vue content mapper), then deploys `dist/`.
 - After all checks pass, the workflow deploys `dist/` to Cloudflare Pages with Wrangler (`wrangler pages deploy`). Pushes to `main` deploy to production; pull requests from this repository get preview deployments.
 - Required repository secrets: `CLOUDFLARE_API_TOKEN` (Pages edit permission) and `CLOUDFLARE_ACCOUNT_ID`. The optional repository variable `CLOUDFLARE_PAGES_PROJECT` defaults to `awesome-temporary-root`. Without the token the deploy job is skipped with a notice. Disable the Pages Git integration's automatic builds once Wrangler deploys are active to avoid duplicate deployments.
 
