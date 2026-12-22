@@ -5,7 +5,7 @@ description: Temporary-root ports and GhostLock kernel profiles for Motorola, Le
 
 # Other brands
 
-Huawei, Motorola, Lenovo, Sony, TECNO, Infinix, RedMagic (Nubia), Sharp, and Boox devices are covered by single-device ports and by the kernel-profile list in [GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md). A profile only names a kernel string. It is not a hardware result, so the second table marks those rows as candidates.
+Huawei, Motorola, Lenovo, Sony, TECNO, Infinix, RedMagic (Nubia), Sharp, and Boox devices are covered by single-device ports and by the kernel-profile list in [LSPrivilege](https://github.com/LSPosed/LSPrivilege/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md). A profile only names a kernel string. It is not a hardware result, so the second table marks those rows as candidates.
 
 Honor and Huawei share some kernel lines but not firmware or signing, so Honor ports stay on the [Honor](./honor.md) page. Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL stay on the [Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL](./other.md) page.
 
@@ -30,10 +30,13 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | Sony Xperia 1 VI<br><kbd>Tested</kbd> | XQ-EC72 family (model not supplied) | `6.1.162-android14-11-g40b1a8089d75-ab14960999`<br>Loader: [xperia1vi-root](https://github.com/RetributionByRevenue/xperia1vi-root) (GhostLock over ADB only, per-boot KernelSU) |
 | Motorola Edge 60 Pro<br><kbd>Not supported</kbd> | XT2507-2 (cybert) | Android 17, `6.1.157-android14-11-g14047afecd8b-ab16012876` (4 KB pages)<br>[Research report](https://github.com/BKV0369/CVE-2026-98260-Motorola): `CVE-2026-98260` is unpatched and the race is won, but the write lands in `__ro_after_init` and panics the kernel; no root |
 | Humane AI Pin<br><kbd>Experimental</kbd> | `penumbra` (Snapdragon W5 Gen 1) | Build not supplied<br>Loader: [humane-aipin-ghostlock](https://github.com/TheAndersMadsen/humane-aipin-ghostlock) (source-only GhostLock PoC; the service is discontinued, so only the exploit path is documented) |
+| REDMAGIC 10 Pro<br><kbd>Tested</kbd> | NX789J | Android kernel 6.6 (GKI) on the stock build; later moved to Evolution X with a built-in KernelSU Next kernel<br>Loader: [Arch-Magic](https://github.com/gauchitodev/Arch-Magic) (GhostLock temporary root path on the locked bootloader, documented end-to-end with Arch Linux on top; the ROM path is not temporary root) |
+| StepX Neo (CVE-2026-99491)<br><kbd>Tested</kbd><br>[Source](https://github.com/cv-superding/stepx-neo-temp-root) | PZ261A / pandora (SM8845) | Android 16, `6.12.58-android16-6-g6eb1fd3c6de8-ab36-4k`<br>Loader: [stepx-neo-temp-root](https://github.com/cv-superding/stepx-neo-temp-root) (`CVE-2026-99491` + KernelSU-Next; `RESULT=OK`, `uid=0(root)` / `u:r:ksu:s0`, module live; [StepX-Neo-CVE-2026-99491](https://github.com/wsztdd-ui/StepX-Neo-CVE-2026-99491) is the research record for the same build) |
+| LG G6 (H870S)<br><kbd>Experimental</kbd> | h870 (Snapdragon 821) | Build not supplied; `CVE-2019-2215` binder UAF, with a battery charge limiter<br>Loader: [lg-g6-h870s-temp-root](https://github.com/cnwc/lg-g6-h870s-temp-root) (legacy kernel primitive, not one of the 2026 chains) |
 
 ### Upstream kernel profiles
 
-[GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) ships these `uname -r` profiles. They are candidates until a hardware run is reported here. Run the app's vulnerability check and stop if it fails.
+[LSPrivilege](https://github.com/LSPosed/LSPrivilege/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) ships these `uname -r` profiles. They are candidates until a hardware run is reported here. Run the app's vulnerability check and stop if it fails.
 
 | Device | Kernel (`uname -r`) |
 | --- | --- |
@@ -63,14 +66,21 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | NX809J / NX888J | `6.12.38-android16-5-g665eafb62659-ab14778838-4k` |
 | Telekom T-Phone 3 / T-Mobile REVVL 8 (Lynx) | `6.6.98-android15-8-g8bbec8bf8976-ab14106085-4k` |
 
-Upstream references: [GhostLock App profile list](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md), [TB710FU port](https://github.com/aoxzh/cve-2026-98260-tb710fu#readme), [TB320FC port](https://github.com/armyja/tb320fc-temp-root#readme), [P50 Pro port](https://github.com/anVzdGFtb25/GhostLock-P50Pro-JAD-AL00#readme), [Xperia 1 VI port](https://github.com/RetributionByRevenue/xperia1vi-root#readme), [Edge 60 Pro report](https://github.com/BKV0369/CVE-2026-98260-Motorola#readme).
+Upstream references: [LSPrivilege profile list](https://github.com/LSPosed/LSPrivilege/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md), [TB710FU port](https://github.com/aoxzh/cve-2026-98260-tb710fu#readme), [TB320FC port](https://github.com/armyja/tb320fc-temp-root#readme), [P50 Pro port](https://github.com/anVzdGFtb25/GhostLock-P50Pro-JAD-AL00#readme), [Xperia 1 VI port](https://github.com/RetributionByRevenue/xperia1vi-root#readme), [Edge 60 Pro report](https://github.com/BKV0369/CVE-2026-98260-Motorola#readme).
 
 ## Compatibility notes
 
 - The Lenovo TB710FU port matches one kernel string and one Android 16 build. Its own README rejects a different `uname -r` at launch, so an OTA can turn it into a refusal rather than a failure.
 - The Motorola Edge 60 Pro entry is a documented failure, kept because the analysis is useful: the futex race is won, but `selinux_state` sits in a read-only page, so the write faults and panics. KASLR leak sources (`perf_event_open`, `/proc/kallsyms`, `dmesg`, `pstore`) are all blocked for `shell` on that build. Do not read it as a partial success.
-- GhostLock App profiles are keyed on the full kernel release. Two devices that share a KMI can still differ in layout, and a MediaTek profile usually needs `kernel_phys_load` / `kernel_phys_offset` from the device's own boot image before it can run.
+- LSPrivilege profiles are keyed on the full kernel release. Two devices that share a KMI can still differ in layout, and a MediaTek profile usually needs `kernel_phys_load` / `kernel_phys_offset` from the device's own boot image before it can run.
 - The Humane AI Pin repository is source-only and the product is discontinued. Treat it as an exploit reference, not a supported target.
 - For any of these devices, a bootloader-unlock or `fastboot` step is permanent root, not temporary root. See [Tools and managers](../guide.md#tools-and-managers).
+
+### Upstream refresh (2026-12-22)
+
+- The StepX Neo row is the `CVE-2026-99491` Wacom chain on `6.12.58`, with `RESULT=OK` and a live KernelSU-Next module; the research record and the reproduction package are separate repositories for the same build.
+- Arch-Magic documents GhostLock temporary root on the REDMAGIC 10 Pro under a locked bootloader; its later Evolution X setup is permanent root and is not a temporary-root result. The REDMAGIC 12 Pro row above stays the Shark-en result for that model.
+- The LG G6 row is a legacy `CVE-2019-2215` binder primitive kept for completeness. It predates the 2026 chains and shares no offsets with them.
+- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) replaced the GhostLock App name and still supplies the profile table below.
 
 Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).
