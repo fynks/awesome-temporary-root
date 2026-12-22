@@ -34,8 +34,9 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('package.json', '.bun-version') }}
-      - run: bun install
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock', 'package.json', '.bun-version') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
       - run: bun run lint
       - run: bun run check
       - run: bun run build
