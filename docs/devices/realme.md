@@ -24,6 +24,7 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | Realme GT Neo<br><kbd>Experimental</kbd> | RMX3031 (MT6893) | `4.14.186+`<br>Loader: [ghostlock-RMX3031](https://github.com/rubnet/ghostlock-RMX3031) (stage-1 GhostLock port for the MediaTek 4.14 kernel) |
 | Realme GT 7T<br><kbd>Tested</kbd> | RMX5085 | `RE6090L1`, `6.6.118-android15-8`<br>Loader: [ghostlock-rmx5085](https://github.com/Nixbones/ghostlock-rmx5085); manager ReSukiSU |
 | Realme Note 50<br><kbd>User Reported</kbd><br>[Source](https://www.reddit.com/r/Magisk/comments/1xu5qqg/success_i_have_my_realme_note_50_rmx3834export/) | RMX3834export / RE5C9F | Android 15; fingerprint `realme/RMX3834/RE5C9F:15/AP3A.240905.015.A2/T.R4T2.1784276895:user/release-keys`; security patch `2026-07-01`; `5.15.189-android13-8-g746e08b68bca-ab1`<br>KernelSU LKM `v3.3.1 (32680-5)`; SELinux Enforcing; Seccomp Filter<br>Loader: DirtyFrag (CVE-2026-43284); loader app version unknown |
+| Realme 6 Pro (RMX2063)<br><kbd>Tested</kbd><br>[Source](https://github.com/krant0r/rmx2063-temp-root) | RMX2063 / RMX2063RU (SM7125) | Android 11, `RMX2063RU_11_C.23_1230_202204141952-004` (`RMX2063_11_C.23`, SPL `2022-04-05`), `4.14.180`<br>Loader: [rmx2063-temp-root](https://github.com/krant0r/rmx2063-temp-root) (GhostLock/IonStack port with a KGSL disclosure and an OPPO anti-root monitor bypass; RAM-only) |
 
 Additional Realme ports:
 
@@ -37,6 +38,12 @@ Upstream reference: [ghostlock-rmx5085](https://github.com/Nixbones/ghostlock-rm
 - The Realme 15 Pro 5G entry is a user report. It reached `uid=0(root)` on the first attempt (`exploit exit=0`), unloaded `oplus_secure_guard_new`, and ended with SELinux Enforcing. Re-rooting after a full reboot worked through Shark-en's `Verify / root again` button; root itself is still lost on reboot. The build shares the full `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` kernel string with the POCO X8 Pro (`klee`) reports on the Xiaomi page; that is a shared kernel, not cross-model verification.
 - The Realme Note 50 entry is a user report. The DirtyFrag app version is unknown.
 - A post-OTA follow-up reports Android 16 (36), manager `v3.4.2-spoofed (33355-5)`, Tracepoint hook mode, Hybrid Mount `6.2.6-rc.4`, SuSFS `v2.3.0 (GKI)`, and Zygisk Next `1.5.2 (864-a4a72ce-release)`. The exact post-OTA build is not confirmed. Treat it as separate from the Android 15 row.
-- [Shark](https://github.com/kpgc10kai/Shark) ([upstream binaries](https://github.com/Yunnijian/Shark-Releases)) lists `CVE-2026-98260` chains (`6.6.118`, `6.12.38`, `6.12.58`, `6.12.69`, `6.18.21`) for selected Realme kernels alongside OnePlus and OPPO.
+- [Shark-en](https://github.com/kpgc10kai/Shark-en) ([upstream binaries](https://github.com/Yunnijian/Shark-Releases)) lists `CVE-2026-98260` chains (`6.6.118`, `6.12.38`, `6.12.58`, `6.12.69`, `6.18.21`) for selected Realme kernels alongside OnePlus and OPPO.
+
+### Upstream refresh (2026-12-22)
+
+- The Realme 6 Pro row is a from-scratch GhostLock/IonStack port on a `4.14.180` vendor kernel, with a KGSL disclosure and an OPPO anti-root monitor bypass. It is RAM-only and needs a reboot between repeated runs.
+- [uhidroot](https://github.com/aapplle/uhidroot) v1.4.2 lists realme GT 8 Pro (`RMX5200`, `6.12.23-g13404bb4d51d`) as a prerelease on-device run and realme GT7 Pro (`RMX5010`) as offline-calibrated only. Neither is added as a device row here because the repository labels the GT 8 Pro result as a prerelease report.
+- [Shark-en](https://github.com/kpgc10kai/Shark-en) closed new device requests; realme targets outside its kept list will not gain kernels.
 
 Related ColorOS / OPlus pages: [OnePlus](./oneplus.md), [OPPO](./oppo.md). Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).

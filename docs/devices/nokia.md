@@ -22,4 +22,9 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 - The HMD Nokia G22 run used DFRoot v4.7 built from `master`, with the PR 185 hook fallback.
 - AshResXcue, ReZygisk, and the Block OTA module caused bootloops on this build; KernelSU Tuner lagged with ZRAM enabled.
 
+### Upstream refresh (2026-12-22)
+
+- Checked 2026-12-22: [DFRoot](https://github.com/diabl0w/DFRoot) remains the only loader with a documented HMD/Nokia result, and no new Nokia, HMD or licensee-model target appeared in the upstream feeds reviewed for this update.
+- HMD devices that use a MediaTek `4.19`/`5.4` kernel need the DirtyFrag GKI level to be present; on `4.19` builds there is no GKI module contract, so treat any nearby row as non-transferable.
+
 Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).

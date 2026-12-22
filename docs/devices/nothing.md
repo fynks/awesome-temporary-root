@@ -5,7 +5,7 @@ description: Temporary-root device reports, exact firmware builds, and compatibi
 
 # Nothing
 
-Nothing Phone (3a) uses [Root My Device (tqmane)](https://github.com/tqmane/Root-My-Device) with exact build matching. The CMF Phone 1 has a [GhostLock App](https://github.com/YuKongA/ghostlock-app) report.
+Nothing Phone (3a) uses [Root My Device (tqmane)](https://github.com/tqmane/Root-My-Device) with exact build matching. The CMF Phone 1 has a [LSPrivilege](https://github.com/LSPosed/LSPrivilege) report.
 
 ## Status definitions
 
@@ -17,13 +17,14 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | --- | --- | --- |
 | Nothing Phone (3a) / (3a) Pro<br><kbd>Tested</kbd> | Asteroids | `6.1.172`<br>Loader: [CVE-2026-98260-Asteroids](https://github.com/arkylin/CVE-2026-98260-Asteroids) (`CVE-2026-98260`; patches unexported symbols in the KernelSU `.ko`, then `finit_module`; KernelSU 3.3.1 late-load) |
 | Nothing Phone (3a)<br><kbd>Tested</kbd> | A059 / Asteroids | `B4.1-260618-1048`, `6.1.157-android14-11-g82d681c9b06b-ab14634535`<br>Loader: [Root My Device (tqmane)](https://github.com/tqmane/Root-My-Device) |
-| CMF Phone 1<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/39) | Tetris / Nothing A015 (TetrisTUR) | `Tetris-B4.1-260928-1140-TUR` (Nothing OS 4.1, Android 16, `BP2A.250605.031.A3`, SPL `2026-10-01`), `6.1.162-android14-11-g65896c4edca1-ab15242664` (4 KB pages)<br>Loader: [GhostLock App](https://github.com/YuKongA/ghostlock-app) v1.2 (pre-release), auto-matched built-in profile; KernelSU `v3.3.1 (32680-5)`, Jailbreak mode / LKM; root working, SELinux Enforcing |
+| CMF Phone 1<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/39) | Tetris / Nothing A015 (TetrisTUR) | `Tetris-B4.1-260928-1140-TUR` (Nothing OS 4.1, Android 16, `BP2A.250605.031.A3`, SPL `2026-10-01`), `6.1.162-android14-11-g65896c4edca1-ab15242664` (4 KB pages)<br>Loader: [LSPrivilege](https://github.com/LSPosed/LSPrivilege) v1.2 (pre-release), auto-matched built-in profile; KernelSU `v3.3.1 (32680-5)`, Jailbreak mode / LKM; root working, SELinux Enforcing |
+| Nothing Phone 2 (RebirthRoot)<br><kbd>Tested</kbd><br>[Source](https://github.com/xplicit-dev/RebirthRoot) | Pong | Nothing OS `4.1` / Android 16, build `B4.1-261014-1615`, `5.10.252-android12-9-00029-g6315c5776365-ab15925896`<br>Loader: [RebirthRoot](https://github.com/xplicit-dev/RebirthRoot) v1.1 (`CVE-2026-143204` TCP Use-After-Rebirth over Shizuku; readiness gates, up to eight race passes, then a SU-manager `libksud.so` handoff). A failed pass needs a reboot |
 
 Upstream reference: [Nothing Phone (3a) supported target](https://github.com/tqmane/Root-My-Device/blob/main/devices/nothing-phone-3a/README.md#supported-target).
 
 ### Upstream kernel profiles
 
-[GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) ships these `uname -r` profiles. They are candidates until a hardware run is reported here. Run the app's vulnerability check and stop if it fails.
+[LSPrivilege](https://github.com/LSPosed/LSPrivilege/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) ships these `uname -r` profiles. They are candidates until a hardware run is reported here. Run the app's vulnerability check and stop if it fails.
 
 | Device | Kernel (`uname -r`) |
 | --- | --- |
@@ -33,9 +34,14 @@ Upstream reference: [Nothing Phone (3a) supported target](https://github.com/tqm
 
 ## Compatibility notes
 
-- [GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) also lists Nothing Phone (3a) Pro (`A059P`, `6.1.157-android14-11-g82d681c9b06b-ab14634535`) and Nothing Phone 3 (`6.6.102-android15-8-gab8eb70a71b8-ab14350911-4k`) profiles. They are candidates until a hardware run is recorded here; the CMF Phone 1 profile in the table above has a hardware report.
-- The [CMF Phone 1 (Tetris) report](https://github.com/fynks/awesome-temporary-root/issues/39) reached working KernelSU root with GhostLock App v1.2 on Nothing OS 4.1. The SELinux bypass took about 5 seconds and sometimes needed a few retries, and the reporter saw a kernel panic when running the loader after charging. Match the exact build and kernel string; do not carry this result over to other Nothing or CMF builds.
+- [LSPrivilege](https://github.com/LSPosed/LSPrivilege/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) also lists Nothing Phone (3a) Pro (`A059P`, `6.1.157-android14-11-g82d681c9b06b-ab14634535`) and Nothing Phone 3 (`6.6.102-android15-8-gab8eb70a71b8-ab14350911-4k`) profiles. They are candidates until a hardware run is recorded here; the CMF Phone 1 profile in the table above has a hardware report.
+- The [CMF Phone 1 (Tetris) report](https://github.com/fynks/awesome-temporary-root/issues/39) reached working KernelSU root with LSPrivilege (then named GhostLock App) v1.2 on Nothing OS 4.1. The SELinux bypass took about 5 seconds and sometimes needed a few retries, and the reporter saw a kernel panic when running the loader after charging. Match the exact build and kernel string; do not carry this result over to other Nothing or CMF builds.
 - Build `B4.1-260810-1153` is supported upstream, but the verified run was on `B4.1-260618-1048`.
 - Build `C5.0-260915-2123` is allowlisted upstream, but its root flow is not verified.
+
+### Upstream refresh (2026-12-22)
+
+- The Phone 2 row is the first `CVE-2026-143204` (Use-After-Rebirth) hardware result in this index. It is unrelated to the `6.1`/`6.6` GhostLock and timer profiles above, so do not carry any of their offsets across.
+- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) is the current name of the app formerly published as GhostLock App; the old URL redirects and the profiles below are unchanged.
 
 Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).

@@ -5,7 +5,7 @@ description: Temporary-root device reports, MagicOS builds, and compatibility no
 
 # Honor
 
-Honor devices use single-build loaders such as [ANB Root](https://github.com/Chuniex-0631/honor-anb-an00-root), [CVE-2026-98260-BRM-AN00](https://github.com/sganggs/CVE-2026-98260-BRM-AN00), and community ports based on GhostLock App.
+Honor devices use single-build loaders such as [ANB Root](https://github.com/Chuniex-0631/honor-anb-an00-root), [CVE-2026-98260-BRM-AN00](https://github.com/sganggs/CVE-2026-98260-BRM-AN00), and community ports based on LSPrivilege.
 
 ## Status definitions
 
@@ -32,12 +32,14 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | HONOR 80 Pro Flat<br><kbd>Tested</kbd> | ANB-AN00 / HNANB | MagicOS `9.0.0.230` (`ANB-AN00 9.0.0.230(CHNC00E230R2P5)`), `5.10.236-android12-9-gd671cf8c2b02`<br>Loader: [ANB Root](https://github.com/Chuniex-0631/honor-anb-an00-root) |
 | HONOR Win2<br><kbd>Tested</kbd> | BRM-AN00 | MagicOS `11.0.0.115` (`BRM-AN00 11.0.0.115(SP7C00E115R101P3)`, Android 17), `6.18.21-android17-5-ge186062ea75f-abogki564062290-4k`<br>Loader: [CVE-2026-98260-BRM-AN00](https://github.com/sganggs/CVE-2026-98260-BRM-AN00) (`CVE-2026-98260`, `BRM ReSuki` Shizuku app or ADB -> BakaSU) |
 | HONOR GT Pro (GTPro-TempRoot)<br><kbd>Tested</kbd> | PPG-AN00 | MagicOS `11.0.0.125(SP1C00E125R104P1)`, `6.6.139-android15-8-g160d27909d27-abogki586174352-4k` (exact-`uname -r` gate)<br>Loader: [GTPro-TempRoot](https://github.com/xiaoyuyu6420/GTPro-TempRoot) (`CVE-2026-99491` Wacom UAF through Shizuku, official KernelSU LKM; upstream records 2026-12-07 and 2026-12-08 runs) |
+| HONOR X40 (GhostLock)<br><kbd>Tested</kbd> | RMO-AN00 | MagicOS 7.1 / Android 13, `5.4.295-qgki-g572a92298ad8`<br>Loader: [honor-x40-rmo-an00-kernelsu-guide](https://github.com/lilyco-42/honor-x40-rmo-an00-kernelsu-guide) (GhostLock, plus a KernelSU 3.3.2 / 32767 LKM rebuilt for this kernel and loaded with `kln=` and fake kallsyms; `su` works) |
+| HONOR Play3 (GhostLock)<br><kbd>Tested</kbd> | ASK-AL00x | Android 10, `4.14.116` (verified fingerprint `HONOR/ASK-AL00x/HWASK-H:10/HONORASK-AL00x/103.0.0.168C00`)<br>Loader: [ghostlock-play3](https://github.com/XSlimeWazReal/ghostlock-play3) (GhostLock/IonStack fops runtime root with an offset scan; source and scripts only, bound to this build) |
 
 Upstream reference: [ANB Root compatibility](https://github.com/Chuniex-0631/honor-anb-an00-root/blob/main/docs/COMPATIBILITY.md).
 
 ### Upstream kernel profiles
 
-[GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) ships these `uname -r` profiles. They are candidates until a hardware run is reported here. Run the app's vulnerability check and stop if it fails.
+[LSPrivilege](https://github.com/LSPosed/LSPrivilege/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) ships these `uname -r` profiles. They are candidates until a hardware run is reported here. Run the app's vulnerability check and stop if it fails.
 
 | Device | Kernel (`uname -r`) |
 | --- | --- |
@@ -52,9 +54,15 @@ HONOR 600 evidence checked **2026-12-11** against the [pinned Shark-en port log]
 
 - Honor ports listed above each name one or a few exact kernels. The Honor 90 REA-AN00 port keeps 80 GT offsets for older MagicOS builds and only marks `9.0.0.200SP1` as verified, so do not apply the verified row to `8.0.0.128`, `9.0.0.220SP2`, or `9.0.0.230`.
 - [ExtractKit](https://github.com/qq2770355800/ExtractKit) is the shared calibration tool for these ports: it derives kallsyms and struct offsets from the device's own boot image, optionally leaks the KASLR slide through `CVE-2026-98937` (`perf_event_open` callchain), and ships 74 kernel profiles. Profiles are candidates, not confirmed runs. It selects strictly on the `g<hash>` kernel build because the same `6.1.157-android14-11` release can differ in `k_itimer` size and `task_struct.cred` offset.
-- Huawei devices appear on [Other brands](./other-brands.md). Honor kernel profiles in GhostLock App stay candidates until a hardware run is recorded here.
+- Huawei devices appear on [Other brands](./other-brands.md). Honor kernel profiles in LSPrivilege stay candidates until a hardware run is recorded here.
 - [ANB Root's compatibility table](https://github.com/Chuniex-0631/honor-anb-an00-root/blob/main/docs/COMPATIBILITY.md) pins KernelSU manager `v3.3.0` for the ANB-AN00 build, paired with its bundled Honor LKM. A user confirmed on 2026-11-11 that root still works after the LightUpdate `26.11.0.115 (FE55)` push. That push contains app and feature components only, not a kernel, boot, or system image, and the confirmation does not extend to later OTAs or other builds.
 - [ANB Root v2.4.0](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/tag/v2.4.0) changes its signing key. Versions 2.3.5 and earlier cannot update in place. Export diagnostics. Fully reboot if root was restored or a recovery attempt was made this boot. Then follow upstream's uninstall/reinstall and reauthorization steps. Shizuku and KernelSU do not need uninstalling. The supported device/build is unchanged.
-- [GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) also lists Honor kernel profiles, which remain candidates until confirmed on hardware.
+- [LSPrivilege](https://github.com/LSPosed/LSPrivilege/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) also lists Honor kernel profiles, which remain candidates until confirmed on hardware.
+
+### Upstream refresh (2026-12-22)
+
+- [ExtractKit](https://github.com/Subtle-profound/ExtractKit) moved from the earlier mirror to `Subtle-profound/ExtractKit`, and [ExtractKit-99491](https://github.com/Subtle-profound/ExtractKit-99491) is its `CVE-2026-99491` branch (`9.457`) with the same calibration flow. Both are calibration tools, not support claims.
+- [HonorTempRoot](https://github.com/LJ6776/HonorTempRoot) v2.18 collects Honor kernel profiles and per-CVE views behind one kernel picker with wireless-ADB pairing. Its listed kernels are candidates until a run is recorded here.
+- The X40 and Play3 rows are `5.4`/`4.14` vendor builds with hand-rebuilt LKMs (`kln=`/fake kallsyms on the X40, an offset scan on the Play3). Do not apply either to a nearby MagicOS build, and expect a rebuilt module for any OTA.
 
 Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).

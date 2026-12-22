@@ -36,12 +36,15 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | PICO Space Pro<br><kbd>Tested</kbd> | B3110 / swan | PICO OS 6 / Android 16 (SDK 36), firmware `20261205033947` (6.4.0), `6.12.58-android16-6-maybe-dirty-4k`<br>Loader: [PicoBox](https://github.com/Dounx/pico-box) (`CVE-2026-99491` temp root + KernelSU LKM late-load via Shizuku; per-boot, no partition writes) |
 | Meta Quest 3 / 3S (ROOTBEER-Lantern)<br><kbd>Experimental</kbd> | eureka / panther | Build not supplied<br>Loader: [ROOTBEER-Lantern](https://github.com/mlsplays/ROOTBEER-Lantern) (`CVE-2026-98260` timer chain; no manager handover claimed) |
 | Rokid Glasses<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/28) | RG-glasses / glasses (RV101) | `1.22.009-20260710-150201`, Android 12, `5.10.209-perf-gd908d71a0404-ab1.22.009-20260710-150201` (4 KB pages)<br>Loader: [ghostlock_rv101](https://github.com/zero2005x/rokid-rv101-research) (`CVE-2026-43499`), ADB shell to UID 0 via a custom root daemon |
+| Echo Show 15 (2nd gen)<br><kbd>Tested</kbd> | cypress (Amlogic T7) | Fire OS `PS75751.7809N`, `5.4.125-ab7`<br>Loader: [echo-show-15-ghostlock](https://github.com/starman2k01/echo-show-15-ghostlock) (GhostLock `CVE-2026-43499` payload, then a boot kernel module for durable root; offsets are for this build only) |
+| TicWatch Pro 5<br><kbd>Tested</kbd> | dace (Mobvoi) | Android 13 / SDK 33, `5.15.144-android13-8-gc8ae98590581-ab151`, 32-bit userspace<br>Loader: [ghostlock-dace](https://github.com/SteveZMTstudios/ghostlock-dace) (GhostLock shell-domain route over Shizuku, or a DirtyFrag app-domain route; both hand off to Magisk, and upstream re-verified the shell route on 2026-11-06) |
+| Xiaomi Watch 5 / 5 LTE<br><kbd>Experimental</kbd> | grass / grasslte (`armv8l`) | Build not supplied<br>Loader: [WearDirtyFrag](https://github.com/Star-ZER0/WearDirtyFrag) (DirtyFrag for 32-bit Wear OS: patches the page cache, then starts a `libksud.so` daemon from the installed manager; a kernel match is only a rule hit, and one attempt per boot is allowed) |
 
 Upstream references: [Fire Max 11 tested builds](https://xdaforums.com/t/temp-root-fire-max-11-2023-sunstone.4798590/), [Fire TV Stick 4K 2nd-gen tested builds](https://xdaforums.com/t/temp-root-fire-tv-stick-4k-2nd-gen-series-karat-mantra.4798627/), [GhostLock 4.14 kara builds](https://xdaforums.com/t/temp-root-fire-tv-stick-4k-max-1st-gen-kara.4801361/), [GhostLock 4.4 sheldon builds](https://xdaforums.com/t/temp-root-downgrade-fire-tv-stick-lite-3rd-gen-sheldon-sheldonp.4800976/), [GhostLock 4.4 mantis builds](https://xdaforums.com/t/temp-root-downgrade-fire-tv-stick-4k-1st-gen-mantis.4808520/), [GhostLock 5.15 TCL profiles](https://github.com/R0rt1z2/GhostLock/tree/5.15), [NVIDIA Shield validated target](https://github.com/cyberbalsa/GhostLock-NVIDIA-Shield-9.2.4#validated-target), [Root My Device targets](https://github.com/WitAqua-tools/Root-My-Device-Payloads/releases/latest/download/targets-v2.json), [Rokid RV101 research and firmware diff](https://github.com/zero2005x/rokid-rv101-research).
 
 ### Upstream kernel profiles
 
-[GhostLock App](https://github.com/YuKongA/ghostlock-app/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) ships these `uname -r` profiles. They are candidates until a hardware run is reported here. Run the app's vulnerability check and stop if it fails.
+[LSPrivilege](https://github.com/LSPosed/LSPrivilege/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) ships these `uname -r` profiles. They are candidates until a hardware run is reported here. Run the app's vulnerability check and stop if it fails.
 
 | Device | Kernel (`uname -r`) |
 | --- | --- |
@@ -61,5 +64,11 @@ Upstream references: [Fire Max 11 tested builds](https://xdaforums.com/t/temp-ro
 - The Rokid RV101 run uses a device-specific GhostLock fork and a custom root daemon; manager and module compatibility are not established. It needs re-arming after each boot, takes roughly 84 to 112 seconds, and retries can panic. The bootloader was unlocked, so this is not a locked-bootloader result.
 - Rokid build `1.25.012-20260901-150201` (`5.10.209-perf-g9a43350cc9ee-ab1.25.012-20260901-150201`) was checked by binary diff and vendor confirmation, not by an on-device failed-root test. Treat the patched conclusion as firmware analysis.
 - The Doogee U10 (RK3562, Android 13, `5.10.168`, July 2024 patch) [failed report](https://github.com/fynks/awesome-temporary-root/issues/30) could not load a module because kprobes is disabled. DirtyInit reaches `init` but no published chain pairs it with DirtyFrag, and UniRoot bootlooped. There is no working method recorded for this device.
+
+### Upstream refresh (2026-12-22)
+
+- The Echo Show 15, TicWatch Pro 5 and Xiaomi Watch 5 rows extend this page beyond phones and TVs. Each is a single-build tool: the Echo Show chain adds a boot module for durable root, the TicWatch hands off to Magisk, and WearDirtyFrag starts a `libksud.so` daemon once per boot.
+- [galaxy-watch-wireless-root](https://github.com/NoszonyLab/galaxy-watch-wireless-root) is listed as a port in the guide but not as a device row: its DirtyFrag stage writes a Magisk-patched boot image, which makes the end state permanent root rather than RAM-only temporary root.
+- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) replaced the GhostLock App name and still supplies the profile table above.
 
 Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).

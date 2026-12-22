@@ -27,7 +27,7 @@ The bug is in ESP-in-UDP handling: ESP input can decrypt in place over shared pi
 
 ### GhostLock · CVE-2026-43499
 
-**In plain language:** a kernel locking bug lets a compatible loader free a lock structure too early and reuse its memory, which can lead to temporary root on selected builds. [GhostLock App](https://github.com/YuKongA/ghostlock-app) and device-specific ports use exact kernel profiles; a profile alone is not proof of a successful hardware run. The race can fail or reboot the device.
+**In plain language:** a kernel locking bug lets a compatible loader free a lock structure too early and reuse its memory, which can lead to temporary root on selected builds. [LSPrivilege](https://github.com/LSPosed/LSPrivilege) — the app formerly published as GhostLock App, whose old `YuKongA/ghostlock-app` URL now redirects — and device-specific ports use exact kernel profiles; a profile alone is not proof of a successful hardware run. The race can fail or reboot the device.
 
 **What it permits:** depending on the port, a root shell or a KernelSU late-load. Check the device row — they are not interchangeable.
 
@@ -40,7 +40,7 @@ The futex priority-inheritance issue is a use-after-free in `remove_waiter()`: i
 
 ### POSIX CPU timers · CVE-2026-98260 and CVE-2026-64560
 
-**In plain language:** two separate bugs in the kernel's per-thread CPU timer handling can free a timer object while it is still queued, letting a compatible loader reuse the freed memory. They are **not** the same bug and do not share patch boundaries — never merge them. [Chillet's Laboratory](https://github.com/MVN123123123123123/chillets-laboratory) and [Shark](https://github.com/kpgc10kai/Shark) use CVE-2026-98260 on specific builds; [NebuSec's CVE-2026-64560 research](https://github.com/NebuSec/CyberMeowfia/tree/main/security-research/Ndays/Android-CVE-2026-64560) includes an Android root-shell proof of concept for an exact Pixel 10 Pro build. Some ports add KernelSU; a root shell alone is not a manager or a late-load solution. Races can fail, freeze or reboot the device.
+**In plain language:** two separate bugs in the kernel's per-thread CPU timer handling can free a timer object while it is still queued, letting a compatible loader reuse the freed memory. They are **not** the same bug and do not share patch boundaries — never merge them. [Chillet's Laboratory](https://github.com/MVN123123123123123/chillets-laboratory) and [Shark-en](https://github.com/kpgc10kai/Shark-en) use CVE-2026-98260 on specific builds; [NebuSec's CVE-2026-64560 research](https://github.com/NebuSec/CyberMeowfia/tree/main/security-research/Ndays/Android-CVE-2026-64560) includes an Android root-shell proof of concept for an exact Pixel 10 Pro build. Some ports add KernelSU; a root shell alone is not a manager or a late-load solution. Races can fail, freeze or reboot the device.
 
 **What they permit:** a root shell at minimum; KernelSU late-load only where the port stages a compatible module. Chillet's Laboratory additionally requires the exact `uname -r`, page size, and (on some builds) `CONFIG_POSIX_CPU_TIMERS_TASK_WORK` — a QEMU check is not a hardware run.
 
@@ -61,6 +61,32 @@ For CVE-2026-64560, the [CVE record](https://www.cve.org/CVERecord?id=CVE-2026-6
 <summary>Technical details and sources</summary>
 
 `wacom_wac_shared` caches the sibling `input_dev` of a stylus-and-touch pair in `shared->touch_input`. Removing the sibling frees that `input_dev` without clearing the pointer, so the surviving pad keeps reporting switches into freed memory. On the 6.18 layout the cached pointer sits 8 bytes deeper than on 5.15, and the ToolSerial read lands at `uhid_device + 0x50 + 4*index` (5.15 uses `+0x58`), which is how the leak addresses KASLR. The upstream fix is `ef32877368a7`, with `1178927ffa54` backporting it to 6.12; the 6.18 OnePlus 16 builds in the reference port predate both. Offsets are per-build, so a profile from one firmware will write into the wrong object on another. Treat an unlisted `uname -r` as unsupported. See the [CVE-2026-99491 record](https://www.cve.org/CVERecord?id=CVE-2026-99491), [CVE-2026-98499 record](https://www.cve.org/CVERecord?id=CVE-2026-98499) and the per-device rows.
+
+</details>
+
+### Use-After-Rebirth · CVE-2026-143204
+
+**In plain language:** some unusual TCP socket role changes leave a child socket holding a shallow copy of the parent's out-of-order queue. Tearing the child down frees memory the parent still points at, and a loader can reclaim it with controlled data. [RebirthRoot](https://github.com/xplicit-dev/RebirthRoot), the [kpgc10kai port](https://github.com/kpgc10kai/CVE-2026-143204) and the [UAR template](https://github.com/xplicit-dev/CVE-2026-143204-UAR-Android) turn that into temporary root on exact builds. It is **not** the futex, timer, or Wacom chain — never reuse their offsets.
+
+**What it permits:** a root shell or a manager handoff. RebirthRoot ends with a SU-manager `libksud.so` late-load; the kpgc10kai port reaches FinaSU late-load from the `shell` domain on the iQOO Neo12 and a `call_usermodehelper` helper from `untrusted_app` on the OnePlus 16.
+
+<details>
+<summary>Technical details and sources</summary>
+
+The trigger sequences `listen() + shutdown() + connect()` and `connect() + connect(AF_UNSPEC) + listen()` leave stale request-child state; the public Ubuntu PoC lands a use-after-free in the OOO queue. Upstream commit `8cc3aef0cb19` (2026-09-08) records the socket state at unhash time and rejects both transitions with `-EINVAL`. Fixed stable releases are `6.1.194`, `6.6.164`, `6.12.121`, `6.18.67` and `7.3.8`, so a kernel must also be at or above those floors to be considered patched. The sibling `CVE-2026-143466` removes `IPV6_ADDRFORM`; no published Android chain uses it. Hyunwoo Kim ([@v4bel](https://github.com/V4bel)) reported the class and published the [UAR research repository](https://github.com/V4bel/UAR); he also reported full root from `untrusted_app` on a Galaxy S26 Ultra (`SM-S948N`, `S948NKSU6ZZKU`, One UI 9.5 beta), but that Android exploit is withheld until Galaxy devices are patched, so it is not a target here. Ported runs are recorded per build: RebirthRoot on a Nothing Phone 2 `5.10.252`, the kpgc10kai port on `PD2618` `6.12.58` (22 race tries, 11/11 hits) and on `PYB110` `6.18.21` (verified 2026-12-17). A failed attempt can leave the kernel unstable and needs a reboot.
+
+</details>
+
+### DirtyWrap · CVE-2026-145930
+
+**In plain language:** kTLS builds each record from copied memory plus spliced page-cache pages, and only a cursor left by the previous call keeps `send()` out of the spliced pages. By making `send()` start exactly where the last entry ends, an unprivileged process can make the kernel overwrite the cached copy of a file it may only read — for example a setuid binary. [LSPrivilege](https://github.com/LSPosed/LSPrivilege) ships it as an experimental backend and [WrapGate](https://github.com/canc3s/WrapGate) exposes it as a gated CLI. It is a **generic Linux** primitive, not a device-specific Android loader.
+
+**What it permits:** memory-only privilege escalation where kTLS is reachable. LSPrivilege requires aarch64, unpatched `CONFIG_TLS`, `CONFIG_KPROBES`, `CONFIG_SECURITY_SELINUX_DEVELOP`, a loadable unsigned module (`CONFIG_RANDSTRUCT_NONE`) and the `crash_dump`/`vendor_modprobe` SELinux rules; upstream states it is not cold-device verified.
+
+<details>
+<summary>Technical details and sources</summary>
+
+Disclosed by Juan Agustin Niccolini on oss-security on 2026-12-16 and introduced with `d829e9c4112b` (v4.20). The fix `80a141905909` ("tls: set the copy cursor before cloning plaintext") is in mainline `7.4-rc6` and in `6.1.195`, `6.6.165`, `6.12.122`, `6.18.68` and `7.3.9`. The 5.10 and 5.15 long-term branches were retired that week, so they receive no fix. The block-only mitigation is `install tls /bin/false` plus unloading `bonding` and `tls`; a plain blacklist does not stop `bonding` from pulling the module in, and hosts with `CONFIG_TLS=y` cannot use the workaround at all. Because Android loaders need a reachable kTLS path and a loadable module, a range match is a probe candidate rather than proof of support. See the [CVE record](https://www.cve.org/CVERecord?id=CVE-2026-145930), the [WrapGate preflight gates](https://github.com/canc3s/WrapGate/blob/main/README_EN.md) and the [LSPrivilege backend notes](https://github.com/LSPosed/LSPrivilege#backends).
 
 </details>
 

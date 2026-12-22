@@ -25,8 +25,8 @@ const LOADER = /^(?:Loader|Guide):\s*(.+)$/m
 const PIXEL_LOADER = '<a href="https://github.com/alex193a/Root-My-Pixel">Root My Pixel</a> (see brand notes for requirements)'
 const PIXEL_NAME = 'Root My Pixel'
 
-/** Profiles always come from the GhostLock App's upstream kernel list. */
-const PROFILE_LOADER = 'GhostLock App'
+/** Profiles always come from the LSPrivilege (formerly GhostLock App) kernel list. */
+const PROFILE_LOADER = 'LSPrivilege'
 
 /** The two tables every device page carries. */
 const BUILDS = { heading: '## Supported builds', columns: 3 }
@@ -117,7 +117,7 @@ export default {
         name: plain(cells[0]),
         statuses: ['Upstream profile'],
         cells,
-        columns: [{ label: 'Kernel / loader', html: render(`${cells[1]}<br>GhostLock App profile; no hardware run recorded.`) }],
+        columns: [{ label: 'Kernel / loader', html: render(`${cells[1]}<br>LSPrivilege profile; no hardware run recorded.`) }],
         line,
       }))
 
