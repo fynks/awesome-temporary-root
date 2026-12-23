@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
-import devicesLoader from '../docs/.vitepress/data/devices.data.ts'
-import modulesLoader from '../docs/.vitepress/data/modules.data.ts'
+import { basename } from 'node:path'
+import { indexDevices } from '../docs/.vitepress/data/devices.ts'
+import { indexModules } from '../docs/.vitepress/data/modules.ts'
 import { parseTable, section } from '../docs/.vitepress/data/markdown-table.ts'
 import { filterDevices } from '../docs/.vitepress/theme/filters.ts'
 
@@ -15,12 +16,9 @@ import { filterDevices } from '../docs/.vitepress/theme/filters.ts'
  * errors — already fails during `bun run check` or `bun run build`.
  */
 
-// Bun.Glob lists the source pages; the loaders still read them themselves.
 const files = (await Array.fromAsync(
   new Bun.Glob('docs/devices/*.md').scan({ cwd: process.cwd(), absolute: true }),
 )).sort()
-const devices = await devicesLoader.load(files)
-const modules = await modulesLoader.load([`${process.cwd()}/docs/modules/index.md`])
 
 /** Rows in one source table, parsed exactly as the loader parses it. */
 const tableRows = (text: string, file: string, marker: string, columns: number): number => {
@@ -34,6 +32,7 @@ const pages = await Promise.all(
   files.filter(file => !file.endsWith('/index.md'))
     .map(async file => ({ file, text: await Bun.file(file).text() })),
 )
+const devices = await indexDevices(pages.map(({ file, text }) => ({ url: `/devices/${basename(file, '.md')}`, src: text })))
 const deviceRows = pages.reduce((total, { file, text }) =>
   total
   + tableRows(text, file, '## Supported builds', 3)
@@ -42,6 +41,7 @@ assert.equal(devices.length, deviceRows, 'every device row is indexed')
 
 const moduleFile = 'docs/modules/index.md'
 const moduleText = await Bun.file(moduleFile).text()
+const modules = await indexModules([{ src: moduleText }])
 assert.equal(modules.length,
   ([['## Module list', 4], ['## App list', 4], ['## Not recommended', 3]] as const)
     .reduce((count, [marker, columns]) => count + tableRows(moduleText, moduleFile, marker, columns), 0),
@@ -63,6 +63,9 @@ if (await Bun.file('dist/devices/index.html').exists()) {
   const moduleHtml = await Bun.file('dist/modules/index.html').text()
   assert(html.includes('class="device-card"'), 'device results are server-rendered')
   assert(moduleHtml.includes('class="module-row"'), 'module results are server-rendered')
+  // The built counts prove the content loaders' globs reach every page.
+  assert(html.includes(`${devices.length} matching`), 'the built device index has every row')
+  assert(moduleHtml.includes(`${modules.length} matching`), 'the built module index has every row')
   assert(await Bun.file('dist/guide.html').exists(), 'the generated guide is built')
 }
 
