@@ -235,6 +235,8 @@ A temporary root setup needs a loader, a KernelSU-compatible manager, and whatev
 | --- | --- | --- |
 | [DirtyFrag](https://github.com/mitschud/DirtyFrag) | DirtyFrag | Samsung-focused; other vulnerable devices/KMIs may work, on-device; no Shizuku required |
 | [DirtyFalg-vr](https://github.com/DONGDERS/DirtyFalg-vr) | DirtyFrag | Hardened DirtyFrag fork for vivo/iQOO (`vr.ko` tracepoint disarm via BTF or Rust `libvrext.so` boot/OTA extraction, `W1c` verification, `fsync` kmsg log, 8 LKMs `5.10` to `6.18`), on-device; no Shizuku required |
+| [DirtyInit](https://github.com/combeng6th/DirtyInit) | `CVE-2026-43284` | XFRM ESP page-cache write via `IpSecManager`; patches `libbase.so` and gives an `init`-domain shell relay without a kernel module |
+| [ghostlock-z3s](https://github.com/Sasni/ghostlock-z3s) | GhostLock | Galaxy S20 Ultra 5G (`SM-G988B`, `z3s`) port with a per-build `preload.so` for `G988BXXSNHYB1`; memory-only uid-0 shell |
 | [DFRoot](https://github.com/diabl0w/DFRoot) | DirtyFrag | Broad, manager-agnostic, on-device |
 | [DFReroot](https://github.com/polygraphene/DFReroot) | DirtyFrag (second-stage) | Persists a system-UID app in `packages.xml` after an initial temporary root so subsequent boots run DirtyFrag directly; tested Galaxy S26 One UI 8.5; author recommends DFRoot for simpler use |
 | [LSPromise](https://github.com/LSPosed/LSPromise) | `CVE-2026-49881` + DirtyFrag | Android 17 `untrusted_app` -> KernelSU chain without Shizuku; Pixel 10 initial Android 17 release tested (pre-`2026-09-01` SPL); fails on Pixel 6a / `6.1.xxx-android14` |
