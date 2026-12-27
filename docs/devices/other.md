@@ -18,10 +18,14 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 
 | Device / status | Codename | Build or kernel / loader |
 | --- | --- | --- |
-| Amazon Fire Max 11<br><kbd>Tested</kbd> | sunstone | Fire OS 8.3.3.8 `RS8338.3339N`, `5.10`<br>Loader: [GhostLock 5.10 branch](https://github.com/R0rt1z2/GhostLock/tree/5.10) |
+| Amazon Fire Max 11<br><kbd>Tested</kbd> | sunstone | Fire OS 8.3.3.8 `RS8338.3339N`, `5.10`<br>Loader: [GhostLock 5.10 branch](https://github.com/R0rt1z2/GhostLock/tree/5.10). [CVE-2026-99491](https://github.com/R0rt1z2/CVE-2026-99491) also carries a `sunstone` profile for the `5.10.43-android12-9` builds |
 | Fire TV Stick 4K Max (2023)<br><kbd>Tested</kbd> | karat | Fire OS 8.1.8.5 `RS8185.3891N`, `5.10`<br>Loader: [GhostLock 5.10 branch](https://github.com/R0rt1z2/GhostLock/tree/5.10) |
 | Fire TV Stick 4K Max 1st Gen<br><kbd>Upstream profile</kbd> | kara | XDA thread lists supported builds, `4.14`<br>Loader: [GhostLock 4.14 branch](https://github.com/R0rt1z2/GhostLock/tree/4.14) (repository default) |
-| Amazon Fire HD 8 (12th Gen)<br><kbd>Upstream profile</kbd> | raspite | 18 registered Fire OS builds, `5.4`<br>Loader: [GhostLock 5.4 branch](https://github.com/R0rt1z2/GhostLock/tree/5.4) |
+| Amazon Fire HD 8 (12th Gen)<br><kbd>Upstream profile</kbd> | raspite | 18 registered Fire OS builds, `5.4`<br>Loader: [GhostLock 5.4 branch](https://github.com/R0rt1z2/GhostLock/tree/5.4). [CVE-2026-99491](https://github.com/R0rt1z2/CVE-2026-99491) profiles 18 `5.4.86` builds for the same device, keyed on `uname -r` |
+| Amazon Fire HD 10 (13th Gen)<br><kbd>Upstream profile</kbd> | tungsten | 16 registered Fire OS builds, `5.4.86` (one per `uname -r`)<br>Loader: [CVE-2026-99491 (R0rt1z2)](https://github.com/R0rt1z2/CVE-2026-99491); profiles only, no hardware run documented |
+| Amazon Alexa Tablet 8 (2026)<br><kbd>Upstream profile</kbd> | roselite | `SL16SHIP2000.1389` (`6.1.157-android14-11-g22a65aa13222-ab14517476`), `SL16SHIP2003.1344` (`6.1.162-android14-11-gfb993778194b-ab15196080`), `SL16SHIP2006.1624` (`6.1.172-android14-11-g5b6e3d242716-ab15726104`)<br>Loader: [CVE-2026-99491 (R0rt1z2)](https://github.com/R0rt1z2/CVE-2026-99491); KernelSU path available on the 6.x kernels, no hardware run documented |
+| Amazon Alexa Tablet 11 (2026)<br><kbd>Upstream profile</kbd> | turquoise | `SL16SHIP2000.1389` (`6.1.157`), `SL16SHIP2003.1344` (`6.1.162`), `SL16SHIP2006.1616` (`6.1.176-android14-11-g6b94274dcdf4-ab16528172`)<br>Loader: [CVE-2026-99491 (R0rt1z2)](https://github.com/R0rt1z2/CVE-2026-99491); profiles only, no hardware run documented |
+| Amazon Alexa Tablet 12 (2026)<br><kbd>Upstream profile</kbd> | spinel | `SL16SHIP2006` (`6.6.143-android15-8-g170954b20ad9-ab16498190-4k`), `SL16SHIP2006.1611` (`6.6.139-android15-8-g5556e039c32f-ab15768211-4k`)<br>Loader: [CVE-2026-99491 (R0rt1z2)](https://github.com/R0rt1z2/CVE-2026-99491); profiles only, no hardware run documented |
 | Fire TV Stick Lite / 3rd Gen<br><kbd>Upstream profile</kbd> | sheldon / sheldonp | XDA thread lists supported builds, `4.4`<br>Loader: [GhostLock 4.4 branch](https://github.com/R0rt1z2/GhostLock/tree/4.4) |
 | Fire TV Stick 4K 1st Gen<br><kbd>Upstream profile</kbd> | mantis | XDA thread lists supported builds, `4.4`<br>Loader: [GhostLock 4.4 branch](https://github.com/R0rt1z2/GhostLock/tree/4.4) |
 | TCL QM6K Pro 65-inch<br><kbd>Tested</kbd> | G08 / T653T02 | `UTT2.250416.001/AU14` (`5.15.180`), `UTT2.250416.001/AU22` / V339 (`5.15.192`)<br>Loader: [GhostLock 5.15 branch](https://github.com/R0rt1z2/GhostLock/tree/5.15) |
@@ -56,7 +60,7 @@ Upstream references: [Fire Max 11 tested builds](https://xdaforums.com/t/temp-ro
 
 - The two Fire TV one-tap entries above are single-build tools. `make-it-root` states it was tested on exactly one model (`sheldonp` / AFTSSS / Fire OS 7.7.1.7), and the Fire TV Stick 2 tool refuses any build other than the two `288.6.8.8` releases because its offsets are fixed.
 - The GhostLock branches also support older Fire OS builds. The linked XDA threads list tested builds and kernels. Other R0rt1z2/GhostLock branches target different devices and kernel lines, so choose the branch for the exact target. The 4.14 branch is the repository default but does not cover 5.4 or 4.4 devices.
-- The Fire HD 8 12th Gen, Fire TV Stick Lite/3rd Gen, and Fire TV Stick 4K 1st Gen rows are registered upstream profiles, not re-verified hardware runs in this index. The 5.4 branch ships 18 exact `raspite` registry entries; the 4.4 branch builds `sheldon` by default and needs `PROJECT=mantis` for the 4K 1st Gen.
+- The Fire HD 8 12th Gen, Fire TV Stick Lite/3rd Gen, and Fire TV Stick 4K 1st Gen rows are registered upstream profiles, not re-verified hardware runs. The 5.4 branch ships 18 exact `raspite` registry entries; the 4.4 branch builds `sheldon` by default and needs `PROJECT=mantis` for the 4K 1st Gen.
 - Upstream verifies the TCL entry on a QM6K Pro 65-inch. Other T653T02 models may share the platform, but each firmware needs its own registry entry. Those two runs do not confirm them.
 - The Shield port gives root to the live ADB daemon instead of installing a manager. Root survives ADB disconnects but not an ADB restart, and the included app re-runs the exploit at boot.
 - Meta fixed GhostLock in Quest 3 incremental `52345320040100520` and Quest 3S incremental `3697600032300610`. Later builds are not vulnerable. IonStackQuest3's own target is incremental `52168470043600520`.
@@ -65,10 +69,10 @@ Upstream references: [Fire Max 11 tested builds](https://xdaforums.com/t/temp-ro
 - Rokid build `1.25.012-20260901-150201` (`5.10.209-perf-g9a43350cc9ee-ab1.25.012-20260901-150201`) was checked by binary diff and vendor confirmation, not by an on-device failed-root test. Treat the patched conclusion as firmware analysis.
 - The Doogee U10 (RK3562, Android 13, `5.10.168`, July 2024 patch) [failed report](https://github.com/fynks/awesome-temporary-root/issues/30) could not load a module because kprobes is disabled. DirtyInit reaches `init` but no published chain pairs it with DirtyFrag, and UniRoot bootlooped. There is no working method recorded for this device.
 
-### Upstream refresh (2026-12-22)
+### Upstream refresh (2026-12-27)
 
 - The Echo Show 15, TicWatch Pro 5 and Xiaomi Watch 5 rows extend this page beyond phones and TVs. Each is a single-build tool: the Echo Show chain adds a boot module for durable root, the TicWatch hands off to Magisk, and WearDirtyFrag starts a `libksud.so` daemon once per boot.
 - [galaxy-watch-wireless-root](https://github.com/NoszonyLab/galaxy-watch-wireless-root) is listed as a port in the guide but not as a device row: its DirtyFrag stage writes a Magisk-patched boot image, which makes the end state permanent root rather than RAM-only temporary root.
-- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) replaced the GhostLock App name and still supplies the profile table above.
+- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) (formerly GhostLock App) supplies the profile table above; its 2026-12-26 build only changed the DirtyWrap payload layout and sorted the profile table.
 
 Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).

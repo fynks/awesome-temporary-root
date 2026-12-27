@@ -5,7 +5,7 @@ description: Temporary-root device reports, exact firmware builds, and compatibi
 
 # Realme
 
-Realme devices in this index use dedicated GhostLock ports or DirtyFrag loaders matched to the device kernel.
+Realme devices use dedicated GhostLock ports or DirtyFrag loaders matched to the device kernel.
 
 ## Status definitions
 
@@ -28,7 +28,7 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 
 Additional Realme ports:
 
-- [cve-2026-64560-rmx6699](https://github.com/totsiaw/cve-2026-64560-rmx6699) is the first entry in this index on `CVE-2026-64560`, a separate POSIX CPU timer use-after-free from `CVE-2026-98260`.
+- [cve-2026-64560-rmx6699](https://github.com/totsiaw/cve-2026-64560-rmx6699) is the `CVE-2026-64560` entry, a separate POSIX CPU timer use-after-free from `CVE-2026-98260`.
 - [ghostlock-RMX3031](https://github.com/rubnet/ghostlock-RMX3031) targets a MediaTek `4.14` kernel and is marked stage-1 only upstream.
 
 Upstream reference: [ghostlock-rmx5085](https://github.com/Nixbones/ghostlock-rmx5085).
@@ -40,10 +40,10 @@ Upstream reference: [ghostlock-rmx5085](https://github.com/Nixbones/ghostlock-rm
 - A post-OTA follow-up reports Android 16 (36), manager `v3.4.2-spoofed (33355-5)`, Tracepoint hook mode, Hybrid Mount `6.2.6-rc.4`, SuSFS `v2.3.0 (GKI)`, and Zygisk Next `1.5.2 (864-a4a72ce-release)`. The exact post-OTA build is not confirmed. Treat it as separate from the Android 15 row.
 - [Shark-en](https://github.com/kpgc10kai/Shark-en) ([upstream binaries](https://github.com/Yunnijian/Shark-Releases)) lists `CVE-2026-98260` chains (`6.6.118`, `6.12.38`, `6.12.58`, `6.12.69`, `6.18.21`) for selected Realme kernels alongside OnePlus and OPPO.
 
-### Upstream refresh (2026-12-22)
+### Upstream refresh (2026-12-27)
 
 - The Realme 6 Pro row is a from-scratch GhostLock/IonStack port on a `4.14.180` vendor kernel, with a KGSL disclosure and an OPPO anti-root monitor bypass. It is RAM-only and needs a reboot between repeated runs.
 - [uhidroot](https://github.com/aapplle/uhidroot) v1.4.2 lists realme GT 8 Pro (`RMX5200`, `6.12.23-g13404bb4d51d`) as a prerelease on-device run and realme GT7 Pro (`RMX5010`) as offline-calibrated only. Neither is added as a device row here because the repository labels the GT 8 Pro result as a prerelease report.
-- [Shark-en](https://github.com/kpgc10kai/Shark-en) closed new device requests; realme targets outside its kept list will not gain kernels.
+- [Shark-en](https://github.com/kpgc10kai/Shark-en) 2.6.10 moved to a profile-based policy and no longer accepts new device families, so realme targets outside OnePlus 12/13/15/16 and Find X9 Ultra will not gain kernels.
 
 Related ColorOS / OPlus pages: [OnePlus](./oneplus.md), [OPPO](./oppo.md). Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).

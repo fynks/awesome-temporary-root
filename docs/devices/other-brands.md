@@ -25,6 +25,8 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | Lenovo TB365FC<br><kbd>Tested</kbd> | TB365FC | ZUXOS 1.5.10.178 / Android 16, `5.15.170-android13-8-00003-g9a0b9d56c900-ab13225392`<br>Loader: [GhostLock-TB365FC](https://github.com/wonjj6768/Lenovo-TB365FC-GhostLock-CVE-2026-43499) (GhostLock `CVE-2026-43499` + DirtyPipe cred patch; KernelSU LKM; per-boot, no unlock/flash) |
 | Huawei P50 Pro<br><kbd>Tested</kbd> | JAD-AL00 | HarmonyOS `3.0.0.205` / `4.0.0.132` / `4.2.0.211`, `5.4.86-qgki` (two `-dirty` builds per release)<br>Loader: [GhostLock-P50Pro-JAD-AL00](https://github.com/anVzdGFtb25/GhostLock-P50Pro-JAD-AL00) (GhostLock plus a KernelSU LKM loader; the manifest refuses unknown kernels) |
 | Huawei MatePad 11 (2021)<br><kbd>Experimental</kbd> | DBY-W09 | HarmonyOS `4.2.0.213`, `4.19.157`<br>Loader: [GhostLock-MatePad11](https://github.com/natsuu233/GhostLock-MatePad11) (research-only chain; other builds need their own offset calibration) |
+| Huawei Mate 30 Pro 4G<br><kbd>Tested</kbd> | LIO-AL00 (Kirin 990) | HarmonyOS `4.2.0.136` (API 31), `5.10.43`<br>Loader: [LIO-AL00-Proot](https://github.com/djakh564/LIO-AL00-Proot) (`CVE-2026-43499` from an unprivileged adb shell, then a SukiSU Nova LKM built from source for this model; `/proc/modules` must show `kernelsu ... Live`). Upstream warns that other Kirin 990 `5.10.43` builds, such as the Nova6 `WLZ-AN00`, use different offsets and are not adapted |
+| Huawei MatePad Pro 11 (2024)<br><kbd>Tested</kbd> | XYAO-W00 | HarmonyOS `4.2.0.251`, `5.10.43`<br>Loader: [GhostLock-XYAO](https://github.com/Hakuin123/GhostLock-XYAO) (`CVE-2026-43499` port driven from Windows over USB debugging; its `XYAO_POC_CHECK` gate must print `uid=0 euid=0`). Upstream verified only this model and OS build |
 | Huawei P40 Pro<br><kbd>Experimental</kbd> | ELS-AN00 (Kirin 990 5G) | HarmonyOS 4.2 / Android 12, `5.10.43`<br>Loader: [P40pro-ghostlock](https://github.com/xiaquwan1001/P40pro-ghostlock) (GhostLock `CVE-2026-43499` research port; upstream reports uid 0 from adb shell and an in-kernel read/write window, but no SELinux/HKIP bypass or persistent root) |
 | Huawei TEL-AN10<br><kbd>Experimental</kbd> | TEL-AN10 (Kirin 810) | `4.14.116`<br>Loader: [ghostlock-tel-an10](https://github.com/XuexGao/ghostlock-tel-an10) (4.14 trigger and exploit offsets from the device `System.map`; full chain port still in progress) |
 | Sony Xperia 1 VI<br><kbd>Tested</kbd> | XQ-EC72 family (model not supplied) | `6.1.162-android14-11-g40b1a8089d75-ab14960999`<br>Loader: [xperia1vi-root](https://github.com/RetributionByRevenue/xperia1vi-root) (GhostLock over ADB only, per-boot KernelSU) |
@@ -76,11 +78,11 @@ Upstream references: [LSPrivilege profile list](https://github.com/LSPosed/LSPri
 - The Humane AI Pin repository is source-only and the product is discontinued. Treat it as an exploit reference, not a supported target.
 - For any of these devices, a bootloader-unlock or `fastboot` step is permanent root, not temporary root. See [Tools and managers](../guide.md#tools-and-managers).
 
-### Upstream refresh (2026-12-22)
+### Upstream refresh (2026-12-27)
 
 - The StepX Neo row is the `CVE-2026-99491` Wacom chain on `6.12.58`, with `RESULT=OK` and a live KernelSU-Next module; the research record and the reproduction package are separate repositories for the same build.
 - Arch-Magic documents GhostLock temporary root on the REDMAGIC 10 Pro under a locked bootloader; its later Evolution X setup is permanent root and is not a temporary-root result. The REDMAGIC 12 Pro row above stays the Shark-en result for that model.
 - The LG G6 row is a legacy `CVE-2019-2215` binder primitive kept for completeness. It predates the 2026 chains and shares no offsets with them.
-- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) replaced the GhostLock App name and still supplies the profile table below.
+- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) (formerly GhostLock App) supplies the profile table below; its 2026-12-26 build only changed the DirtyWrap payload layout and sorted the profile table.
 
 Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).
