@@ -134,11 +134,11 @@ Shark-en device evidence checked **2026-12-11** against the [pinned support tabl
 - [CVE-2026-43499-aristotle](https://github.com/soralis0912/CVE-2026-43499-aristotle) is an incomplete WIP port for Xiaomi 13T (`aristotle` / au `XIG04`, `5.10.136`) whose `rb_erase` overlay fails to leak the KASLR slide; do not treat it as a working target.
 - The POCO M6 Pro 4G ([ghostlock-emerald](https://github.com/datfooldive/ghostlock-emerald)) port has no upstream support table, so it is not listed as a confirmed target.
 
-### Upstream refresh (2026-12-22)
+### Upstream refresh (2026-12-27)
 
-- Shark-en 2.6.5 scopes the `kunzite` device gate so the validated POCO M8 5G is not blocked, and upstream v2.6.35 handles the split 6.18 KMI for newer managers. The fork closed new device requests, so Redmi/Xiaomi targets outside its kept list will not gain kernels.
+- Shark-en 2.6.10 moved to a profile-based policy and no longer accepts new device families, so Redmi/Xiaomi targets outside OnePlus and Find X9 Ultra will not gain kernels. Upstream v2.6.35 still handles the split 6.18 KMI for newer managers.
 - The XRING O1 family and the REDMI K90 Max / K Pad 2 rows use `CVE-2026-99491`, a different bug from the `CVE-2026-98260` XRING row above. The two XRING rows also use different kernel symbol sets (`abogki553682993` for 99491, `abogki538445360`/`abogki553682993` for 98260), so never cross-load them.
 - The POCO X3 GT, Redmi K60, Xiaomi Pad 6 and Redmi K100 Pro Max rows are separate single-build tools. The first three are pre-Android-16 vendor kernels with their own modules; the K100 Pro Max row is only an upstream release note.
-- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) (formerly GhostLock App) still supplies the profile table below; profiles stay candidates until a hardware run is recorded.
+- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) (formerly GhostLock App) still supplies the profile table below; profiles stay candidates until a hardware run is recorded. Its 2026-12-26 build still lists the Xiaomi Pad 7 Pro `6.1.138-android14-11-g7b9e94e37cfa-mi` profile, and its DirtyWrap init payload path fields dropped from 512 to 256 bytes so the payload fits the Android 16 libbase code cave.
 
 Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).

@@ -34,9 +34,9 @@ Upstream references: [zenfone9-ghostlock](https://github.com/CKwasd/zenfone9-gho
 - Both Zenfone 9 rows name the same kernel release but use different bugs: `5.10.205` is vulnerable to GhostLock and to Adreno `CVE-2025-21479`. The Adreno path writes kernel text and restores it, so a crash mid-run is a harder failure than a GhostLock race loss.
 - The Zenfone 10 row is an upstream kernel profile only.
 
-### Upstream refresh (2026-12-22)
+### Upstream refresh (2026-12-27)
 
-- Checked 2026-12-22: `zenfone9-ghostlock` remains the only ASUS-specific port with a documented build, and no new ASUS target appeared in the upstream feeds reviewed here (Root My Device, RootMyVivo, Shark-en, LSPrivilege, Chillet's Laboratory, DirtyFrag). The LSPrivilege profile table above stays the only multi-build candidate for ASUS hardware.
+- Checked 2026-12-27: `zenfone9-ghostlock` remains the only ASUS-specific port with a documented build, and no new ASUS target appeared in the upstream feeds reviewed here (Root My Device, RootMyVivo, Shark-en, LSPrivilege, Chillet's Laboratory, DirtyFrag). The LSPrivilege profile table above stays the only multi-build candidate for ASUS hardware.
 - ROG Phone and Zenfone 10/11/12 builds are not documented here. A missing row means no exact-build result was found, not that the kernel is patched.
 
 Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).

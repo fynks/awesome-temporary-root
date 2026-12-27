@@ -65,10 +65,10 @@ Upstream references: [Fire Max 11 tested builds](https://xdaforums.com/t/temp-ro
 - Rokid build `1.25.012-20260901-150201` (`5.10.209-perf-g9a43350cc9ee-ab1.25.012-20260901-150201`) was checked by binary diff and vendor confirmation, not by an on-device failed-root test. Treat the patched conclusion as firmware analysis.
 - The Doogee U10 (RK3562, Android 13, `5.10.168`, July 2024 patch) [failed report](https://github.com/fynks/awesome-temporary-root/issues/30) could not load a module because kprobes is disabled. DirtyInit reaches `init` but no published chain pairs it with DirtyFrag, and UniRoot bootlooped. There is no working method recorded for this device.
 
-### Upstream refresh (2026-12-22)
+### Upstream refresh (2026-12-27)
 
 - The Echo Show 15, TicWatch Pro 5 and Xiaomi Watch 5 rows extend this page beyond phones and TVs. Each is a single-build tool: the Echo Show chain adds a boot module for durable root, the TicWatch hands off to Magisk, and WearDirtyFrag starts a `libksud.so` daemon once per boot.
 - [galaxy-watch-wireless-root](https://github.com/NoszonyLab/galaxy-watch-wireless-root) is listed as a port in the guide but not as a device row: its DirtyFrag stage writes a Magisk-patched boot image, which makes the end state permanent root rather than RAM-only temporary root.
-- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) replaced the GhostLock App name and still supplies the profile table above.
+- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) replaced the GhostLock App name and still supplies the profile table above; its 2026-12-26 build only changed the DirtyWrap payload layout and sorted the profile table.
 
 Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).
