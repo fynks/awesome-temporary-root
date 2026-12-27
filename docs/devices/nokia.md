@@ -5,7 +5,7 @@ description: Temporary-root device reports, exact firmware builds, and module no
 
 # HMD and Nokia
 
-HMD and Nokia devices in this index have community DirtyFrag reports using [DFRoot](https://github.com/diabl0w/DFRoot).
+HMD and Nokia devices have community DirtyFrag reports using [DFRoot](https://github.com/diabl0w/DFRoot).
 
 ## Status definitions
 

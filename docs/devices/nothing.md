@@ -42,8 +42,8 @@ Upstream reference: [Nothing Phone (3a) supported target](https://github.com/tqm
 
 ### Upstream refresh (2026-12-27)
 
-- The Phone 2 row is the first `CVE-2026-143204` (Use-After-Rebirth) hardware result in this index. It is unrelated to the `6.1`/`6.6` GhostLock and timer profiles above, so do not carry any of their offsets across.
+- The Phone 2 row is a `CVE-2026-143204` (Use-After-Rebirth) hardware result. It is unrelated to the `6.1`/`6.6` GhostLock and timer profiles above, so do not carry any of their offsets across.
 - RebirthRoot v1.2.1 (2026-12-24, versionCode 18) makes `CVE-2026-143466` the default method. Unlike `143204` it needs no boot-settle or CPU-load gate. It also moves the open trigger sockets into a root-owned holder, so root survives stopping Shizuku or turning off USB debugging; the holder lasts until the next reboot, and only the `143466` path gets that carry-over. The `143204` path keeps its 120 s boot-settle and CPU-load readiness gates. Upstream still names one tested device, the Phone 2 (`Pong`) on `B4.1-261014-1615`.
-- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) is the current name of the app formerly published as GhostLock App; the old URL redirects and the profiles below are unchanged. Its 2026-12-26 build added the `6.1.172` Nothing Phone (3a) / (3a) Pro profile above and now ships 218 `uname -r` profiles plus the experimental DirtyWrap backend.
+- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) (formerly GhostLock App) supplies the multi-brand profiles above. Its 2026-12-26 build added the `6.1.172` Nothing Phone (3a) / (3a) Pro profile and now ships 218 `uname -r` profiles plus the experimental DirtyWrap backend.
 
 Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).

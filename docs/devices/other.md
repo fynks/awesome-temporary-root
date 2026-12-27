@@ -56,7 +56,7 @@ Upstream references: [Fire Max 11 tested builds](https://xdaforums.com/t/temp-ro
 
 - The two Fire TV one-tap entries above are single-build tools. `make-it-root` states it was tested on exactly one model (`sheldonp` / AFTSSS / Fire OS 7.7.1.7), and the Fire TV Stick 2 tool refuses any build other than the two `288.6.8.8` releases because its offsets are fixed.
 - The GhostLock branches also support older Fire OS builds. The linked XDA threads list tested builds and kernels. Other R0rt1z2/GhostLock branches target different devices and kernel lines, so choose the branch for the exact target. The 4.14 branch is the repository default but does not cover 5.4 or 4.4 devices.
-- The Fire HD 8 12th Gen, Fire TV Stick Lite/3rd Gen, and Fire TV Stick 4K 1st Gen rows are registered upstream profiles, not re-verified hardware runs in this index. The 5.4 branch ships 18 exact `raspite` registry entries; the 4.4 branch builds `sheldon` by default and needs `PROJECT=mantis` for the 4K 1st Gen.
+- The Fire HD 8 12th Gen, Fire TV Stick Lite/3rd Gen, and Fire TV Stick 4K 1st Gen rows are registered upstream profiles, not re-verified hardware runs. The 5.4 branch ships 18 exact `raspite` registry entries; the 4.4 branch builds `sheldon` by default and needs `PROJECT=mantis` for the 4K 1st Gen.
 - Upstream verifies the TCL entry on a QM6K Pro 65-inch. Other T653T02 models may share the platform, but each firmware needs its own registry entry. Those two runs do not confirm them.
 - The Shield port gives root to the live ADB daemon instead of installing a manager. Root survives ADB disconnects but not an ADB restart, and the included app re-runs the exploit at boot.
 - Meta fixed GhostLock in Quest 3 incremental `52345320040100520` and Quest 3S incremental `3697600032300610`. Later builds are not vulnerable. IonStackQuest3's own target is incremental `52168470043600520`.
@@ -69,6 +69,6 @@ Upstream references: [Fire Max 11 tested builds](https://xdaforums.com/t/temp-ro
 
 - The Echo Show 15, TicWatch Pro 5 and Xiaomi Watch 5 rows extend this page beyond phones and TVs. Each is a single-build tool: the Echo Show chain adds a boot module for durable root, the TicWatch hands off to Magisk, and WearDirtyFrag starts a `libksud.so` daemon once per boot.
 - [galaxy-watch-wireless-root](https://github.com/NoszonyLab/galaxy-watch-wireless-root) is listed as a port in the guide but not as a device row: its DirtyFrag stage writes a Magisk-patched boot image, which makes the end state permanent root rather than RAM-only temporary root.
-- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) replaced the GhostLock App name and still supplies the profile table above; its 2026-12-26 build only changed the DirtyWrap payload layout and sorted the profile table.
+- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) (formerly GhostLock App) supplies the profile table above; its 2026-12-26 build only changed the DirtyWrap payload layout and sorted the profile table.
 
 Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).

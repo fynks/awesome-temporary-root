@@ -5,7 +5,7 @@ description: Temporary-root device reports, exact firmware builds, and compatibi
 
 # Realme
 
-Realme devices in this index use dedicated GhostLock ports or DirtyFrag loaders matched to the device kernel.
+Realme devices use dedicated GhostLock ports or DirtyFrag loaders matched to the device kernel.
 
 ## Status definitions
 
@@ -28,7 +28,7 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 
 Additional Realme ports:
 
-- [cve-2026-64560-rmx6699](https://github.com/totsiaw/cve-2026-64560-rmx6699) is the first entry in this index on `CVE-2026-64560`, a separate POSIX CPU timer use-after-free from `CVE-2026-98260`.
+- [cve-2026-64560-rmx6699](https://github.com/totsiaw/cve-2026-64560-rmx6699) is the `CVE-2026-64560` entry, a separate POSIX CPU timer use-after-free from `CVE-2026-98260`.
 - [ghostlock-RMX3031](https://github.com/rubnet/ghostlock-RMX3031) targets a MediaTek `4.14` kernel and is marked stage-1 only upstream.
 
 Upstream reference: [ghostlock-rmx5085](https://github.com/Nixbones/ghostlock-rmx5085).

@@ -81,6 +81,6 @@ Upstream references: [LSPrivilege profile list](https://github.com/LSPosed/LSPri
 - The StepX Neo row is the `CVE-2026-99491` Wacom chain on `6.12.58`, with `RESULT=OK` and a live KernelSU-Next module; the research record and the reproduction package are separate repositories for the same build.
 - Arch-Magic documents GhostLock temporary root on the REDMAGIC 10 Pro under a locked bootloader; its later Evolution X setup is permanent root and is not a temporary-root result. The REDMAGIC 12 Pro row above stays the Shark-en result for that model.
 - The LG G6 row is a legacy `CVE-2019-2215` binder primitive kept for completeness. It predates the 2026 chains and shares no offsets with them.
-- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) replaced the GhostLock App name and still supplies the profile table below; its 2026-12-26 build only changed the DirtyWrap payload layout and sorted the profile table.
+- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) (formerly GhostLock App) supplies the profile table below; its 2026-12-26 build only changed the DirtyWrap payload layout and sorted the profile table.
 
 Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).

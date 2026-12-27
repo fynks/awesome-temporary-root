@@ -54,7 +54,7 @@ Upstream references: [ghostlock-oneplus verified devices](https://github.com/Joi
 
 ## Compatibility notes
 
-Shark-en device sources checked **2026-12-11** against the [pinned upstream support table](https://github.com/kpgc10kai/Shark-en/blob/e3a00d2b7d3b6f554f28074ae6220563a0db8d6a/README.md). This is a source-only refresh, not new hardware verification by this repository. Pending profiles stay separate from documented hardware runs. The CPH2649 port log does not independently verify the CPH2653 alias in the summary table.
+Shark-en device data checked **2026-12-27**. Pending profiles stay separate from documented hardware runs, and the CPH2649 port log does not confirm the CPH2653 alias in the summary table.
 
 - The PLK110 OnePlus 15 entry is the Android 17 Beta 3 kernel. A stable build with a different kernel is not covered.
 - OnePlus 13 `IN2060` uses a different root path (UMH).
@@ -65,9 +65,9 @@ Shark-en device sources checked **2026-12-11** against the [pinned upstream supp
 
 ### Upstream refresh (2026-12-27)
 
-- Shark-en 2.6.10 (2026-12-23, versionCode 20610) is the current stable fork release and upstream v2.6.35 the current upstream binary release. Its new OnePlus 12 `CPH2581` profile above is the first Shark-en result on a `6.1.118` build outside the port logs. The fork closed new device requests and now updates only OnePlus 12/13/15/16 and Find X9 Ultra, so older OnePlus rows above will not gain kernels. Its `.300` OnePlus 13 rows are aggregate results (five clean roots and one auto-reboot in six attempts), not clean 3/3 runs.
+- Shark-en 2.6.10 (2026-12-23, versionCode 20610) is the current stable fork release and upstream v2.6.35 the current upstream binary release. Its new OnePlus 12 `CPH2581` profile is the first Shark-en result on a `6.1.118` build outside the port logs. The fork closed new device requests and now updates only OnePlus 12/13/15/16 and Find X9 Ultra, so older OnePlus rows above will not gain kernels. Its `.300` OnePlus 13 rows are aggregate results (five clean roots and one auto-reboot in six attempts), not clean 3/3 runs.
 - 2.6.10 also records one instability on the Find X9 Ultra `17.0.2.300` / `CPH2841` (`6.12.69-android16-6-gb1d12d482d76-ab16966461-4k`) `CVE-2026-99491` chain: intermittent full-device reboots. On the vivo X300 Pro `OriginOS 17.1.13.12` / `V2502W` chain, 25 of 28 cold-boot runs succeeded with one SukiSU Ultra panic. Both are upstream loader reports, not results recorded here.
 - The OnePlus 16 Use-After-Rebirth row is a different bug from every `CVE-2026-98260` row on this page. Do not reuse a 98260 profile or `timer_site` on `CVE-2026-143204`, and do not reuse the UAR offsets on a 98260 build.
-- The app formerly published as GhostLock App is now [LSPrivilege](https://github.com/LSPosed/LSPrivilege); the old URL redirects. Profiles are matched on the full `uname -r` and remain candidates until a hardware run is recorded. Its 2026-12-26 build shrinks the DirtyWrap init payload path fields from 512 to 256 bytes so the 1008-byte payload fits the 1416-byte libbase code cave on Android 16.
+- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) (formerly GhostLock App) matches profiles on the full `uname -r`; they remain candidates until a hardware run is recorded. Its 2026-12-26 build shrinks the DirtyWrap init payload path fields from 512 to 256 bytes so the 1008-byte payload fits the 1416-byte libbase code cave on Android 16.
 
 Related ColorOS / OPlus pages: [OPPO](./oppo.md), [Realme](./realme.md). Return to [Supported Devices](./index.md) or the [complete guide](../guide.md#supported-devices).

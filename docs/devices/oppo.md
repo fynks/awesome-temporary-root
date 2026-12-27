@@ -45,7 +45,7 @@ Upstream references: [ghostlock-oneplus verified devices](https://github.com/Joi
 
 ## Compatibility notes
 
-Shark-en device sources checked **2026-12-11** against the [pinned support table](https://github.com/kpgc10kai/Shark-en/blob/e3a00d2b7d3b6f554f28074ae6220563a0db8d6a/README.md) and linked port log. The OPG07 result is specific to the Japanese au build; do not transfer it to other Find X9 variants sharing a kernel string. The Find X9 Ultra entries are profiles, not hardware verification by this repository.
+Shark-en device data checked **2026-12-27**. The OPG07 result is specific to the Japanese au build; do not transfer it to other Find X9 variants sharing a kernel string. The Find X9 Ultra entries are profiles, not hardware results.
 
 - OPPO Pad 4 Pro uses a different root path (UMH) in ghostlock-oneplus.
 - ghostlock-oneplus has extracted offsets awaiting a device run for OPPO Reno10 Pro+ (`CPH2521`, `5.10.236`) and OPPO Find X9 Pro (`PLG110`, `6.12.23`). Its not-feasible list includes OPPO Find X9 Ultra. Check both before trying a build.
