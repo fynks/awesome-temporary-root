@@ -15,6 +15,7 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 
 | Device / status | Model or codename | Build or kernel / loader |
 | --- | --- | --- |
+| HMD Nokia 5.4 (DWRoot)<br><kbd>Tested</kbd> | DRDA_sprout / DoctorDoom (SM6115) | `00WW_3_46F` (Android 12), `4.19.157-perf` (4 KB pages)<br>Loader: [DWRoot](https://github.com/Zektopic/DWRoot); upstream reports a hardware run on a locked bootloader (`ro.boot.flash.locked=1`) with SELinux Enforcing. Its no-module DirtyFrag 4.19 port patches `crash_dump64` and `libc++.so`, then serves root on the `@dwrootd` socket as uid 0 in `u:r:shell:s0`. This is a different root model from the DFRoot rows: no KernelSU, no module, per-boot |
 | HMD Nokia G22<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/14) | TA-1528 / Sunfire | `00WW_3_610_SP09`, `5.15.189-android13-8-gda0f9c88f088` (Android 14, SPL `2026-05-05`)<br>Loader: [DFRoot](https://github.com/diabl0w/DFRoot) v4.7; KernelSU 3.3.1 |
 
 ## Compatibility notes
