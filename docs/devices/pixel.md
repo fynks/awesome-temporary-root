@@ -5,7 +5,16 @@ description: Temporary-root device reports, exact firmware builds, and KMI detai
 
 # Google Pixel
 
-[Root My Pixel](https://github.com/alex193a/Root-My-Pixel) covers most rows and requires Shizuku. [Chillet's Laboratory](https://github.com/MVN123123123123123/chillets-laboratory) covers the Android 17 `6.1.162` build on Pixel 6 through 10a, the November 2026 `6.1.172` build (`CP4A.261105.040.A1`) on Pixel 6a through 10a, the December 2026 `6.1.172` build (`CP4A.261205.008.B2` on fourteen 6.1 GKI devices, with a separate `.B4` kernel for Pixel 10a), the December 2026 `6.12.81` builds (`CP4A.261205.008.B3` for Pixel 10 and `.B2` for Pixel 11), the Pixel 10 Pro November 2026 `6.12.81` build, the Pixel 10 `6.6.127` build, the Pixel 11 October `6.12.69` build, and the Pixel 11 November `6.12.81` 4 KB and 16 KB builds (`CP4A.261105.040.D1`). [LSPromise](https://github.com/LSPosed/LSPromise) provides a no-Shizuku Android 17 chain (`CVE-2026-49881` + `CVE-2026-43284` DirtyFrag) tested on Pixel 10. Each loader matches builds exactly. An OTA changes the target.
+[Root My Pixel](https://github.com/alex193a/Root-My-Pixel) covers most rows and requires Shizuku. [LSPromise](https://github.com/LSPosed/LSPromise) adds a no-Shizuku Android 17 chain (`CVE-2026-49881` + `CVE-2026-43284` DirtyFrag), tested on Pixel 10. [Chillet's Laboratory](https://github.com/MVN123123123123123/chillets-laboratory) covers the rest, keyed on the exact release and page size:
+
+- Android 17 `6.1.162` — Pixel 6 through 10a
+- November 2026 `6.1.172` (`CP4A.261105.040.A1`) — Pixel 6a through 10a
+- December 2026 `6.1.172` (`CP4A.261205.008.B2`) — fourteen 6.1 GKI devices; Pixel 10a ships its own `.B4` kernel
+- December 2026 `6.12.81` — `CP4A.261205.008.B3` for Pixel 10, `.B2` for Pixel 11
+- Pixel 10 Pro November 2026 `6.12.81`, Pixel 10 `6.6.127`, Pixel 11 October `6.12.69`
+- Pixel 11 November `6.12.81` — 4 KB and 16 KB (`CP4A.261105.040.D1`)
+
+Each loader matches builds exactly, so an OTA changes the target.
 
 ## Status definitions
 
