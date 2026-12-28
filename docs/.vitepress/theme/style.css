@@ -381,10 +381,13 @@ input:disabled,
    min-height only bought empty space. Size to the two lines that remain. */
 .vp-doc .brand-grid a { min-height: 82px; }
 
-/* Tables: the theme zebra (bg-soft) is nearly invisible in light mode, so
-   even rows get a slightly deeper tint, and a hover tint helps the eye track
+/* Tables: the theme zebra (bg-soft) is nearly invisible in light mode but
+   already strong in dark, so even rows get a slightly deeper tint in light
+   only and keep the theme value in dark. A hover tint helps the eye track
    across columns in long brand tables. */
-.vp-doc tr:nth-child(2n) { background-color: color-mix(in srgb, var(--vp-c-text-1) 3.5%, var(--vp-c-bg)); }
+:root { --atr-table-zebra: color-mix(in srgb, var(--vp-c-text-1) 3.5%, var(--vp-c-bg)); }
+.dark { --atr-table-zebra: var(--vp-c-bg-soft); }
+.vp-doc tr:nth-child(2n) { background-color: var(--atr-table-zebra); }
 .vp-doc td { transition: background-color 0.15s ease; }
 .vp-doc tbody tr:hover td { background-color: color-mix(in srgb, var(--vp-c-brand-1) 8%, var(--vp-c-bg)); }
 
@@ -408,9 +411,9 @@ input:disabled,
     left: 0;
     z-index: 1;
     background-color: var(--vp-c-bg);
-    box-shadow: 4px 0 8px -4px color-mix(in srgb, var(--vp-c-text-1) 30%, transparent);
+    box-shadow: 4px 0 8px -4px rgb(0 0 0 / 0.35);
   }
   .vp-doc thead th:first-child { background-color: var(--vp-c-bg-soft); }
-  .vp-doc tbody tr:nth-child(2n) td:first-child { background-color: color-mix(in srgb, var(--vp-c-text-1) 3.5%, var(--vp-c-bg)); }
+  .vp-doc tbody tr:nth-child(2n) td:first-child { background-color: var(--atr-table-zebra); }
   .vp-doc tbody tr:hover td:first-child { background-color: color-mix(in srgb, var(--vp-c-brand-1) 8%, var(--vp-c-bg)); }
 }
