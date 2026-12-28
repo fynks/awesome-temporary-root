@@ -32,16 +32,28 @@
 
 ## Contents
 
-- [What is temporary root?](#what-is-temporary-root) · [Verify your device](#verify-your-device-before-running-anything) · [Quick start](#quick-start)
-- [Supported devices](#supported-devices) · [Browse by brand](#browse-by-brand) · [Live upstream tables](#live-upstream-tables)
-- [Tools and managers](#tools-and-managers) · [Modules](#modules)
-- [Firmware and recovery resources](#firmware-and-recovery-resources) · [Research resources](#research-resources)
-- [Troubleshooting and FAQ](#troubleshooting-and-faq)
-- [Contributing and disclaimer](#contributing-and-disclaimer) · [As seen on YouTube](#as-seen-on-youtube) · [Sources](#sources)
+<details><summary><strong>Click to expand</strong></summary>
 
-> [!IMPORTANT]
-> This index collects temporary-root knowledge, tools, and modules in one place.
-> Porting a loader to a specific device is out of scope.
+- [What is temporary root?](#what-is-temporary-root)
+- [Verify your device before running anything](#verify-your-device-before-running-anything)
+- [Quick start](#quick-start)
+- [Supported devices](#supported-devices)
+- [Tools and managers](#tools-and-managers)
+    - [Root managers](#root-managers)
+    - [Transport and helpers](#transport-and-helpers)
+    - [Exploit loaders and device-specific ports](#exploit-loaders-and-device-specific-ports)
+    - [Kernel module sets](#kernel-module-sets)
+    - [Limited and non-kernel privilege escalation](#limited-and-non-kernel-privilege-escalation)
+    - [Bootloader unlock bypasses and boot-chain tools](#bootloader-unlock-bypasses-and-boot-chain-tools)
+    - [Upstream porting resources](#upstream-porting-resources)
+- [Modules](#modules)
+- [Firmware and recovery resources](#firmware-and-recovery-resources)
+- [Research resources](#research-resources)
+- [Troubleshooting and FAQ](#troubleshooting-and-faq)
+- [Contributing and disclaimer](#contributing-and-disclaimer)
+- [Sources](#sources)
+
+</details>
 
 ---
 
@@ -88,6 +100,8 @@ Match market name, exact model, codename, full firmware build, Android/vendor OS
 | Root shell only | UID 0 process for the current boot | Shell commands work; no manager or app `su` unless a module is also loaded |
 | KernelSU late-load | Manager-based root for the current boot | Apps can use `su`, modules load; cleared by a full reboot |
 | Shizuku / ADB transport | Shell-level launchpad (UID 2000) | Not root by itself; the kernel exploit provides the escalation |
+
+<br>
 
 > [!WARNING]
 > This runs privilege-escalation code in the kernel. Match the exact model, firmware build, and `uname -r`. Back up data you cannot lose. Use only hardware you own or are authorized to modify.
@@ -141,9 +155,6 @@ Use [Verify your device](#verify-your-device-before-running-anything), then open
 | [HMD and Nokia ↗](docs/devices/nokia.md) | DFRoot |
 | [Other brands ↗](docs/devices/other-brands.md) | Huawei, Motorola, Lenovo, Sony, TECNO, Infinix, RedMagic, Sharp, and Boox ports plus LSPrivilege kernel profiles |
 | [Amazon, NVIDIA, Meta, Meizu, PICO, Rokid, and TCL ↗](docs/devices/other.md) | R0rt1z2/GhostLock, GhostLock NVIDIA Shield, Root My Device (Witaqua), Meizu 20 Pro / 21 / Note 16 Pro, PicoBox, Rokid RV101 GhostLock, Fire TV one-tap ports |
-
-> [!WARNING]
-> Chillet's Laboratory on the Pixel 7a fails far more often when started after first unlock (AFU): background apps and services can win the race. This repeats on `CP4A.261105.040.A1` after the earlier report. See [Google Pixel ↗](docs/devices/pixel.md) for details.
 
 Or search the [device finder ↗](https://awesome-temporary-root.pages.dev/devices/#find-a-device) by model, build, and kernel.
 
