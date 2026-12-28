@@ -10,7 +10,11 @@ export default {
   extends: DefaultTheme,
   // PwaNotices is mounted once for every page (offline, offline-ready and
   // update-available notices).
-  Layout: () => h(DefaultTheme.Layout, null, { 'layout-bottom': () => h(PwaNotices) }),
+  Layout: () =>
+    h(DefaultTheme.Layout, null, {
+      'layout-top': () => h('a', { class: 'skip-link', href: '#VPContent' }, 'Skip to content'),
+      'layout-bottom': () => h(PwaNotices),
+    }),
   enhanceApp({ app }) {
     app.component('DeviceExplorer', defineAsyncComponent(() => import('./components/DeviceExplorer.vue')))
     app.component('ModuleExplorer', defineAsyncComponent(() => import('./components/ModuleExplorer.vue')))

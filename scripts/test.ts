@@ -119,6 +119,10 @@ if (await Bun.file('dist/devices/index.html').exists()) {
   assert(html.includes(`${devices.length} matching`), 'the built device index has every row')
   assert(moduleHtml.includes(`${modules.length} matching`), 'the built module index has every row')
   assert(await Bun.file('dist/guide.html').exists(), 'the generated guide is built')
+  const llmsTxt = await Bun.file('dist/llms.txt').text()
+  assert(llmsTxt.includes('Base URL: https://awesome-temporary-root.pages.dev/'), 'llms.txt carries the v2.1 Base URL header')
+  assert(!/\{[a-zA-Z]+\}/.test(llmsTxt), 'no unexpanded template tokens leak into llms.txt')
+  assert(llmsTxt.includes('](https://awesome-temporary-root.pages.dev/guide.md)'), 'llms.txt links stay absolute')
 }
 
 console.log(`Indexed ${devices.length} device rows and ${modules.length} module/app rows.`)

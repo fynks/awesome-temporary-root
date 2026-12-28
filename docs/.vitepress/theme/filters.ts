@@ -329,10 +329,6 @@ function scoreEntry(tokens: readonly string[], hay: Haystack): Scored | undefine
   return { score, fuzzy }
 }
 
-/** True when a query only matched through typo tolerance rather than exactly. */
-export const isApproximate = (tokens: readonly string[], entry: DeviceEntry): boolean =>
-  scoreEntry(tokens, haystack(entry))?.fuzzy ?? false
-
 /** One place a query matched, named for a "why this matched" chip on the card. */
 export interface MatchReason {
   label: string
