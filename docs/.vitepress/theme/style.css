@@ -255,7 +255,7 @@ input:disabled,
    Restraint over decoration. The name is never highlighted and cards carry a
    plain 1px border on all sides. What a reader needs sits in a single
    label/value list whose columns line up: Model, Kernel, then Loader as a
-   plain brand-colored link — visible by position, not by size. Search terms
+   plain brand-colored link, visible by position, not by size. Search terms
    are marked only inside values. */
 .explorer-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 14px; }
 .explorer-controls .explorer-search { grid-column: 1 / -1; }
@@ -268,18 +268,10 @@ input:disabled,
 .kind-quick { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--vp-c-divider); }
 .kind-quick-label { font-size: 12px; font-weight: 600; color: var(--vp-c-text-3); }
 .kind-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 10px; border: 1px solid var(--vp-c-border); border-radius: 999px; background: var(--vp-c-bg); color: var(--vp-c-text-2); font-size: 12.5px; font-weight: 600; }
-.kind-chip::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--vp-c-text-3); flex-shrink: 0; }
-.kind-chip[data-kind='hardware']::before { background: var(--atr-success); }
-.kind-chip[data-kind='experimental']::before { background: var(--atr-warning); }
-.kind-chip[data-kind='profile']::before { background: transparent; border: 1.5px dashed var(--vp-c-text-3); }
-.kind-chip[data-kind='failed']::before { background: var(--atr-danger); }
 .kind-chip:hover { border-color: var(--vp-c-brand-1); color: var(--vp-c-text-1); }
 .kind-chip[aria-pressed='true'] { border-color: color-mix(in srgb, var(--vp-c-brand-1) 60%, transparent); background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
 .kind-count { color: var(--vp-c-text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
 .kind-chip[aria-pressed='true'] .kind-count { color: inherit; opacity: 0.75; }
-.kind-chip-adb { margin-left: auto; border: 0; background: none; padding: 4px 2px; color: var(--vp-c-brand-1); }
-.kind-chip-adb::before { display: none; }
-.kind-chip-adb:hover { text-decoration: underline; text-underline-offset: 3px; }
 .home-search-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .device-helper { border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg-soft); }
 .device-helper > summary { font-size: 13.5px; }
@@ -294,7 +286,6 @@ input:disabled,
 .vp-doc .device-card h3 { margin: 8px 0 0; font-size: 18px; font-weight: 650; line-height: 1.3; }
 .provenance-note { margin: 3px 0 0; font-size: 12px; color: var(--vp-c-text-3); }
 .match-fuzzy { color: var(--atr-warning); }
-.match-line { margin: 3px 0 0; font-size: 12px; color: var(--vp-c-text-3); }
 .device-card mark { background: color-mix(in srgb, var(--vp-c-brand-1) 20%, transparent); color: inherit; font-weight: 650; border-radius: 2px; padding: 0 1px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .spec-list { margin-top: 12px; border-top: 1px solid var(--vp-c-divider); }
 .spec-row { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding: 8px 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
@@ -337,10 +328,8 @@ input:disabled,
    plain utilities above) were opening a dead gap under each card title, the
    evidence row orphaned its last chip, and the helper bar sat too tall. */
 .vp-doc .provenance-note { margin: 2px 0 0; }
-.vp-doc .match-line { margin: 2px 0 0; }
 .spec-list { margin-top: 10px; }
 .kind-chip { padding: 4px 9px; }
-.kind-chip-adb { flex-basis: 100%; justify-content: flex-end; margin-left: 0; }
 .vp-doc .device-helper { padding: 8px 14px; }
 .vp-doc .device-helper > summary { min-height: 28px; padding: 2px 0; }
 .device-helper > summary span { margin-left: 8px; }
@@ -353,4 +342,4 @@ input:disabled,
 .vp-doc .device-helper { padding-top: 4px; padding-bottom: 4px; }
 .vp-doc .card-details { margin: 0; }
 .vp-doc .card-details > summary { margin: 0; padding: 10px 0 4px; }
-.kind-chip-adb { flex-basis: auto; margin-left: auto; }
+.vp-doc .device-helper > summary { margin: 0; }

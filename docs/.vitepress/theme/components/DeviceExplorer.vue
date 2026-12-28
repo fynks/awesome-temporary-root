@@ -144,13 +144,6 @@ const onDiagToggle = (event: Event): void => {
   diagOpen.value = (event.target as HTMLDetailsElement).open
 }
 
-/** Open the ADB helper from the controls row and bring it into view. */
-async function toggleDiag(): Promise<void> {
-  diagOpen.value = !diagOpen.value
-  if (!diagOpen.value) return
-  await nextTick()
-  document.getElementById('identify-device')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-}
 
 /** Only the first `limit` results are rendered; facets reset the limit. */
 const visible = computed(() => filtered.value.slice(0, limit.value))
@@ -281,25 +274,21 @@ const topBrands = computed(() => {
         >
           {{ kind.label }} <span class="kind-count">{{ kind.count }}</span>
         </button>
-        <button type="button" class="kind-chip kind-chip-adb" @click="toggleDiag">
-          Don’t know your model? Identify it with ADB <span aria-hidden="true">↓</span>
-        </button>
       </div>
     </div>
     <p id="device-search-hint" class="search-hint">
-      Search matches brand, model, codename, build, kernel, page size, loader and CVE text — matching
-      words are highlighted on each card. Filters are stored in the URL, so results can be shared.
+      Matches model, codename, build, kernel, page size, loader and CVE text. Filters live in the URL.
     </p>
     <FilterChips :active="active" @remove="clear" @clear="clearAll" />
 
     <details id="identify-device" class="device-helper" :open="diagOpen" @toggle="onDiagToggle">
       <summary>
         <strong>Identify your device (ADB helper)</strong>
-        <span>— paste your phone’s output and we compare it against known entries</span>
+        <span>Paste your phone’s output and we compare it against known entries</span>
       </summary>
       <p>
         Run this command on a computer connected to your phone, then paste the output below.
-        The parser runs entirely in your browser — nothing is uploaded or stored, and you do not
+        The parser runs entirely in your browser. Nothing is uploaded or stored, and you do not
         need to share serial numbers or IMEIs.
       </p>
       <ul class="adb-commands">
@@ -326,8 +315,8 @@ const topBrands = computed(() => {
           </div>
         </dl>
         <p v-if="diagMatches.length">
-          <strong>Closest known entries:</strong> a kernel match alone is not proof of compatibility —
-          confirm the exact model and build before proceeding.
+          <strong>Closest known entries:</strong> a kernel match alone is not proof of compatibility.
+          Confirm the exact model and build before proceeding.
         </p>
         <ul v-if="diagMatches.length" class="diag-matches">
           <li v-for="(item, index) in diagMatches" :key="item.entry.id" class="diag-match">
@@ -350,7 +339,7 @@ const topBrands = computed(() => {
               </span>
             </div>
             <span v-if="item.score >= 4" class="match-exact">exact kernel match</span>
-            <span v-else class="match-partial">partial match — inconclusive</span>
+            <span v-else class="match-partial">partial match, inconclusive</span>
             <button type="button" class="copy-btn diag-show" @click="reveal(item.entry)">
               Show card <span aria-hidden="true">↑</span>
             </button>
@@ -364,7 +353,7 @@ const topBrands = computed(() => {
       {{ filtered.length }} {{ approximate ? 'possible' : 'matching' }} {{ filtered.length === 1 ? 'entry' : 'entries' }}
       <span v-if="state.q.trim()">for <strong>“{{ state.q.trim() }}”</strong></span>
       <span v-if="filtered.length > limit">· showing the first {{ limit }}</span>
-      <span v-if="approximate">· Nothing matches “{{ state.q.trim() }}” exactly. These are close spellings only — confirm the model and build.</span>
+      <span v-if="approximate">· Nothing matches “{{ state.q.trim() }}” exactly. These are close spellings only. Confirm the model and build.</span>
       <span v-else>· Match the exact build before proceeding.</span>
     </p>
     <div class="device-grid">
@@ -384,11 +373,7 @@ const topBrands = computed(() => {
         </div>
         <h3>{{ card.device.name }}</h3>
         <p class="provenance-note">
-          {{ KIND_UI[card.device.kind].label }}
-          <span v-if="card.fuzzy" class="match-fuzzy">· Close spelling only — confirm the model and build</span>
-        </p>
-        <p v-if="card.matchedSummary" class="match-line">
-          Matches your search: {{ card.matchedSummary }}
+          {{ KIND_UI[card.device.kind].label }}<span v-if="card.matchedSummary"> · Matches your search: {{ card.matchedSummary }}</span><span v-if="card.fuzzy" class="match-fuzzy"> · Close spelling only. Confirm the model and build.</span>
         </p>
         <div class="spec-list" aria-label="Model, kernel and loader">
           <div
@@ -434,7 +419,7 @@ const topBrands = computed(() => {
         </div>
         <details v-if="card.foldedFields.length" class="card-details">
           <summary>
-            {{ card.foldedFields.length }} more {{ card.foldedFields.length === 1 ? 'field' : 'fields' }} — build and kernel details
+            {{ card.foldedFields.length }} more {{ card.foldedFields.length === 1 ? 'field' : 'fields' }}: build and kernel details
           </summary>
           <div
             v-for="field in card.foldedFields"
@@ -454,7 +439,7 @@ const topBrands = computed(() => {
       <p v-if="state.q.trim() && !active.length"><strong>Nothing matches “{{ state.q.trim() }}”, even approximately.</strong>
         Try the model number from <code>adb shell getprop ro.product.model</code>, a kernel string, or a brand name.</p>
       <p v-else><strong>No exact match found.</strong> Try a shorter model or kernel string, or clear the filters below.</p>
-      <p>No result does not prove a device is unsupported — it only means this index has no record matching your query.</p>
+      <p>No result does not prove a device is unsupported. It only means this index has no record matching your query.</p>
       <p class="empty-suggestions">
         <span>Browse a brand instead:</span>
         <button

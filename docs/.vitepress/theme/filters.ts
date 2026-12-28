@@ -170,8 +170,8 @@ const highlightTerms = (query: string): string[] => [...new Set(
 /**
  * Wrap query terms in `<mark>` so a reader sees why a card is in the results
  * instead of hunting the term through build and kernel prose. Only the text
- * between tags is touched — attributes and existing markup (`<kbd>`, `<code>`,
- * links) pass through unchanged — and a term must stand on its own, so `s24`
+ * between tags is touched: attributes and existing markup (`<kbd>`, `<code>`,
+ * links) pass through unchanged, and a term must stand on its own, so `s24`
  * never paints the inside of a longer code.
  */
 export const highlightHtml = (html: string, query: string): string => {
@@ -288,7 +288,7 @@ const skeleton = (token: string): string => EDITS.reduce((text, [pattern, to]) =
 /**
  * Score one query token against a device: `0` when it does not match, higher
  * is better. An exact name hit scores 4, a brand hit 3, a brand typo 2, a card
- * field 1, and a consonant-skeleton hit 0.5 — so a real match always outranks
+ * field 1, and a consonant-skeleton hit 0.5, so a real match always outranks
  * an approximate one, and the device you named outranks its brand-mates.
  */
 function tokenScore(token: string, hay: Haystack): number {
@@ -348,7 +348,7 @@ export interface MatchExplanation {
 
 /**
  * Explain a search hit in the order a reader checks it: name, model, kernel,
- * loader, brand, then the rest of the row. Exact hits only — a fuzzy hit gets
+ * loader, brand, then the rest of the row. Exact hits only. A fuzzy hit gets
  * no reasons and is flagged instead, so a guessed spelling never reads as a
  * confirmed match. Values stay short (the first model of a combined row, the
  * kernel string, the loader name); the card body carries the full text.
