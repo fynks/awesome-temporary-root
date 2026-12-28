@@ -5,12 +5,6 @@ description: Temporary-root basics, safety, tools, quick start, and troubleshoot
 
 <!-- Generated from selected README.md sections by scripts/sync-readme.ts. Edit README.md, not this file. -->
 
-> [!IMPORTANT]
-> This index collects temporary-root knowledge, tools, and modules in one place.
-> Porting a loader to a specific device is out of scope.
-
----
-
 ## What is temporary root?
 
 Temporary root gives an app or an ADB shell root for the **current boot only**. Some methods stop at a root shell; others late-load a KernelSU module. A full reboot clears the session. These methods can work on a locked bootloader without flashing a boot image.
@@ -55,6 +49,8 @@ Match market name, exact model, codename, full firmware build, Android/vendor OS
 | KernelSU late-load | Manager-based root for the current boot | Apps can use `su`, modules load; cleared by a full reboot |
 | Shizuku / ADB transport | Shell-level launchpad (UID 2000) | Not root by itself; the kernel exploit provides the escalation |
 
+<br>
+
 > [!WARNING]
 > This runs privilege-escalation code in the kernel. Match the exact model, firmware build, and `uname -r`. Back up data you cannot lose. Use only hardware you own or are authorized to modify.
 
@@ -87,9 +83,6 @@ Nothing in this workflow flashes, patches, or installs a boot image. If a guide 
 ## Supported devices
 
 Search the [device finder ↗](/devices/#find-a-device). Status definitions and every brand page are there.
-
-> [!WARNING]
-> Chillet's Laboratory on the Pixel 7a fails far more often when started after first unlock (AFU): background apps and services can win the race. This repeats on `CP4A.261105.040.A1` after the earlier report. See [Google Pixel ↗](/devices/pixel) for details.
 
 ### Live upstream tables
 

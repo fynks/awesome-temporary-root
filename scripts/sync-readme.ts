@@ -40,10 +40,8 @@ const dropChrome = (md: string): string =>
     .trim()
 
 const important = readme.match(/> \[!IMPORTANT\]\n(?:> .+\n)+/)?.[0]?.trim()
-if (!important) throw new Error("README.md is missing the IMPORTANT note")
 
 const pixelWarning = h2("Supported devices").match(/> \[!WARNING\]\n(?:> .+\n)+/)?.[0]?.trim()
-if (!pixelWarning) throw new Error("README.md is missing the Pixel 7a warning")
 
 const what = dropChrome(h2("What is temporary root?"))
 
@@ -55,13 +53,14 @@ const live = dropChrome(h3(h2("Supported devices"), "Live upstream tables")).rep
 const finderApp = "/devices/#find-a-device"
 const finderRepo = "https://awesome-temporary-root.pages.dev/devices/#find-a-device"
 
-const devices = `## Supported devices
-
-Search the [device finder ↗](${finderApp}). Status definitions and every brand page are there.
-
-${pixelWarning}
-
-${live}`
+const devices = [
+  "## Supported devices",
+  `Search the [device finder ↗](${finderApp}). Status definitions and every brand page are there.`,
+  pixelWarning,
+  live,
+]
+  .filter(Boolean)
+  .join("\n\n")
 
 const tools = dropChrome(h2("Tools and managers")).replace(
   "Start from your [brand page](#supported-devices)",
@@ -105,6 +104,7 @@ const body: string = [
   contrib,
   sources,
 ]
+  .filter(Boolean)
   .join("\n\n---\n\n")
   .replaceAll("](docs/vulnerabilities.md)", "](/vulnerabilities)")
   .replaceAll("](docs/", "](")
