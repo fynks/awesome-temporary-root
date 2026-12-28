@@ -20,6 +20,8 @@ export interface DeviceEntry {
   kernel: string
   /** Loader text after `Loader:` / `Guide:`, when present. */
   loader: string
+  /** First external URL in the `Loader:` / `Guide:` segment, or '' when the row links none. */
+  loaderUrl: string
   columns: readonly DeviceColumn[]
 }
 
@@ -136,8 +138,89 @@ function haystack(entry: DeviceEntry): Haystack {
 /** Searchable text of a device, folded once and cached. */
 export const searchText = (entry: DeviceEntry): string => haystack(entry).text
 
+/** Plain text of a rendered HTML fragment: tags stripped, entities decoded. */
+export const plainText = (html: string): string => ENTITIES
+  .reduce((text, [pattern, value]) => text.replaceAll(pattern, value), html)
+  .replace(/<br\s*\/?>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim()
+
+/** Escape plain text for safe interpolation into `v-html`. */
+export const escapeHtml = (text: string): string => text
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+
+const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/**
+ * Query terms worth painting on a card. A two-character code (`F5`, `S24`) is a
+ * real model fragment, a two-character word is not, so bare words need three.
+ */
+const highlightTerms = (query: string): string[] => [...new Set(
+  query.split(/\s+/)
+    .map(term => term.trim())
+    .filter(term => term.length >= 2 && (!/^[a-z]+$/i.test(term) || term.length >= 3)),
+)].sort((a, b) => b.length - a.length)
+
+/**
+ * Wrap query terms in `<mark>` so a reader sees why a card is in the results
+ * instead of hunting the term through build and kernel prose. Only the text
+ * between tags is touched — attributes and existing markup (`<kbd>`, `<code>`,
+ * links) pass through unchanged — and a term must stand on its own, so `s24`
+ * never paints the inside of a longer code.
+ */
+export const highlightHtml = (html: string, query: string): string => {
+  const terms = highlightTerms(query)
+  if (!terms.length) return html
+  const pattern = new RegExp(`(^|[^A-Za-z0-9])(${terms.map(escapeRegExp).join('|')})(?![A-Za-z0-9])`, 'gi')
+  return html.split(/(<[^>]+>)/g)
+    .map(part => (part.startsWith('<') ? part : part.replace(pattern, '$1<mark>$2</mark>')))
+    .join('')
+}
+
+/** True for the column that carries the model number or codename, whatever the brand page calls it. */
+export const isModelColumn = (label: string): boolean => /model|codename/i.test(label)
+
+/** The model-or-codename column of a row, when its brand page has one. */
+export const modelColumnOf = (entry: DeviceEntry): DeviceColumn | undefined =>
+  entry.columns.find(column => isModelColumn(column.label))
+
+/** The model numbers and codenames of a row as plain text, or '' when the row carries none (Pixel rows name the model). */
+export const modelOf = (entry: DeviceEntry): string => {
+  const column = modelColumnOf(entry)
+  return column ? plainText(column.html) : ''
+}
+
+/**
+ * The loader name alone: everything before the first `;` caveat in the
+ * `Loader:` text. Long descriptive names (a repository slug followed by its
+ * whole parenthetical pitch) are cut to the name, then to a word boundary, so
+ * the strip stays a glance instead of a paragraph; the card body keeps the
+ * full text.
+ */
+export const loaderLabel = (entry: DeviceEntry): string => {
+  let label = entry.loader.split(';')[0]?.trim().replace(/\s+/g, ' ') ?? ''
+  // A `;` caveat can land inside a parenthetical, leaving it unclosed.
+  if (label.split('(').length > label.split(')').length) label = label.split(' (')[0]?.trim() ?? label
+  if (label.length > 60) {
+    const name = label.split(' (')[0]?.trim() ?? ''
+    if (name.length >= 3) label = name
+  }
+  if (label.length > 110) {
+    const cut = label.slice(0, 110)
+    label = `${cut.slice(0, cut.lastIndexOf(' ')).trim()}…`
+  }
+  return label
+}
+
 /** Fold a query once, then test every entry against the same tokens. */
 const tokensOf = (query: string): string[] => normalize(query).split(' ').filter(Boolean)
+
+/** The folded tokens of a query, for components that highlight or explain a match. */
+export const searchTokens = tokensOf
 
 /** Every folded token must appear; a 4+ character token may span words. */
 const matches = (tokens: readonly string[], text: string): boolean => {
@@ -247,6 +330,53 @@ function scoreEntry(tokens: readonly string[], hay: Haystack): Scored | undefine
 /** True when a query only matched through typo tolerance rather than exactly. */
 export const isApproximate = (tokens: readonly string[], entry: DeviceEntry): boolean =>
   scoreEntry(tokens, haystack(entry))?.fuzzy ?? false
+
+/** One place a query matched, named for a "why this matched" chip on the card. */
+export interface MatchReason {
+  label: string
+  value: string
+}
+
+/** Why a device is in the results for a query, plus whether the match was guessed. */
+export interface MatchExplanation {
+  reasons: MatchReason[]
+  /** True when a token only matched approximately, so the result is a guess. */
+  fuzzy: boolean
+}
+
+/**
+ * Explain a search hit in the order a reader checks it: name, model, kernel,
+ * loader, brand, then the rest of the row. Exact hits only — a fuzzy hit gets
+ * no reasons and is flagged instead, so a guessed spelling never reads as a
+ * confirmed match. Values stay short (the first model of a combined row, the
+ * kernel string, the loader name); the card body carries the full text.
+ */
+export const explainMatch = (entry: DeviceEntry, query: string): MatchExplanation => {
+  const hay = haystack(entry)
+  const tokens = tokensOf(query)
+  const fuzzy = scoreEntry(tokens, hay)?.fuzzy ?? false
+  if (!tokens.length) return { reasons: [], fuzzy: false }
+  const hit = (folded: string): boolean =>
+    tokens.some(token => folded.includes(token) || (token.length >= 4 && folded.replaceAll(' ', '').includes(token)))
+  const reasons: MatchReason[] = []
+  const push = (label: string, value: string): void => {
+    if (value && !reasons.some(reason => reason.label === label)) reasons.push({ label, value })
+  }
+  if (tokens.some(token => hay.name.includes(token))) push('Name match', entry.name)
+  const modelCol = modelColumnOf(entry)
+  if (modelCol && hit(normalize(plainText(modelCol.html)))) {
+    push('Model match', plainText(modelCol.html).split(',')[0]?.trim() ?? '')
+  }
+  const kernel = normalize(entry.kernel)
+  if (kernel && tokens.some(token => kernel.includes(token) || token.includes(kernel))) {
+    push('Kernel match', entry.kernel)
+  }
+  if (hit(normalize(entry.loader))) push('Loader match', loaderLabel(entry) || entry.loader)
+  if (tokens.some(token => hay.brand.includes(token))) push('Brand match', entry.brand)
+  const body = entry.columns.find(column => column !== modelCol && hit(normalize(plainText(column.html))))
+  if (body) push('In build details', body.label)
+  return { reasons, fuzzy }
+}
 
 /** Root-method keywords recognized in a device's loader or kernel text. */
 export const METHODS = [

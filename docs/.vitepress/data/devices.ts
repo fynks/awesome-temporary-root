@@ -1,6 +1,6 @@
 import { basename } from 'node:path'
 import { createMarkdownRenderer, type ContentData } from 'vitepress'
-import { parseTable, plain, rowId, sanitize, section, splitRow, type TableRow } from './markdown-table.ts'
+import { firstUrl, parseTable, plain, rowId, sanitize, section, splitRow, type TableRow } from './markdown-table.ts'
 import { isDeviceStatus, KINDS, STATUS_LABELS, type DeviceColumn, type DeviceEntry, type DeviceKind, type DeviceStatus } from '../theme/filters.ts'
 
 /**
@@ -18,14 +18,21 @@ const kindOf = (statuses: DeviceStatus[]): DeviceKind =>
 
 const KBD = /<kbd>(.*?)<\/kbd>/g
 const BACKTICK = /`([^`]+)`/g
-const LOADER = /^(?:Loader|Guide):\s*(.+)$/m
+/**
+ * A `Loader:`/`Guide:` line. Rows run on one line, so the marker usually sits
+ * behind a `<br>` rather than at a line start — anchoring to `^` alone left
+ * most rows with no loader at all.
+ */
+const LOADER = /(?:^|<br\s*\/?>)\s*(?:Loader|Guide):\s*(.+)$/im
 
 /** Rows without a `Loader:` line are the documented Root My Pixel build. */
-const PIXEL_LOADER = '<a href="https://github.com/alex193a/Root-My-Pixel">Root My Pixel</a> (see brand notes for requirements)'
+const PIXEL_LOADER_URL = 'https://github.com/alex193a/Root-My-Pixel'
+const PIXEL_LOADER = `<a href="${PIXEL_LOADER_URL}">Root My Pixel</a> (see brand notes for requirements)`
 const PIXEL_NAME = 'Root My Pixel'
 
 /** Profiles always come from the LSPrivilege (formerly GhostLock App) kernel list. */
 const PROFILE_LOADER = 'LSPrivilege'
+const PROFILE_LOADER_URL = 'https://github.com/LSPosed/LSPrivilege'
 
 /** The two tables every device page carries. */
 const BUILDS = { heading: '## Supported builds', columns: 3 }
@@ -48,9 +55,19 @@ const kernelOf = (cells: string[]): string =>
   [...cells.join(' ').matchAll(BACKTICK)].map(match => match[1])
     .find(value => /^\d+\.\d+|android|gki/i.test(value)) ?? ''
 
-/** The row's first `Loader:` / `Guide:` line, as plain text. */
-const loaderOf = (cells: string[]): string =>
-  plain(cells.map(cell => cell.match(LOADER)?.[1]).find(Boolean) ?? '')
+/** The row's first `Loader:` / `Guide:` line, up to any following `<br>` note. */
+const loaderSegmentOf = (cells: string[]): string =>
+  cells.map(cell => cell.match(LOADER)?.[1]).find(Boolean)?.split(/<br\s*\/?>/i)[0] ?? ''
+
+const loaderOf = (cells: string[]): string => plain(loaderSegmentOf(cells))
+
+/**
+ * The loader's own link: the first external URL in its `Loader:` segment.
+ * The segment is Markdown source, so this catches `[Name](https://…)` links
+ * and bare URLs alike — the finder surfaces it as a button instead of leaving
+ * readers to excavate it from the build prose.
+ */
+const loaderUrlOf = (cells: string[]): string => firstUrl(loaderSegmentOf(cells)) ?? ''
 
 /** The status labels a row declares; any unknown label fails the build. */
 const statusesOf = (cell: string, file: string, line: number): DeviceStatus[] => {
@@ -127,6 +144,8 @@ export const indexDevices = async (pages: Pick<ContentData, 'url' | 'src'>[]): P
         status: row.statuses.join(' · '),
         kernel: kernelOf(row.cells),
         loader: loaderOf(row.cells) || (row.profile ? PROFILE_LOADER : row.pixel ? PIXEL_NAME : ''),
+        // Rows that name LSPrivilege as their loader link the same upstream list.
+        loaderUrl: loaderUrlOf(row.cells) || (row.profile || loaderOf(row.cells).startsWith('LSPrivilege') ? PROFILE_LOADER_URL : row.pixel ? PIXEL_LOADER_URL : ''),
         columns: row.columns,
       })
     }

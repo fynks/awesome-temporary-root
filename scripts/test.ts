@@ -3,7 +3,7 @@ import { basename } from 'node:path'
 import { indexDevices } from '../docs/.vitepress/data/devices.ts'
 import { indexModules } from '../docs/.vitepress/data/modules.ts'
 import { parseTable, section } from '../docs/.vitepress/data/markdown-table.ts'
-import { filterDevices } from '../docs/.vitepress/theme/filters.ts'
+import { escapeHtml, explainMatch, filterDevices, highlightHtml, loaderLabel, modelOf } from '../docs/.vitepress/theme/filters.ts'
 
 /**
  * The three things a build cannot catch on its own:
@@ -57,11 +57,45 @@ assert(devices.some(entry => /PD2415/.test(text(entry)) && /^(vivo|iQOO)/.test(e
 assert(!filterDevices(devices, { q: 'OPD2415' }).some(entry => /^(vivo|iQOO)/.test(entry.name)),
   'a search for OPD2415 does not return the vivo PD2415 row')
 
+// The finder surfaces model, kernel and loader at the top of the card and paints
+// the query on it, so a reader never excavates the match from the card body.
+const s24Ultra = devices.find(entry => modelOf(entry).includes('SM-S928B'))
+assert(s24Ultra, 'the Galaxy S24 Ultra International row exists')
+assert.equal(modelOf(s24Ultra), 'SM-S928B', 'the model column is read as plain text whatever the brand page calls it')
+assert.equal(loaderLabel(s24Ultra), 'Root My Galaxy', 'the loader label drops its `;` caveats')
+assert.equal(s24Ultra.loaderUrl, '', 'a loader named without a link carries no loader URL')
+
+// The loader link is surfaced on the card, so its extraction must survive the
+// Markdown link syntax it arrives in — and the documented fallbacks must link.
+const zenfone9 = devices.find(entry => entry.name === 'ASUS Zenfone 9')
+assert(zenfone9, 'the ASUS Zenfone 9 row exists')
+assert.equal(zenfone9.loaderUrl, 'https://github.com/CKwasd/zenfone9-ghostlock', 'a Markdown loader link is extracted as the loader URL')
+const pixel11 = devices.find(entry => entry.name.startsWith('Pixel 11,'))
+assert(pixel11, 'the Pixel 11 row exists')
+assert.equal(pixel11.loaderUrl, 'https://github.com/alex193a/Root-My-Pixel', 'the documented Pixel loader fallback carries its URL')
+const profile = devices.find(entry => entry.kind === 'profile')
+assert(profile?.loaderUrl.includes('LSPrivilege'), 'kernel profiles link the upstream LSPrivilege list')
+const s24Match = explainMatch(s24Ultra, 'SM-S928B')
+assert.equal(s24Match.fuzzy, false, 'an exact model search is not approximate')
+assert(s24Match.reasons.some(reason => reason.label === 'Model match' && reason.value === 'SM-S928B'),
+  'a model search explains itself as a model match')
+assert.equal(highlightHtml('<code>SM-S928B</code>', 'sm-s928b'), '<code><mark>SM-S928B</mark></code>',
+  'highlighting paints the term and keeps the original case')
+assert.equal(highlightHtml('<a href="/devices/samsung#SM-S928B">notes</a>', 'SM-S928B'),
+  '<a href="/devices/samsung#SM-S928B">notes</a>', 'highlighting never touches tag attributes')
+assert.equal(highlightHtml('SM-S928B', 'S928'), 'SM-S928B', 'a term inside a longer code is not painted')
+assert.equal(escapeHtml('<b>Galaxy</b>'), '&lt;b&gt;Galaxy&lt;/b&gt;', 'plain text is escaped before highlighting')
+
 // Page smoke, only when a build output is present.
 if (await Bun.file('dist/devices/index.html').exists()) {
   const html = await Bun.file('dist/devices/index.html').text()
   const moduleHtml = await Bun.file('dist/modules/index.html').text()
   assert(html.includes('class="device-card"'), 'device results are server-rendered')
+  assert(html.includes('class="identity-strip"'), 'device cards carry the model/kernel/loader strip')
+  assert(html.includes('class="kind-quick"'), 'the evidence quick-filter row is rendered')
+  assert(html.includes('identity-loader-link'), 'linked loaders render as the identity-strip link')
+  assert(html.includes('card-loader-link'), 'linked loaders render the Open loader button')
+  assert(html.includes('Open loader'), 'the loader button is labelled')
   assert(moduleHtml.includes('class="module-row"'), 'module results are server-rendered')
   // The built counts prove the content loaders' globs reach every page.
   assert(html.includes(`${devices.length} matching`), 'the built device index has every row')

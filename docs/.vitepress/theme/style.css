@@ -251,3 +251,127 @@ input:disabled,
 .pwa-install, .pwa-ios { margin-top: 10px; }
 .pwa-ios p { font-size: 13px; color: var(--vp-c-text-2); }
 
+/* --- Device finder: search first, answers at a glance ---
+   The reader arrives with one question (is my exact build listed?) and used to
+   have to excavate it from identical cards. Everything below puts that answer
+   first: a sticky full-width search, one-tap evidence filters, the promoted
+   ADB helper, and cards whose model, kernel and loader sit in a labelled strip
+   under the name, with the query itself painted on in <mark>. */
+.explorer-controls { position: sticky; top: calc(var(--vp-nav-height, 64px) + 10px); z-index: 20; grid-template-columns: minmax(0, 2fr) repeat(auto-fit, minmax(150px, 1fr)); box-shadow: var(--atr-shadow); }
+.explorer-controls .explorer-search { grid-column: 1 / -1; }
+.explorer-search .search-field { position: relative; display: block; margin-top: 6px; }
+.search-field .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--vp-c-text-3); pointer-events: none; }
+.search-field input { padding-left: 42px; padding-right: 46px; font-size: 16px; min-height: 52px; border-width: 1.5px; }
+.search-field input:focus { border-color: var(--vp-c-brand-1); }
+.explorer-controls .search-field input { margin-top: 0; }
+.search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--vp-c-border); background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); font-size: 20px; line-height: 1; }
+.search-clear:hover { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); }
+.kind-quick { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--vp-c-divider); }
+.kind-quick-label { font-size: 12px; font-weight: 700; color: var(--vp-c-text-2); }
+.kind-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 14px; border: 1.5px solid var(--vp-c-border); border-radius: 999px; background: var(--vp-c-bg); color: var(--vp-c-text-1); font-size: 13px; font-weight: 650; }
+.kind-chip::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--vp-c-text-3); flex-shrink: 0; }
+.kind-chip[data-kind='hardware']::before { background: var(--atr-success); }
+.kind-chip[data-kind='experimental']::before { background: var(--atr-warning); }
+.kind-chip[data-kind='profile']::before { background: transparent; border: 2px dashed var(--vp-c-text-3); }
+.kind-chip[data-kind='failed']::before { background: var(--atr-danger); }
+.kind-chip:hover { border-color: var(--vp-c-brand-1); }
+.kind-chip[aria-pressed='true'] { background: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); color: #ffffff; }
+.dark .kind-chip[aria-pressed='true'] { color: #092b26; }
+.kind-chip[aria-pressed='true'] .kind-count { background: rgba(255, 255, 255, 0.25); color: inherit; }
+.dark .kind-chip[aria-pressed='true'] .kind-count { background: rgba(0, 0, 0, 0.18); }
+.kind-count { padding: 1px 8px; border-radius: 999px; background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); color: var(--vp-c-text-2); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kind-chip-adb { margin-left: auto; border-style: dashed; border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); }
+.kind-chip-adb::before { display: none; }
+@media (max-width: 640px) { .kind-chip-adb { margin-left: 0; } .explorer-controls { position: static; } }
+.home-search-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.home-search-examples a { font-weight: 650; }
+.device-helper { border: 1.5px solid var(--vp-c-brand-1); background: color-mix(in srgb, var(--vp-c-brand-1) 6%, var(--vp-c-bg)); }
+.device-helper > summary { font-size: 15px; }
+.device-helper > summary span { font-weight: 400; color: var(--vp-c-text-2); }
+.vp-doc .result-count { font-size: 15px; }
+.result-count strong { color: var(--vp-c-brand-1); }
+.device-card { display: flex; flex-direction: column; border: 1.5px solid var(--vp-c-divider); border-left: 6px solid var(--atr-info); border-radius: 14px; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.device-card:hover { transform: translateY(-2px); box-shadow: var(--atr-shadow); }
+.device-card[data-kind='hardware'] { border-left-color: var(--atr-success); }
+.device-card[data-kind='experimental'] { border-left-color: var(--atr-warning); }
+.device-card[data-kind='profile'] { border-left-color: var(--vp-c-text-3); border-left-style: dashed; }
+.device-card[data-kind='failed'] { border-left-color: var(--atr-danger); }
+.device-card[data-rank='1'] { border-color: var(--vp-c-brand-1); border-left-width: 6px; background: linear-gradient(180deg, color-mix(in srgb, var(--vp-c-brand-1) 8%, var(--vp-c-bg)), var(--vp-c-bg)); box-shadow: var(--atr-shadow); }
+@media (min-width: 641px) { .device-card[data-rank='1'] { grid-column: 1 / -1; } }
+.device-card[data-rank='1'] .device-field > div { max-width: 78ch; }
+.device-card[data-highlighted] { border-color: var(--vp-c-brand-1); animation: atr-highlight 1.15s ease-out 3; }
+@keyframes atr-highlight { 0% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--vp-c-brand-1) 65%, transparent); } 100% { box-shadow: 0 0 0 16px color-mix(in srgb, var(--vp-c-brand-1) 0%, transparent); } }
+.card-ribbon { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.rank-badge { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; border: 1.5px solid var(--vp-c-border); background: var(--vp-c-bg-soft); color: var(--vp-c-text-2); font-size: 12px; font-weight: 750; }
+.rank-best { background: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); color: #ffffff; }
+.dark .rank-best { color: #092b26; }
+.rank-fuzzy { border-color: var(--atr-warning); color: var(--atr-warning); background: color-mix(in srgb, var(--atr-warning) 8%, var(--vp-c-bg)); }
+.status-label { padding: 6px 13px; border-radius: 999px; border-width: 1.5px; font-size: 12.5px; }
+.vp-doc .device-card h3 { font-size: 21px; }
+.device-card[data-rank='1'] h3 { font-size: 25px; }
+.device-card mark { background: color-mix(in srgb, var(--vp-c-brand-1) 42%, transparent); color: var(--vp-c-text-1); font-weight: 750; border-radius: 3px; padding: 0 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.provenance-note { margin: 4px 0 0; }
+.kind-tag { display: inline-flex; padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--vp-c-border); background: var(--vp-c-bg-soft); color: var(--vp-c-text-2); font-size: 11.5px; font-weight: 700; }
+.kind-tag[data-kind='hardware'] { border-color: var(--atr-success); color: var(--atr-success); background: color-mix(in srgb, var(--atr-success) 8%, var(--vp-c-bg)); }
+.kind-tag[data-kind='experimental'] { border-color: var(--atr-warning); color: var(--atr-warning); background: color-mix(in srgb, var(--atr-warning) 8%, var(--vp-c-bg)); }
+.kind-tag[data-kind='profile'] { border-style: dashed; }
+.kind-tag[data-kind='failed'] { border-color: var(--atr-danger); color: var(--atr-danger); background: color-mix(in srgb, var(--atr-danger) 8%, var(--vp-c-bg)); }
+.match-reasons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; }
+.match-reasons-title { font-weight: 800; color: var(--vp-c-text-1); }
+.match-chip { padding: 3px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 55%, transparent); background: var(--vp-c-brand-soft); color: var(--vp-c-text-1); font-weight: 600; overflow-wrap: anywhere; }
+.identity-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+.identity-box { padding: 11px 13px; border: 1.5px solid var(--vp-c-divider); border-radius: 10px; background: var(--vp-c-bg-soft); overflow-wrap: anywhere; }
+.identity-box > span { display: block; margin-bottom: 4px; color: var(--vp-c-text-3); font-size: 10.5px; font-weight: 750; letter-spacing: 0.07em; text-transform: uppercase; }
+.identity-box > span code { font-size: inherit; }
+.identity-box > div { font-family: var(--vp-font-family-mono); font-size: 13.5px; font-weight: 650; line-height: 1.5; color: var(--vp-c-text-1); }
+.identity-model { border-color: color-mix(in srgb, var(--vp-c-brand-1) 45%, var(--vp-c-border)); }
+.identity-box[data-matched] { border-color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); box-shadow: inset 0 0 0 1px var(--vp-c-brand-1); }
+.device-field[data-matched] { background: color-mix(in srgb, var(--vp-c-brand-1) 7%, var(--vp-c-bg)); border-left: 3px solid var(--vp-c-brand-1); border-radius: 0 8px 8px 0; padding-left: 12px; margin-left: -12px; }
+.card-details { margin-top: 4px; border-top: 1px solid var(--vp-c-divider); }
+.card-details > summary { color: var(--vp-c-brand-1); font-size: 13px; font-weight: 700; padding: 12px 0 4px; }
+.device-card .card-link { margin-top: auto; padding: 13px 15px; border: 1.5px solid var(--vp-c-border); border-radius: 9px; background: var(--vp-c-bg-soft); font-size: 13.5px; }
+.device-card .card-link:hover { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); text-decoration: none; }
+.diag-matches { display: grid; gap: 10px; padding: 0; margin: 14px 0 4px; }
+.diag-match { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 8px 14px; padding: 13px 15px; border: 1.5px solid var(--vp-c-divider); border-left: 5px solid var(--vp-c-brand-1); border-radius: 10px; background: var(--vp-c-bg); font-size: 13.5px; line-height: 1.55; }
+.diag-rank { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--vp-c-brand-1); color: #ffffff; font-weight: 800; font-size: 14px; }
+.dark .diag-rank { color: #092b26; }
+.diag-match-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.diag-match-main a { font-size: 15px; font-weight: 700; }
+.diag-match-meta { color: var(--vp-c-text-2); font-size: 12.5px; }
+.diag-match-id { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.diag-match-id code { padding: 1px 7px; border: 1px solid var(--vp-c-divider); border-radius: 5px; background: var(--vp-c-bg-soft); font-size: 12px; overflow-wrap: anywhere; }
+.diag-show { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); white-space: nowrap; }
+.empty-suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.empty-suggestions > span { font-weight: 700; color: var(--vp-c-text-1); }
+.show-more-results { width: 100%; min-height: 54px; font-size: 15px; }
+@media (max-width: 640px) {
+  .diag-match { grid-template-columns: auto minmax(0, 1fr); }
+  .diag-match .match-exact, .diag-match .match-partial { grid-column: 2; }
+  .diag-show { grid-column: 2; justify-self: start; }
+  .identity-strip { grid-template-columns: 1fr; }
+}
+
+/* --- Device finder: the loader link is the card's main action ---
+   Readers come to a card for one thing after identifying their build: the
+   loader itself. It used to sit as one more inline link inside the build
+   prose at the bottom of the card. Now the identity-strip loader box is the
+   link, the matched chip links too, and the footer leads with a filled
+   "Open loader" button — the loudest element on the card. */
+.identity-loader-link { display: block; border-color: color-mix(in srgb, var(--vp-c-brand-1) 65%, var(--vp-c-border)); background: var(--vp-c-brand-soft); text-decoration: none; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+.identity-loader-link:hover { border-color: var(--vp-c-brand-1); box-shadow: var(--atr-shadow); transform: translateY(-1px); text-decoration: none; }
+.identity-loader-link > div { color: var(--vp-c-brand-1); }
+.identity-open { float: right; color: var(--vp-c-brand-1); font-weight: 800; letter-spacing: 0; text-transform: none; }
+.identity-loader-cta { display: block; margin-top: 7px; color: var(--vp-c-brand-1); font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.match-chip-link { text-decoration: none; cursor: pointer; font-weight: 750; }
+.match-chip-link:hover { border-color: var(--vp-c-brand-1); text-decoration: none; }
+.card-actions { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.card-actions .card-link { margin-top: 0; }
+.card-loader-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border: 1.5px solid var(--vp-c-brand-1); border-radius: 9px; background: var(--vp-c-brand-1); color: #ffffff; font-size: 14.5px; font-weight: 750; text-decoration: none; box-shadow: 0 3px 12px color-mix(in srgb, var(--vp-c-brand-1) 38%, transparent); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.card-loader-link:hover { color: #ffffff; text-decoration: none; transform: translateY(-1px); box-shadow: 0 6px 18px color-mix(in srgb, var(--vp-c-brand-1) 45%, transparent); }
+.dark .card-loader-link, .dark .card-loader-link:hover { color: #092b26; }
+.card-loader-link-main { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-loader-link small { flex-shrink: 0; font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; opacity: 0.85; }
+.diag-loader-link { text-decoration: none; }
+.diag-loader-link code { border-color: color-mix(in srgb, var(--vp-c-brand-1) 60%, var(--vp-c-border)); color: var(--vp-c-brand-1); font-weight: 700; }
+.diag-loader-link:hover code { border-color: var(--vp-c-brand-1); }
+
