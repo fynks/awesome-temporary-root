@@ -38,7 +38,7 @@ Run these from the repository root after any content change, in this order: `bun
 ## Content Rules
 
 - Use `and` instead of `&` in headings, navigation, and prose.
-- Keep relative links in `README.md` (`docs/devices/*.md`, `docs/modules/index.md`) working on both GitHub and VitePress.
+- Keep relative links in `README.md` (`docs/devices/*.md`, `docs/modules/index.md`) working on GitHub. The interactive device finder is a web app: README links `https://awesome-temporary-root.pages.dev/devices/#find-a-device`, and the generated guide rewrites that to `/devices/#find-a-device` so preview and production stay on the same origin.
 - Do not hardcode listed entry counts; device and module tables change frequently. Quote counts only in pull request bodies and other dated summaries.
 - Never self-assign `Maintainer Verified`; preserve exact kernel (`uname -r`) and build uncertainty.
 - Escape `|` inside a table cell as `\|`, keep code spans tight, and re-read a row after editing it. `scripts/test.ts` fails when a row does not parse, and a broad text substitution can silently invert a row's meaning.

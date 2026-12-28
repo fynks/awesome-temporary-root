@@ -26,7 +26,7 @@
 
 <!-- web-app-link:end -->
 
-**[Supported devices](docs/devices/index.md)** · **[Tools and managers](#tools-and-managers)** · **[Modules and apps](docs/modules/index.md)** · **[Quick start](#quick-start)** · **[FAQ](#troubleshooting-and-faq)**
+**[Device finder](https://awesome-temporary-root.pages.dev/devices/#find-a-device)** · **[Supported devices](#supported-devices)** · **[Tools and managers](#tools-and-managers)** · **[Modules and apps](docs/modules/index.md)** · **[Quick start](#quick-start)** · **[FAQ](#troubleshooting-and-faq)**
 
 </div>
 
@@ -116,7 +116,7 @@ For 5.4 kernels, public upstream DirtyFrag research is considered infeasible bec
 
 ### Verify your device before running anything
 
-A root shell alone is not a manager: some ports stop at UID 0, while others late-load KernelSU so apps can use `su` and modules. Collect these values with ADB and compare them against the [device finder](docs/devices/index.md) (or the in-page ADB helper, which parses pasted output in your browser):
+A root shell alone is not a manager: some ports stop at UID 0, while others late-load KernelSU so apps can use `su` and modules. Collect these values with ADB and compare them against the [device finder](https://awesome-temporary-root.pages.dev/devices/#find-a-device) (or the ADB helper on that page, which parses pasted output in your browser):
 
 ```sh
 adb shell getprop ro.product.model
@@ -170,7 +170,7 @@ Device tables, status definitions, and per-brand compatibility notes live on ded
 > [!WARNING]
 > Chillet's Laboratory runs on the Pixel 7a started after first unlock (AFU) fail far more often: background apps and services can win the race. This repeats on `CP4A.261105.040.A1` after the earlier report. See [Google Pixel](docs/devices/pixel.md) for details.
 
-See the [Supported Devices overview](docs/devices/index.md) for all brand pages in one index.
+Search the [device finder](https://awesome-temporary-root.pages.dev/devices/#find-a-device) for model, build, and kernel, or open a brand page above.
 
 ---
 

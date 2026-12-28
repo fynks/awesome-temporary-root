@@ -55,11 +55,14 @@ const live = dropChrome(h3(h2("Supported devices"), "Live upstream tables")).rep
   "this index",
 )
 
+const finderApp = "/devices/#find-a-device"
+const finderRepo = "https://awesome-temporary-root.pages.dev/devices/#find-a-device"
+
 const devices = `## Supported devices
 
 Match the full kernel release, firmware build, and page size from [Verify your device](#verify-your-device-before-running-anything). A partial match is not enough. If a kernel or tool version is missing, treat it as unknown.
 
-Search reports in the [device finder](/devices/), which has status definitions and every brand page.
+Search reports in the [device finder](${finderApp}), which has status definitions and every brand page.
 
 ${pixelWarning}
 
@@ -67,7 +70,7 @@ ${live}`
 
 const tools = dropChrome(h2("Tools and managers")).replace(
   "Start with your [brand page](#supported-devices)",
-  "Start with the [device finder](/devices/)",
+  `Start with the [device finder](${finderApp})`,
 )
 
 const modules = `## Modules
@@ -89,12 +92,12 @@ Method write-ups, patch floors, and CVE evidence are on [Vulnerabilities and met
 
 const quick = dropChrome(h2("Quick start")).replace(
   "Use [Supported devices](#supported-devices) for a confirmed starting point",
-  "Use the [device finder](/devices/) for a confirmed starting point",
+  `Use the [device finder](${finderApp}) for a confirmed starting point`,
 )
 
 const faq = dropChrome(h2("Troubleshooting and FAQ")).replace(
   "find the device in [Supported devices](#supported-devices)",
-  "find the device in the [device finder](/devices/)",
+  `find the device in the [device finder](${finderApp})`,
 )
 
 const contrib = dropChrome(h2("Contributing and disclaimer"))
@@ -123,6 +126,10 @@ const body: string = [
   .replaceAll("](./LICENSE)", "](https://github.com/fynks/awesome-temporary-root/blob/main/LICENSE)")
   .replaceAll("](CONTRIBUTING.md)", "](https://github.com/fynks/awesome-temporary-root/blob/main/CONTRIBUTING.md)")
   .replaceAll("](./CONTRIBUTING.md)", "](https://github.com/fynks/awesome-temporary-root/blob/main/CONTRIBUTING.md)")
+  // README points the finder at the public site. The in-app guide uses a
+  // same-origin path so preview and production both stay on this deploy.
+  .replaceAll(`](${finderRepo})`, `](${finderApp})`)
+  .replaceAll("](devices/index.md)", `](${finderApp})`)
   .replace(/\n{3,}/g, "\n\n")
   .replace(/\s*$/, "\n")
 

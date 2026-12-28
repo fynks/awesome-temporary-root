@@ -32,7 +32,7 @@ The loader that works depends on the device, its firmware build, and its kernel.
 
 ### Verify your device before running anything
 
-A root shell alone is not a manager: some ports stop at UID 0, while others late-load KernelSU so apps can use `su` and modules. Collect these values with ADB and compare them against the [device finder](devices/index.md) (or the in-page ADB helper, which parses pasted output in your browser):
+A root shell alone is not a manager: some ports stop at UID 0, while others late-load KernelSU so apps can use `su` and modules. Collect these values with ADB and compare them against the [device finder](/devices/#find-a-device) (or the ADB helper on that page, which parses pasted output in your browser):
 
 ```sh
 adb shell getprop ro.product.model
@@ -62,7 +62,7 @@ Match the market name, exact model, codename, full firmware build, Android/vendo
 
 Match the full kernel release, firmware build, and page size from [Verify your device](#verify-your-device-before-running-anything). A partial match is not enough. If a kernel or tool version is missing, treat it as unknown.
 
-Search reports in the [device finder](/devices/), which has status definitions and every brand page.
+Search reports in the [device finder](/devices/#find-a-device), which has status definitions and every brand page.
 
 > [!WARNING]
 > Chillet's Laboratory runs on the Pixel 7a started after first unlock (AFU) fail far more often: background apps and services can win the race. This repeats on `CP4A.261105.040.A1` after the earlier report. See [Google Pixel](devices/pixel.md) for details.
@@ -109,7 +109,7 @@ These tables are maintained upstream and change more often than this index. Chec
 
 ## Tools and managers
 
-A temporary root setup needs a loader, a KernelSU-compatible manager, and whatever transport the loader uses. Some apps bundle all three. Start with the [device finder](/devices/), then confirm the exact model, build, and `uname -r` in the loader's own table.
+A temporary root setup needs a loader, a KernelSU-compatible manager, and whatever transport the loader uses. Some apps bundle all three. Start with the [device finder](/devices/#find-a-device), then confirm the exact model, build, and `uname -r` in the loader's own table.
 
 Widely used engines:
 
@@ -473,7 +473,7 @@ Method write-ups, patch floors, and CVE evidence are on [Vulnerabilities and met
 
 1. **Record the exact target.** Save the model, firmware build, Android version, security patch, and full kernel release from [Verify your device](#verify-your-device-before-running-anything) where you can read them after a reboot. Without a computer, the About phone page in Settings gives the model and build. `uname -r` in Termux gives the kernel.
 
-2. **Match the exact build upstream.** Use the [device finder](/devices/) for a confirmed starting point, then open the loader's own live table. If the project does not list your exact model, build, and kernel, stop. Do not try the closest one.
+2. **Match the exact build upstream.** Use the [device finder](/devices/#find-a-device) for a confirmed starting point, then open the loader's own live table. If the project does not list your exact model, build, and kernel, stop. Do not try the closest one.
 
 3. **Back up and plan recovery.** Copy data you cannot lose, and know how to reach safe mode, download mode, or a service center for that model before you run anything.
 
@@ -571,7 +571,7 @@ No. It does not unlock the bootloader, and there is no unlock-induced wipe. A fa
 
 <br>
 
-Record the model code, build display ID, and full `uname -r`, find the device in the [device finder](/devices/), then confirm the target in the loader's live table. If the exact build is missing from both, stop.
+Record the model code, build display ID, and full `uname -r`, find the device in the [device finder](/devices/#find-a-device), then confirm the target in the loader's live table. If the exact build is missing from both, stop.
 
 </details>
 
