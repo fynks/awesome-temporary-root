@@ -1,14 +1,14 @@
 # Contributing
 
 > [!IMPORTANT]
-> This project is only for accumulating all knowledge, tools, modules, and other resources relating to temporary rooting in one place.
-> Unfortunately, porting temporary solutions to specific devices is out of scope of this project.
+> This index collects temporary-root knowledge, tools, and modules in one place.
+> Porting a loader to a specific device is out of scope.
 
-Help improve the index with reproducible device/module results, corrections, and links to public upstream projects. Report loader bugs and request device ports in the loader's own issue tracker, not here.
+Improve the index with reproducible device and module results, corrections, and links to public upstream projects. Report loader bugs and request device ports in the loader's own issue tracker, not here.
 
 ## Choose a report
 
-Use the [issue forms](https://github.com/fynks/awesome-temporary-root/issues/new/choose). Blank issues are disabled, and the forms require the evidence fields below:
+Use the [issue forms ↗](https://github.com/fynks/awesome-temporary-root/issues/new/choose). Blank issues are disabled, and the forms require the evidence fields below:
 
 - Use a device report for a success, partial result, or failure on an exact device/build.
 - Use a module report for a module's behavior under temporary root.
@@ -71,4 +71,4 @@ Cloudflare's build image ships an older Bun by default. The explicit install ste
 
 Test only on hardware you own or are authorized to modify. Back up first. Kernel exploits and modules can cause crashes or data loss. Redact serial numbers, IMEIs, account names, tokens, private paths, and unrelated log data. Do not upload proprietary firmware or boot images.
 
-Content contributions are accepted under the repository's [MIT license](LICENSE). Linked tools retain their own licenses.
+Content contributions are accepted under the repository's [MIT license ↗](LICENSE). Linked tools retain their own licenses.

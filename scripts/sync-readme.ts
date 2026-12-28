@@ -45,10 +45,7 @@ if (!important) throw new Error("README.md is missing the IMPORTANT note")
 const pixelWarning = h2("Supported devices").match(/> \[!WARNING\]\n(?:> .+\n)+/)?.[0]?.trim()
 if (!pixelWarning) throw new Error("README.md is missing the Pixel 7a warning")
 
-const what = dropChrome(h2("What is temporary root?")).replace(
-  /See \[vulnerabilities and methods\]\([^)]+\) for evidence and limitations\./,
-  "CVE routes, kernel patch floors, and method limits are on [Vulnerabilities and methods](/vulnerabilities).",
-)
+const what = dropChrome(h2("What is temporary root?"))
 
 const live = dropChrome(h3(h2("Supported devices"), "Live upstream tables")).replaceAll(
   "this README",
@@ -60,15 +57,15 @@ const finderRepo = "https://awesome-temporary-root.pages.dev/devices/#find-a-dev
 
 const devices = `## Supported devices
 
-Search reports in the [device finder](${finderApp}), which has status definitions and every brand page.
+Search the [device finder ↗](${finderApp}). Status definitions and every brand page are there.
 
 ${pixelWarning}
 
 ${live}`
 
 const tools = dropChrome(h2("Tools and managers")).replace(
-  "Start with your [brand page](#supported-devices)",
-  `Start with the [device finder](${finderApp})`,
+  "Start from your [brand page](#supported-devices)",
+  `Start from the [device finder ↗](${finderApp})`,
 )
 
 const modules = dropChrome(h2("Modules"))
@@ -77,23 +74,23 @@ const firmware = dropChrome(h2("Firmware and recovery resources"))
 
 const research = `## Research resources
 
-Method write-ups, patch floors, and CVE evidence are on [Vulnerabilities and methods](/vulnerabilities). Porting notes and primary-source links stay in the [GitHub README](https://github.com/fynks/awesome-temporary-root#research-resources).`
+Method write-ups, patch floors, and CVE evidence are on [Vulnerabilities and methods ↗](/vulnerabilities). Porting notes and primary-source links stay in the [GitHub README ↗](https://github.com/fynks/awesome-temporary-root#research-resources).`
 
 const quick = dropChrome(h2("Quick start")).replace(
-  "Use [Supported devices](#supported-devices) for a confirmed starting point",
-  `Use the [device finder](${finderApp}) for a confirmed starting point`,
+  "Start from [Supported devices](#supported-devices)",
+  `Start from the [device finder ↗](${finderApp})`,
 )
 
 const faq = dropChrome(h2("Troubleshooting and FAQ")).replace(
-  "find the device in [Supported devices](#supported-devices)",
-  `find the device in the [device finder](${finderApp})`,
+  "Find the device in [Supported devices](#supported-devices)",
+  `Find the device in the [device finder ↗](${finderApp})`,
 )
 
 const contrib = dropChrome(h2("Contributing and disclaimer"))
 
 const sources = `## Sources
 
-CVE records, KernelSU docs, and maintainer reports are cited on [Vulnerabilities and methods](/vulnerabilities) and in the [GitHub README](https://github.com/fynks/awesome-temporary-root#sources).`
+CVE records, KernelSU docs, and maintainer reports are cited on [Vulnerabilities and methods ↗](/vulnerabilities) and in the [GitHub README ↗](https://github.com/fynks/awesome-temporary-root#sources).`
 
 const body: string = [
   important,
@@ -109,8 +106,10 @@ const body: string = [
   sources,
 ]
   .join("\n\n---\n\n")
+  .replaceAll("](docs/vulnerabilities.md)", "](/vulnerabilities)")
   .replaceAll("](docs/", "](")
   .replaceAll("](./docs/", "](")
+  .replace(/\]\(devices\/([a-z0-9-]+)\.md\)/g, "](/devices/$1)")
   .replaceAll("](LICENSE)", "](https://github.com/fynks/awesome-temporary-root/blob/main/LICENSE)")
   .replaceAll("](./LICENSE)", "](https://github.com/fynks/awesome-temporary-root/blob/main/LICENSE)")
   .replaceAll("](CONTRIBUTING.md)", "](https://github.com/fynks/awesome-temporary-root/blob/main/CONTRIBUTING.md)")

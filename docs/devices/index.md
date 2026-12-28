@@ -25,22 +25,22 @@ The finder groups statuses into **hardware-tested**, **experimental**, **profile
 
 ## Browse by brand
 
-- [Samsung Galaxy](./samsung.md)
-- [Google Pixel](./pixel.md)
-- [OnePlus](./oneplus.md)
-- [OPPO](./oppo.md)
-- [Realme](./realme.md)
-- [vivo and iQOO](./vivo.md)
-- [Xiaomi and Redmi](./xiaomi.md)
-- [ASUS](./asus.md)
-- [Nothing](./nothing.md)
-- [Honor](./honor.md)
-- [HMD and Nokia](./nokia.md)
-- [Amazon, NVIDIA, Meta, Meizu, PICO, Rokid, and TCL](./other.md)
-- [Other brands](./other-brands.md)
+- [Samsung Galaxy ↗](./samsung.md)
+- [Google Pixel ↗](./pixel.md)
+- [OnePlus ↗](./oneplus.md)
+- [OPPO ↗](./oppo.md)
+- [Realme ↗](./realme.md)
+- [vivo and iQOO ↗](./vivo.md)
+- [Xiaomi and Redmi ↗](./xiaomi.md)
+- [ASUS ↗](./asus.md)
+- [Nothing ↗](./nothing.md)
+- [Honor ↗](./honor.md)
+- [HMD and Nokia ↗](./nokia.md)
+- [Amazon, NVIDIA, Meta, Meizu, PICO, Rokid, and TCL ↗](./other.md)
+- [Other brands ↗](./other-brands.md)
 
 ## Live upstream tables
 
-Loaders change support more often than this index. Check your exact model, build, and `uname -r` against the [curated upstream feeds](../guide.md#live-upstream-tables).
+Loaders change support more often than this index. Check your exact model, build, and `uname -r` against the [curated upstream feeds ↗](../guide.md#live-upstream-tables).
 
-Return to the [complete guide](../guide.md#supported-devices).
+Return to the [complete guide ↗](../guide.md#supported-devices).
