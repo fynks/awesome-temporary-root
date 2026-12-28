@@ -172,6 +172,8 @@ interface CardView {
   /** The loader project's own URL, '' when the row links none. */
   loaderUrl: string
   reasons: ReturnType<typeof explainMatch>['reasons']
+  /** The matched places as one quiet phrase ("model, kernel"), '' when none. */
+  matchedSummary: string
   fuzzy: boolean
   /** Fields shown open: every field, or only the ones the query hits. */
   shownFields: CardField[]
@@ -199,6 +201,9 @@ const visibleCards = computed<CardView[]>(() => {
       loader: loaderLabel(device),
       loaderUrl: device.loaderUrl,
       reasons: match.reasons,
+      matchedSummary: match.reasons
+        .map(reason => reason.label.replace(/ match$/, '').replace('In build details', 'build details').toLowerCase())
+        .join(', '),
       fuzzy: match.fuzzy,
       shownFields: searching ? fields.filter(field => field.matched) : fields,
       foldedFields: searching ? fields.filter(field => !field.matched) : [],
@@ -364,84 +369,58 @@ const topBrands = computed(() => {
     </p>
     <div class="device-grid">
       <article
-        v-for="(card, index) in visibleCards"
+        v-for="card in visibleCards"
         :key="card.device.id"
         class="device-card"
         :data-kind="card.device.kind"
-        :data-rank="state.q.trim() && index < 3 ? index + 1 : undefined"
         :data-highlighted="isHighlighted(card.device.id) || undefined"
         :data-device-id="card.device.id"
       >
-        <div v-if="state.q.trim()" class="card-ribbon">
-          <span v-if="index === 0" class="rank-badge rank-best">★ Best match</span>
-          <span v-else-if="index < 3" class="rank-badge">#{{ index + 1 }} match</span>
-          <span v-if="card.fuzzy" class="rank-badge rank-fuzzy">Close spelling only</span>
-        </div>
         <div class="card-top">
           <span class="eyebrow">{{ card.device.brand }}</span>
           <span class="status-label" :data-provenance="card.device.kind">
             <span aria-hidden="true">{{ statusIcon(card.device.status) }}</span> {{ card.device.status }}
           </span>
         </div>
-        <h3 v-html="highlightHtml(escapeHtml(card.device.name), state.q)"></h3>
+        <h3>{{ card.device.name }}</h3>
         <p class="provenance-note">
-          <span class="kind-tag" :data-kind="card.device.kind">{{ KIND_UI[card.device.kind].label }}</span>
+          {{ KIND_UI[card.device.kind].label }}
+          <span v-if="card.fuzzy" class="match-fuzzy">· Close spelling only — confirm the model and build</span>
         </p>
-        <p v-if="card.reasons.length" class="match-reasons" aria-label="Why this card matched your search">
-          <span class="match-reasons-title">Matched:</span>
-          <template v-for="reason in card.reasons" :key="reason.label + reason.value">
-            <a
-              v-if="reason.label === 'Loader match' && card.loaderUrl"
-              class="match-chip match-chip-link"
-              :href="card.loaderUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              :aria-label="`Open the ${reason.value} loader project (external site)`"
-            >
-              ✓ {{ reason.label }}<template v-if="reason.value"> · {{ reason.value }}</template> <span aria-hidden="true">↗</span>
-            </a>
-            <span v-else class="match-chip">
-              ✓ {{ reason.label }}<template v-if="reason.value"> · {{ reason.value }}</template>
-            </span>
-          </template>
+        <p v-if="card.matchedSummary" class="match-line">
+          Matches your search: {{ card.matchedSummary }}
         </p>
-        <div class="identity-strip" aria-label="Model, kernel and loader at a glance">
+        <div class="spec-list" aria-label="Model, kernel and loader">
           <div
             v-if="card.model"
-            class="identity-box identity-model"
-            :data-matched="card.reasons.some(reason => reason.label === 'Model match') || undefined"
+            class="spec-row spec-row-model"
           >
-            <span>Model / codename</span>
+            <span>Model</span>
             <div v-html="highlightHtml(escapeHtml(card.model), state.q)"></div>
           </div>
           <div
             v-if="card.device.kernel"
-            class="identity-box"
-            :data-matched="card.reasons.some(reason => reason.label === 'Kernel match') || undefined"
+            class="spec-row spec-row-kernel"
           >
-            <span>Kernel (<code>uname -r</code>)</span>
+            <span>Kernel</span>
             <div v-html="highlightHtml(escapeHtml(card.device.kernel), state.q)"></div>
           </div>
-          <a
-            v-if="card.loader && card.loaderUrl"
-            class="identity-box identity-loader-link"
-            :href="card.loaderUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            :aria-label="`Open the ${card.loader} loader project (external site)`"
-            :data-matched="card.reasons.some(reason => reason.label === 'Loader match') || undefined"
-          >
-            <span>Loader <span class="identity-open" aria-hidden="true">↗ open</span></span>
-            <div v-html="highlightHtml(escapeHtml(card.loader), state.q)"></div>
-            <small class="identity-loader-cta">Get the loader <span aria-hidden="true">↗</span></small>
-          </a>
           <div
-            v-else-if="card.loader"
-            class="identity-box"
-            :data-matched="card.reasons.some(reason => reason.label === 'Loader match') || undefined"
+            v-if="card.loader"
+            class="spec-row spec-row-loader"
           >
             <span>Loader</span>
-            <div v-html="highlightHtml(escapeHtml(card.loader), state.q)"></div>
+            <div>
+              <a
+                v-if="card.loaderUrl"
+                class="loader-link"
+                :href="card.loaderUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="`Open the ${card.loader} loader project (external site)`"
+              ><span v-html="highlightHtml(escapeHtml(card.loader), state.q)"></span> <span aria-hidden="true">↗</span></a>
+              <template v-else><span v-html="highlightHtml(escapeHtml(card.loader), state.q)"></span></template>
+            </div>
           </div>
         </div>
         <div
@@ -466,24 +445,9 @@ const topBrands = computed(() => {
             <div v-html="highlightHtml(field.html, state.q)"></div>
           </div>
         </details>
-        <div class="card-actions">
-          <a
-            v-if="card.loaderUrl"
-            class="card-loader-link"
-            :href="card.loaderUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            :aria-label="`Open the ${card.loader} loader project (external site)`"
-          >
-            <span class="card-loader-link-main">
-              <span aria-hidden="true">↗</span> Open loader<template v-if="card.loader"> — {{ card.loader }}</template>
-            </span>
-            <small>upstream project</small>
-          </a>
-          <a :href="card.device.page + '#compatibility-notes'" class="card-link">
-            Brand notes and sources <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+        <a :href="card.device.page + '#compatibility-notes'" class="card-link">
+          Brand notes and sources <span aria-hidden="true">↗</span>
+        </a>
       </article>
     </div>
     <div v-if="!filtered.length" class="empty-state">
