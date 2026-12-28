@@ -15,7 +15,6 @@ description: Find evidence-based temporary Android root reports by device, firmw
     <PwaStatus />
   </div>
   <div class="hero-aside" aria-hidden="true">
-    <img src="/images/ghost-light.svg" class="ghost-light" alt="" />
     <img src="/images/ghost-dark.svg" class="ghost-dark" alt="" />
     <div><span>THE SHORT VERSION</span><p>Root access for the current boot. A full reboot clears the session.</p></div>
   </div>

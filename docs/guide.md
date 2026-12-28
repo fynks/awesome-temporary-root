@@ -8,9 +8,7 @@ description: Temporary-root basics, safety, supported devices, tools, modules, q
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="/images/ghost-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="/images/ghost-dark.svg">
-  <img src="/images/ghost-light.svg" alt="Awesome Temporary Root ghost logo: a ghost silhouette with a hash symbol cut out of its body" width="96" height="96">
+      <img src="/images/ghost-dark.svg" alt="Awesome Temporary Root ghost logo: a ghost silhouette with a hash symbol cut out of its body" width="96" height="96">
 </picture>
 
 # Awesome Temporary Root

@@ -1,31 +1,8 @@
 :root {
-  --vp-c-brand-1: #0f766e;
-  --vp-c-brand-2: #115e59;
-  --vp-c-brand-3: #134e4a;
-  --vp-c-brand-soft: rgba(15, 118, 110, 0.12);
+  /* Dark-only site (appearance: 'force-dark' in config): the dark palette
+     lives on :root and there is no light palette to maintain. */
+  color-scheme: dark;
 
-  --vp-c-bg: #ffffff;
-  --vp-c-bg-soft: #f8fafc;
-  --vp-c-bg-alt: #f8fafc;
-  --vp-c-text-1: #0f172a;
-  --vp-c-text-2: #475569;
-  --vp-c-text-3: #64748b;
-  --vp-c-border: #cbd5e1;
-  --vp-c-divider: #e2e8f0;
-
-  --vp-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-
-  /* Design tokens (light) */
-  --atr-success: #15803d;
-  --atr-warning: #b45309;
-  --atr-danger: #b91c1c;
-  --atr-info: #1d4ed8;
-  --atr-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-  --atr-radius: 10px;
-  --atr-focus: #0f766e;
-}
-
-.dark {
   --vp-c-brand-1: #2dd4bf;
   --vp-c-brand-2: #5eead4;
   --vp-c-brand-3: #14b8a6;
@@ -40,7 +17,8 @@
   --vp-c-border: #334155;
   --vp-c-divider: #1e293b;
 
-  /* Design tokens (dark) */
+  --vp-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
   --atr-success: #4ade80;
   --atr-warning: #fbbf24;
   --atr-danger: #f87171;
@@ -172,11 +150,11 @@ input:disabled,
 .hero-aside img { width: 74px; height: 74px; margin-bottom: 2rem; }
 .hero-aside span, .resource-grid > a > span { color: var(--vp-c-text-3); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
 .hero-aside p { line-height: 1.6; }
-.ghost-dark, .dark .ghost-light { display: none; }.dark .ghost-dark { display: block; }
+.ghost-dark { display: block; }
 .home-search { margin-top: 2rem; max-width: 610px; }.home-search label, .explorer-controls label { display: block; font-size: 12px; font-weight: 700; color: var(--vp-c-text-2); }
-.home-search > div { display: flex; margin-top: 8px; padding: 5px; border: 1px solid var(--vp-c-border); border-radius: 10px; background: var(--vp-c-bg); box-shadow: 0 4px 20px rgba(15,23,42,.05); }
+.home-search > div { display: flex; margin-top: 8px; padding: 5px; border: 1px solid var(--vp-c-border); border-radius: 10px; background: var(--vp-c-bg); box-shadow: var(--atr-shadow); }
 .home-search input, .explorer input, .explorer select { min-width: 0; width: 100%; color: var(--vp-c-text-1); background: var(--vp-c-bg); border: 1px solid var(--vp-c-border); border-radius: 7px; padding: 10px 12px; min-height: 44px; }
-.home-search input { border: 0; flex: 1; }.home-search button, .show-more { background: var(--vp-c-brand-1); color: white; padding: 0 18px; border-radius: 6px; font-size: 13px; font-weight: 700; min-height: 44px; white-space: nowrap; }.dark .home-search button, .dark .show-more { color: #092b26; }
+.home-search input { border: 0; flex: 1; }.home-search button, .show-more { background: var(--vp-c-brand-1); color: #092b26; padding: 0 18px; border-radius: 6px; font-size: 13px; font-weight: 700; min-height: 44px; white-space: nowrap; }
 .vp-doc .home-search p { font-size: 12px; color: var(--vp-c-text-3); margin: 8px 0 0; }
 .home-warning { display: grid; grid-template-columns: 135px 1fr; gap: .2rem 1rem; margin: 24px 0 4rem; padding: 20px; background: var(--vp-c-bg-soft); border-left: 3px solid var(--vp-c-brand-1); font-size: 13px; line-height: 1.6; }.home-warning a { grid-column: 2; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: 3rem 0 1.25rem; }.section-heading p { margin: 0; }.vp-doc .section-heading h2 { border: 0; padding: 0; margin: 8px 0 0; font-size: 1.65rem; }.section-heading > a { font-size: 13px; white-space: nowrap; }
@@ -358,12 +336,9 @@ input:disabled,
    not recommended, neutral for untested. */
 .status-label[data-status="Working"] { color: var(--vp-c-brand-1); border-color: color-mix(in srgb, currentColor 45%, transparent); }
 .status-label[data-status="Device-dependent"],
-.status-label[data-status="Occasional issues"] { color: #b45309; border-color: color-mix(in srgb, currentColor 45%, transparent); }
+.status-label[data-status="Occasional issues"] { color: #d29922; border-color: color-mix(in srgb, currentColor 45%, transparent); }
 .status-label[data-status="Needs testing"] { color: var(--vp-c-text-2); }
-.status-label[data-status="Not recommended"] { color: #b91c1c; border-color: color-mix(in srgb, currentColor 45%, transparent); }
-.dark .status-label[data-status="Device-dependent"],
-.dark .status-label[data-status="Occasional issues"] { color: #d29922; }
-.dark .status-label[data-status="Not recommended"] { color: #f85149; }
+.status-label[data-status="Not recommended"] { color: #f85149; border-color: color-mix(in srgb, currentColor 45%, transparent); }
 
 /* Search inputs read as set text, not placeholders. */
 .explorer input, .explorer input::placeholder { font-style: normal; }
@@ -381,12 +356,9 @@ input:disabled,
    min-height only bought empty space. Size to the two lines that remain. */
 .vp-doc .brand-grid a { min-height: 82px; }
 
-/* Tables: the theme zebra (bg-soft) is nearly invisible in light mode but
-   already strong in dark, so even rows get a slightly deeper tint in light
-   only and keep the theme value in dark. A hover tint helps the eye track
-   across columns in long brand tables. */
-:root { --atr-table-zebra: color-mix(in srgb, var(--vp-c-text-1) 3.5%, var(--vp-c-bg)); }
-.dark { --atr-table-zebra: var(--vp-c-bg-soft); }
+/* Tables: even rows use the theme soft background; a hover tint helps the
+   eye track across columns in long brand tables. */
+:root { --atr-table-zebra: var(--vp-c-bg-soft); }
 .vp-doc tr:nth-child(2n) { background-color: var(--atr-table-zebra); }
 .vp-doc td { transition: background-color 0.15s ease; }
 .vp-doc tbody tr:hover td { background-color: color-mix(in srgb, var(--vp-c-brand-1) 8%, var(--vp-c-bg)); }

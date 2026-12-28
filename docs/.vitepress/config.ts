@@ -176,6 +176,7 @@ export default withPwa(
     title: site.title,
     description: site.description,
     cleanUrls: true,
+    appearance: 'force-dark',
     // The offline service worker already caches the site; avoid additional
     // viewport-driven requests for every visible sidebar and brand link.
     router: { prefetchLinks: false },
@@ -186,10 +187,7 @@ export default withPwa(
     },
     head: [
       ...FAVICONS,
-      // `media` comes first so VitePress' head de-duplication (keyed on the
-      // first non-content attribute) keeps both light and dark theme colors.
-      meta('theme-color', '#ffffff', { media: '(prefers-color-scheme: light)' }),
-      meta('theme-color', '#0b0f19', { media: '(prefers-color-scheme: dark)' }),
+      meta('theme-color', '#0b0f19'),
       meta('mobile-web-app-capable', 'yes'),
       meta('apple-mobile-web-app-capable', 'yes'),
       meta('apple-mobile-web-app-status-bar-style', 'black-translucent'),
@@ -273,8 +271,7 @@ export default withPwa(
     },
     themeConfig: {
       logo: {
-        light: '/images/ghost-light.svg',
-        dark: '/images/ghost-dark.svg',
+        src: '/images/ghost-dark.svg',
         alt: 'Awesome Temporary Root ghost emblem',
       },
       search: {
