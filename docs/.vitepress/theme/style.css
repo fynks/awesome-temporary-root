@@ -180,7 +180,7 @@ input:disabled,
 .vp-doc .home-search p { font-size: 12px; color: var(--vp-c-text-3); margin: 8px 0 0; }
 .home-warning { display: grid; grid-template-columns: 135px 1fr; gap: .2rem 1rem; margin: 24px 0 4rem; padding: 20px; background: var(--vp-c-bg-soft); border-left: 3px solid var(--vp-c-brand-1); font-size: 13px; line-height: 1.6; }.home-warning a { grid-column: 2; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: 3rem 0 1.25rem; }.section-heading p { margin: 0; }.vp-doc .section-heading h2 { border: 0; padding: 0; margin: 8px 0 0; font-size: 1.65rem; }.section-heading > a { font-size: 13px; white-space: nowrap; }
-.brand-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--vp-c-divider); border-left: 1px solid var(--vp-c-divider); }.vp-doc .brand-grid a { display: flex; min-height: 122px; flex-direction: column; gap: 4px; padding: 17px; border-bottom: 1px solid var(--vp-c-divider); border-right: 1px solid var(--vp-c-divider); text-decoration: none; color: var(--vp-c-text-1); }.brand-grid a:hover, .resource-grid a:hover { background: var(--vp-c-bg-soft); }.brand-grid span { font-size: 10px; color: var(--vp-c-text-3); margin-bottom: 10px; }.brand-grid strong { font-size: 14px; }.brand-grid small { font-size: 12px; color: var(--vp-c-text-3); }
+.brand-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--vp-c-divider); border-left: 1px solid var(--vp-c-divider); }.vp-doc .brand-grid a { display: flex; min-height: 122px; flex-direction: column; gap: 4px; padding: 17px; border-bottom: 1px solid var(--vp-c-divider); border-right: 1px solid var(--vp-c-divider); text-decoration: none; color: var(--vp-c-text-1); }.brand-grid a:hover, .resource-grid a:hover { background: var(--vp-c-bg-soft); }.brand-grid strong { font-size: 14px; }.brand-grid small { font-size: 12px; color: var(--vp-c-text-3); }
 .resource-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }.vp-doc .resource-grid a { display: block; padding: 22px; border: 1px solid var(--vp-c-divider); border-radius: 9px; color: var(--vp-c-text-1); text-decoration: none; }.vp-doc .resource-grid h3 { margin: 20px 0 5px; font-size: 17px; }.vp-doc .resource-grid p { font-size: 13px; line-height: 1.6; color: var(--vp-c-text-2); }.resource-grid b { font-size: 12px; color: var(--vp-c-brand-1); }
 .home-bottom { display: flex; justify-content: space-between; align-items: center; gap: 2rem; margin-top: 4rem; padding: 24px 0; border-top: 1px solid var(--vp-c-divider); }.home-bottom p { max-width: 560px; color: var(--vp-c-text-2); font-size: 14px; }.vp-doc .home-bottom h2 { border: 0; padding: 0; margin: 8px 0; font-size: 1.5rem; }.home-bottom > a { white-space: nowrap; font-size: 13px; }
 .explorer { margin: 28px 0 40px; }.explorer-controls { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 18px; border: 1px solid var(--vp-c-divider); border-radius: 10px; background: var(--vp-c-bg-soft); }.module-controls { grid-template-columns: 2fr 1fr 1fr 1fr; }.explorer-controls input, .explorer-controls select { margin-top: 6px; font-size: 14px; }.vp-doc .result-count { font-size: 13px; font-weight: 700; color: var(--vp-c-text-2); margin: 18px 0; }.result-count span { font-weight: 400; color: var(--vp-c-text-3); }
@@ -343,3 +343,40 @@ input:disabled,
 .vp-doc .card-details { margin: 0; }
 .vp-doc .card-details > summary { margin: 0; padding: 10px 0 4px; }
 .vp-doc .device-helper > summary { margin: 0; }
+
+
+/* Doc-wide details boxes (vulnerabilities, guide, modules): the global
+   summary rule gives summaries bottom margins, which the details boxes read
+   as stray vertical padding. Zero it here and space the first block instead. */
+.vp-doc details > summary { margin: 0; }
+.vp-doc details:not(.device-helper):not(.card-details) > summary + * { margin-top: 10px; }
+
+
+/* Project-wide audit pass.
+   Module status labels carry meaning in their text, so colour reinforces
+   rather than decorates: green for working, amber for conditional, red for
+   not recommended, neutral for untested. */
+.status-label[data-status="Working"] { color: var(--vp-c-brand-1); border-color: color-mix(in srgb, currentColor 45%, transparent); }
+.status-label[data-status="Device-dependent"],
+.status-label[data-status="Occasional issues"] { color: #b45309; border-color: color-mix(in srgb, currentColor 45%, transparent); }
+.status-label[data-status="Needs testing"] { color: var(--vp-c-text-2); }
+.status-label[data-status="Not recommended"] { color: #b91c1c; border-color: color-mix(in srgb, currentColor 45%, transparent); }
+.dark .status-label[data-status="Device-dependent"],
+.dark .status-label[data-status="Occasional issues"] { color: #d29922; }
+.dark .status-label[data-status="Not recommended"] { color: #f85149; }
+
+/* Search inputs read as set text, not placeholders. */
+.explorer input, .explorer input::placeholder { font-style: normal; }
+
+/* Tables: one size down and tighter rows. Brand pages carry long kernel
+   strings, and at the default size every sparse short cell paid for them. */
+.vp-doc th, .vp-doc td { font-size: 13px; }
+.vp-doc th, .vp-doc td { padding: 7px 10px; }
+.module-row { padding: 12px 0; }
+
+/* A thematic break directly above an h2 duplicates the heading rule. */
+.vp-doc hr:has(+ h2) { display: none; }
+
+/* Brand cells lost their number line with the numbering removed, so the old
+   min-height only bought empty space. Size to the two lines that remain. */
+.vp-doc .brand-grid a { min-height: 82px; }

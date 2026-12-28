@@ -58,7 +58,7 @@ const BRANDS = [
   ['Nothing', 'nothing'],
   ['Honor', 'honor'],
   ['HMD and Nokia', 'nokia'],
-  ['Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL', 'other'],
+  ['Amazon, NVIDIA, Meta and others', 'other'],
   ['Other Brands', 'other-brands'],
 ] as const
 
