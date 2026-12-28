@@ -121,7 +121,9 @@ function haystack(entry: DeviceEntry): Haystack {
   const brand = normalize(entry.brand)
   // `name` and `brand` are already folded, so folding them again with the rest
   // costs one pass instead of three.
-  const text = normalize([name, brand, entry.status, ...entry.columns.map(column => foldHtml(column.html))].join(' '))
+  // The loader name and URL are indexed explicitly: the card fields no longer
+  // repeat the `Loader:` clause, but searching a loader must keep working.
+  const text = normalize([name, brand, entry.status, entry.loader, entry.loaderUrl, ...entry.columns.map(column => foldHtml(column.html))].join(' '))
   const built = {
     text,
     compact: text.replaceAll(' ', ''),

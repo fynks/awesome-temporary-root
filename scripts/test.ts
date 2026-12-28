@@ -63,7 +63,8 @@ const s24Ultra = devices.find(entry => modelOf(entry).includes('SM-S928B'))
 assert(s24Ultra, 'the Galaxy S24 Ultra International row exists')
 assert.equal(modelOf(s24Ultra), 'SM-S928B', 'the model column is read as plain text whatever the brand page calls it')
 assert.equal(loaderLabel(s24Ultra), 'Root My Galaxy', 'the loader label drops its `;` caveats')
-assert.equal(s24Ultra.loaderUrl, '', 'a loader named without a link carries no loader URL')
+assert.equal(s24Ultra.loaderUrl, 'https://github.com/BuSung-dev/Root-My-Galaxy',
+  'a loader named without a link resolves to the same project linked elsewhere in the index')
 
 // The loader link is surfaced on the card, so its extraction must survive the
 // Markdown link syntax it arrives in — and the documented fallbacks must link.
@@ -75,6 +76,24 @@ assert(pixel11, 'the Pixel 11 row exists')
 assert.equal(pixel11.loaderUrl, 'https://github.com/alex193a/Root-My-Pixel', 'the documented Pixel loader fallback carries its URL')
 const profile = devices.find(entry => entry.kind === 'profile')
 assert(profile?.loaderUrl.includes('LSPrivilege'), 'kernel profiles link the upstream LSPrivilege list')
+
+// Loaders are shown once, in the spec list: the `Loader:` clause is stripped
+// from card fields, but the caveat that shared the clause must survive.
+const columnsText = (entry: typeof devices[number]): string => entry.columns.map(column => column.html).join(' ')
+assert(!columnsText(zenfone9).includes('Loader:'), 'the loader clause is not repeated in the card fields')
+assert(!columnsText(zenfone9).includes(zenfone9.loaderUrl), 'the loader link is not repeated in the card fields')
+const extended = devices.find(entry => entry.name.startsWith('Galaxy S25 (Extended'))
+assert(extended, 'the Galaxy S25 Extended row exists')
+assert(columnsText(extended).includes('exact-match profile available'), 'the caveat after a stripped loader clause is kept')
+assert(!pixel11.columns.some(column => column.label === 'Loader'), 'the documented Pixel loader is not injected as a duplicate field')
+const sharkMoto = devices.find(entry => entry.loader.startsWith('Shark-Moto'))
+assert(sharkMoto, 'a Shark-Moto row exists')
+assert.equal(sharkMoto.loaderUrl, 'https://github.com/CYB3R0ID694/Shark-Moto', 'a bare loader name resolves to its curated project link')
+assert(filterDevices(devices, { q: 'zenfone9-ghostlock' }).some(entry => entry.name === 'ASUS Zenfone 9'),
+  'searching a loader name still finds its device after the clause is stripped from fields')
+const oneplusLoader = devices.find(entry => entry.loader.startsWith('ghostlock-oneplus'))
+assert(oneplusLoader, 'a ghostlock-oneplus row exists')
+assert.equal(oneplusLoader.loaderUrl, 'https://github.com/JoinChang/ghostlock-oneplus', 'ghostlock-oneplus resolves to its project link')
 const s24Match = explainMatch(s24Ultra, 'SM-S928B')
 assert.equal(s24Match.fuzzy, false, 'an exact model search is not approximate')
 assert(s24Match.reasons.some(reason => reason.label === 'Model match' && reason.value === 'SM-S928B'),

@@ -27,7 +27,6 @@ const LOADER = /(?:^|<br\s*\/?>)\s*(?:Loader|Guide):\s*(.+)$/im
 
 /** Rows without a `Loader:` line are the documented Root My Pixel build. */
 const PIXEL_LOADER_URL = 'https://github.com/alex193a/Root-My-Pixel'
-const PIXEL_LOADER = `<a href="${PIXEL_LOADER_URL}">Root My Pixel</a> (see brand notes for requirements)`
 const PIXEL_NAME = 'Root My Pixel'
 
 /** Profiles always come from the LSPrivilege (formerly GhostLock App) kernel list. */
@@ -64,10 +63,99 @@ const loaderOf = (cells: string[]): string => plain(loaderSegmentOf(cells))
 /**
  * The loader's own link: the first external URL in its `Loader:` segment.
  * The segment is Markdown source, so this catches `[Name](https://…)` links
- * and bare URLs alike — the finder surfaces it as a button instead of leaving
- * readers to excavate it from the build prose.
+ * and bare URLs alike — the finder links it from the card's spec list instead
+ * of leaving readers to excavate it from the build prose.
  */
 const loaderUrlOf = (cells: string[]): string => firstUrl(loaderSegmentOf(cells)) ?? ''
+
+/** What follows the loader reference inside a `Loader:` clause: the caveat, if any. */
+const caveatOf = (restRaw: string): string => {
+  let rest = restRaw.trim()
+  const link = rest.match(/^\[[^\]]*\]\([^)]*\)/)
+  if (link) rest = rest.slice(link[0].length).trim()
+  else if (/^https?:\/\/\S+/.test(rest)) rest = rest.replace(/^https?:\/\/\S+/, '').trim()
+  else {
+    const cut = rest.search(/[;(]/)
+    rest = cut === -1 ? '' : rest.slice(cut).trim()
+  }
+  if (!rest) return ''
+  if (rest.startsWith(';')) return rest.slice(1).trim()
+  if (rest.startsWith('(') && rest.endsWith(')')) return rest.slice(1, -1).trim()
+  return rest
+}
+
+const LOADER_MARKER = /(?:^|\s)(?:Loader|Guide):\s*/i
+
+/**
+ * A cell with its `Loader:` clause removed. The clause's loader name and link
+ * are shown once, in the card's spec list; repeating them in every build
+ * field made the loader appear twice on the card. Caveats that shared the
+ * clause (`; exact-match profile only`, a parenthetical, a version) are kept
+ * as their own note so no build-specific warning is lost.
+ */
+const withoutLoaderClause = (cell: string): string => cell
+  .split(/<br\s*\/?>/i)
+  .map(segment => {
+    const marker = LOADER_MARKER.exec(segment)
+    if (!marker) return segment
+    const caveat = caveatOf(segment.slice(marker.index + marker[0].length))
+    const prefix = segment.slice(0, marker.index).trim()
+    return [prefix, caveat].filter(Boolean).join(' ')
+  })
+  .filter(segment => segment.trim())
+  .join('<br>')
+
+const MARKDOWN_LINK = /\[([^\]]+)\]\((https?:[^)\s]+)\)/g
+
+/**
+ * Loader name → canonical URL, from the links the device pages themselves
+ * already carry. Many rows name a loader without linking it (`ghostlock-oneplus`,
+ * `Shark-Moto`, `Root My Galaxy`); the same projects are linked from prose and
+ * other rows, and those curated links are the safe source — never a guessed
+ * repository. A name linked to more than one URL (same-named forks) is dropped
+ * instead of guessed.
+ */
+const loaderLinkMap = (pages: Pick<ContentData, 'src'>[]): Map<string, string> => {
+  const links = new Map<string, string>()
+  const ambiguous = new Set<string>()
+  for (const { src = '' } of pages) {
+    for (const match of src.matchAll(MARKDOWN_LINK)) {
+      const key = plain(match[1]).toLowerCase().replace(/\s+/g, ' ').trim()
+      const url = match[2].split('#')[0]
+      if (key.length < 3 || ambiguous.has(key)) continue
+      const previous = links.get(key)
+      if (previous && previous !== url) {
+        links.delete(key)
+        ambiguous.add(key)
+      } else {
+        links.set(key, url)
+      }
+    }
+  }
+  return links
+}
+
+/**
+ * Resolve a loader named without a link: exact name first, then the longest
+ * linked name it starts with ("Chillet's Laboratory 6.1.172…" → Chillet's
+ * Laboratory, "1Root-S26 ships…" → 1Root-S26). Longest wins so a specific
+ * project ("Root My Galaxy Ultra") is never shadowed by its shorter namesake.
+ */
+const resolveLoaderUrl = (loaderText: string, links: Map<string, string>): string => {
+  const name = loaderText.split(/[;(]/)[0]?.trim().toLowerCase().replace(/\s+/g, ' ') ?? ''
+  if (!name) return ''
+  const exact = links.get(name)
+  if (exact) return exact
+  let bestUrl = ''
+  let bestLength = 0
+  for (const [key, url] of links) {
+    if (name.startsWith(`${key} `) && key.length > bestLength) {
+      bestLength = key.length
+      bestUrl = url
+    }
+  }
+  return bestUrl
+}
 
 /** The status labels a row declares; any unknown label fails the build. */
 const statusesOf = (cell: string, file: string, line: number): DeviceStatus[] => {
@@ -83,6 +171,7 @@ export const indexDevices = async (pages: Pick<ContentData, 'url' | 'src'>[]): P
   const md = await createMarkdownRenderer('docs')
   const render = (markdown: string): string => sanitize(md.renderInline(markdown))
   const entries: DeviceEntry[] = []
+  const loaderLinks = loaderLinkMap(pages)
 
   for (const { url: page, src: text = '' } of pages) {
     // Skip the index page here, not with a `!` glob: the dev watcher ORs its
@@ -113,9 +202,10 @@ export const indexDevices = async (pages: Pick<ContentData, 'url' | 'src'>[]): P
         name: plain(cells[0].split(/<br\s*\/?>/i)[0]),
         statuses: statusesOf(cells[0], file, line),
         cells,
+        // The loader itself is not repeated as a column: the spec list shows
+        // it once, and any caveat that shared its clause stays in the field.
         columns: [
-          ...(pixel ? [{ label: 'Loader', html: PIXEL_LOADER }] : []),
-          ...cells.slice(1).map((cell, index) => ({ label: headers[index + 1], html: render(cell) })),
+          ...cells.slice(1).map((cell, index) => ({ label: headers[index + 1], html: render(withoutLoaderClause(cell)) })),
           ...(evidence ? [{ label: 'Evidence', html: render(evidence) }] : []),
         ],
         line,
@@ -128,12 +218,19 @@ export const indexDevices = async (pages: Pick<ContentData, 'url' | 'src'>[]): P
       name: plain(cells[0]),
       statuses: ['Upstream profile'],
       cells,
-      columns: [{ label: 'Kernel / loader', html: render(`${cells[1]}<br>LSPrivilege profile; no hardware run recorded.`) }],
+      columns: [{ label: 'Kernel / loader', html: render(`${withoutLoaderClause(cells[1])}<br>No hardware run recorded.`) }],
       line,
     }))
 
     for (const row of [...builds, ...profiles]) {
       if (!row.name) throw new Error(`Empty device name in ${file} at line ${row.line}`)
+      const loaderText = loaderOf(row.cells)
+      const loader = loaderText || (row.profile ? PROFILE_LOADER : row.pixel ? PIXEL_NAME : '')
+      // Rows that name LSPrivilege as their loader link the same upstream list;
+      // other unlinked names resolve through the pages' own curated links.
+      const loaderUrl = loaderUrlOf(row.cells)
+        || (row.profile || loaderText.startsWith('LSPrivilege') ? PROFILE_LOADER_URL : row.pixel ? PIXEL_LOADER_URL : '')
+        || resolveLoaderUrl(loaderText, loaderLinks)
       entries.push({
         id: rowId(page, brand, row.name, ...(row.profile ? ['profile'] : []), String(row.line)),
         brand,
@@ -143,9 +240,8 @@ export const indexDevices = async (pages: Pick<ContentData, 'url' | 'src'>[]): P
         statuses: row.statuses,
         status: row.statuses.join(' · '),
         kernel: kernelOf(row.cells),
-        loader: loaderOf(row.cells) || (row.profile ? PROFILE_LOADER : row.pixel ? PIXEL_NAME : ''),
-        // Rows that name LSPrivilege as their loader link the same upstream list.
-        loaderUrl: loaderUrlOf(row.cells) || (row.profile || loaderOf(row.cells).startsWith('LSPrivilege') ? PROFILE_LOADER_URL : row.pixel ? PIXEL_LOADER_URL : ''),
+        loader,
+        loaderUrl,
         columns: row.columns,
       })
     }
