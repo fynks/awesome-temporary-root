@@ -73,16 +73,7 @@ const tools = dropChrome(h2("Tools and managers")).replace(
   `Start with the [device finder](${finderApp})`,
 )
 
-const modules = `## Modules
-
-Temporary root can run modules that mount files or hook apps after Android starts. It usually cannot run modules that need early boot, boot-script replacement, kernel drivers, or partition writes.
-
-Compatibility tables, status labels, not-recommended entries, and risk-reduction rules live on [Modules and Apps](/modules/):
-
-- [Module list](/modules/#module-list)
-- [App list](/modules/#app-list)
-- [Not recommended](/modules/#not-recommended)
-- [Reducing module risk](/modules/#reducing-module-risk)`
+const modules = dropChrome(h2("Modules"))
 
 const firmware = dropChrome(h2("Firmware and recovery resources"))
 
@@ -130,6 +121,7 @@ const body: string = [
   // same-origin path so preview and production both stay on this deploy.
   .replaceAll(`](${finderRepo})`, `](${finderApp})`)
   .replaceAll("](devices/index.md)", `](${finderApp})`)
+  .replaceAll("](modules/index.md)", "](/modules/)")
   .replace(/\n{3,}/g, "\n\n")
   .replace(/\s*$/, "\n")
 

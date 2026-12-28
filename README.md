@@ -548,12 +548,7 @@ Porting a temporary-root solution to a specific device is out of scope here. Use
 
 Temporary root can run modules that mount files or hook apps after Android starts. It usually cannot run modules that need early boot, boot-script replacement, kernel drivers, or partition writes.
 
-Full uncollapsed compatibility tables, status labels, not-recommended entries, and risk-reduction rules live on [Modules and Apps](docs/modules/index.md):
-
-- [Module list](docs/modules/index.md#module-list): Metamodules, Zygisk providers, Xposed forks, hiding, audio, performance, and system patches.
-- [App list](docs/modules/index.md#app-list): Root apps and Xposed modules for ad blocking, HyperOS, One UI, backup, and networking.
-- [Not recommended](docs/modules/index.md#not-recommended): Modules and tools with reported bootloop or hardbrick risk on locked bootloaders.
-- [Reducing module risk](docs/modules/index.md#reducing-module-risk): One-at-a-time soft-reboot testing and recovery steps.
+Full compatibility tables, status labels, not-recommended entries, and risk-reduction rules live on [Modules and Apps](docs/modules/index.md).
 
 [Back to contents](#contents)
 

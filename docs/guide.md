@@ -438,12 +438,7 @@ Porting a temporary-root solution to a specific device is out of scope here. Use
 
 Temporary root can run modules that mount files or hook apps after Android starts. It usually cannot run modules that need early boot, boot-script replacement, kernel drivers, or partition writes.
 
-Compatibility tables, status labels, not-recommended entries, and risk-reduction rules live on [Modules and Apps](/modules/):
-
-- [Module list](/modules/#module-list)
-- [App list](/modules/#app-list)
-- [Not recommended](/modules/#not-recommended)
-- [Reducing module risk](/modules/#reducing-module-risk)
+Full compatibility tables, status labels, not-recommended entries, and risk-reduction rules live on [Modules and Apps](/modules/).
 
 ---
 
