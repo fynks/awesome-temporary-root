@@ -8,7 +8,7 @@ Help improve the index with reproducible device/module results, corrections, and
 
 ## Choose a report
 
-Use the [issue templates](https://github.com/fynks/awesome-temporary-root/issues/new/choose):
+Use the [issue forms](https://github.com/fynks/awesome-temporary-root/issues/new/choose). Blank issues are disabled, and the forms require the evidence fields below:
 
 - Use a device report for a success, partial result, or failure on an exact device/build.
 - Use a module report for a module's behavior under temporary root.
@@ -65,7 +65,7 @@ The site is a static build. Configure the Pages project with:
 - Build output directory: `dist`
 - Build environment variable `BUN_VERSION`: `1.5.0`, to match `.bun-version` and `package.json`
 
-Cloudflare's build image ships an older Bun by default. The explicit install step avoids relying on automatic dependency detection because `bun.lock` is not committed. `bun run check` is optional in deployment and runs Bun's built-in type checker with the Vue content mapper locally.
+Cloudflare's build image ships an older Bun by default. The explicit install step pins dependencies through the committed `bun.lock` and the selected Bun version instead of relying on the image defaults. `bun run check` is optional in deployment and runs Bun's built-in type checker with the Vue content mapper locally.
 
 ## Safety and privacy
 

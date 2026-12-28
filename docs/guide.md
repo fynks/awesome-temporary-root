@@ -725,7 +725,7 @@ Open an issue or pull request with the exact model, build, full `uname -r`, Andr
 
 ## Contributing and disclaimer
 
-Read [CONTRIBUTING.md](https://github.com/fynks/awesome-temporary-root/blob/main/CONTRIBUTING.md) before opening an issue or pull request. Use the concise device-report, module-report, or correction template.
+Read [CONTRIBUTING.md](https://github.com/fynks/awesome-temporary-root/blob/main/CONTRIBUTING.md) before opening an issue or pull request. Use the concise [device-report, module-report, or correction issue form](https://github.com/fynks/awesome-temporary-root/issues/new/choose).
 
 - Maintainer Verified is reserved for results supplied or directly confirmed by this repository's maintainer, with a linked report.
 - User Reported identifies community evidence that the maintainer has not independently verified. Accepting a report does not promote it to maintainer verification.

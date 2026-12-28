@@ -12,6 +12,7 @@ VitePress 2 documentation site and GitHub reference for temporary Android root o
 - `docs/modules/index.md`: Uncollapsed module and app compatibility tables.
 - `docs/index.md` and `docs/.vitepress/`: Home page, navigation, PWA, and `llms.txt` config. The device and module explorers derive their indexes at build time from the Markdown tables; do not maintain a separate database. The `docs/.vitepress/data/*.data.ts` loaders use `createContentLoader` with the indexers in `devices.ts` and `modules.ts` beside them; `createContentLoader` throws outside a VitePress process, so tests import the indexers. Table parsing lives in `docs/.vitepress/data/markdown-table.ts` (escaped pipes, code spans, header validation, HTML sanitization); search and filter logic lives in `docs/.vitepress/theme/filters.ts`.
 - PWA icons: `scripts/generate-icons.py` (Pillow) renders all raster assets in `docs/public/` from the ghost geometry in `docs/public/images/ghost-light.svg`. Re-run it after changing the brand mark; `docs/public/offline.html` is the offline fallback page.
+- `.github/ISSUE_TEMPLATE/`: YAML issue forms (`device_report.yml`, `module_report.yml`, `correction.yml`) plus `config.yml` (blank issues disabled, contact links). Keep form fields and outcome options in sync with the evidence rules in `CONTRIBUTING.md` and the status vocabularies in `docs/devices/index.md` and `docs/modules/index.md`; titles carry the `[Device]`, `[Module]`, and `[Correction]` prefixes.
 - `docs/vulnerabilities.md`: Concise methods and research evidence, linked from the canonical guide.
 
 ## Commands
@@ -83,6 +84,6 @@ Pick the tag from the evidence, never from upstream's own flag. The definitions 
 ## Pull requests
 
 - `gh pr edit <n> --body-file` exits 0 here without changing the body. Use `gh api --method PATCH repos/fynks/awesome-temporary-root/pulls/<n> --input <json>` with `{"body": "..."}`.
-- Numbers in the body must match the diff at push time: commit count, file count, `+`/`-` totals from `gh pr view --json commits,files,additions,deletions`, and the row counts printed by `bun run test`. Re-check all of them after every push, not just after the first.
+- Numbers in the body must match the diff at push time: commit count, file count, `+`/`-` totals from `gh pr view --json commits,changedFiles,additions,deletions`, and the row counts printed by `bun run test`. Re-check all of them after every push, not just after the first.
 - Keep the body sectioned: scope, device rows, loader and version metadata, verification commands with their output, status discipline, wording changes, deliberately not added, files changed.
 - Wait for `gh pr checks <n> --watch` to report green before calling the work finished.
