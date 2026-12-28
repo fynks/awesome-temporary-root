@@ -8,7 +8,7 @@ defineEmits<{ remove: [key: string]; clear: [] }>()
 </script>
 
 <template>
-  <div v-if="active.length" class="active-filters" aria-label="Active filters">
+  <div v-if="active.length" class="active-filters" role="group" aria-label="Active filters">
     <span>Active filters:</span>
     <button
       v-for="filter in active"

@@ -13,7 +13,7 @@ defineEmits<{ 'update:modelValue': [value: string] }>()
 </script>
 
 <template>
-  <label>
+  <label class="explorer-facet">
     {{ label }}
     <select :value="modelValue" @change="$emit('update:modelValue', ($event.target as HTMLSelectElement).value)">
       <option value="">{{ empty }}</option>
