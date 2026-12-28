@@ -17,8 +17,8 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 
 | Device / status | Model or codename | Build or kernel / loader |
 | --- | --- | --- |
-| Motorola Signature (Shark-Moto)<br><kbd>Upstream profile</kbd><br>[Source](https://github.com/CYB3R0ID694/Shark-Moto/blob/8ddbb6ecad3f624a192eb32e39883de1c2ce62db/README.md) | Model code not supplied | Android 17; `6.12.58-android16-6-gb0a9599c6c01-ab14987696-4k`, `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k`<br>Loader: Shark-Moto (`CVE-2026-98260`); upstream profiles only. |
-| Motorola Edge 70 Pro (Shark-Moto)<br><kbd>Upstream profile</kbd><br>[Source](https://github.com/CYB3R0ID694/Shark-Moto/blob/8ddbb6ecad3f624a192eb32e39883de1c2ce62db/README.md) | Model code not supplied | Android 16; `6.6.89-android15-8-gdcee9aa4fcbc-ab14676413-4k`<br>Loader: Shark-Moto (`CVE-2026-98260`); upstream profile only. |
+| Motorola Signature (Shark-Moto)<br><kbd>Upstream profile</kbd><br>[Source](https://github.com/CYB3R0ID694/Shark-Moto/blob/v2.7.0/README.md) | Model code not supplied | Android 17; `6.12.58-android16-6-gb0a9599c6c01-ab14987696-4k`, `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k`<br>Loader: Shark-Moto (`CVE-2026-98260`); upstream profiles only. |
+| Motorola Edge 70 Pro (Shark-Moto)<br><kbd>Upstream profile</kbd><br>[Source](https://github.com/CYB3R0ID694/Shark-Moto/blob/v2.7.0/README.md) | `merc` | Android 16 / SDK 36, security patch `2026-08-01`, firmware `W3WMS36.40-75-5-2`; `6.6.89-android15-8-gdcee9aa4fcbc-ab14676413-4k`<br>Loader: Shark-Moto (`CVE-2026-98260`). The v2.5.3 release calls this hardware-tested, but [issue #2](https://github.com/CYB3R0ID694/Shark-Moto/issues/2) records a failed native probe rather than a root run; keep the exact profile without a `Tested` claim. |
 | Lenovo Tab Pro GT (China)<br><kbd>Tested</kbd> | TB710FU (SM8650) | `6.1.128-android14-11-g5c2cea985a84-ab13606743` (Android 16, 4 KB pages)<br>Loader: [cve-2026-98260-tb710fu](https://github.com/aoxzh/cve-2026-98260-tb710fu) (`CVE-2026-98260`, on-device Shizuku app; patches the `.ko` on-device for kallsyms, vermagic, and `__versions`; manager reports `Working [Jailbreak mode]`) |
 | REDMAGIC 12 Pro (Shark-en)<br><kbd>Tested</kbd> | NX819J | `6.18.21-android17-5-gedb80646c73d-ab16663371-4k`<br>Loader: [Shark-en 2.5.16](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.16) (`CVE-2026-98260`); upstream reports 6/6 cold-boot runs ([profile and stock boot image #42](https://github.com/kpgc10kai/Shark-en/issues/42)). |
 | Lenovo Legion Y700 (TB320FC)<br><kbd>Tested</kbd> | TB320FC (SM8475 / cape) | ZUX OS `1.1.350`, `5.10.209-android12-9-gef44381c3e04-ab50`<br>Loader: [tb320fc-temp-root](https://github.com/armyja/tb320fc-temp-root) (GhostLock one-tap app; rejects any other `uname -r`) |
@@ -77,6 +77,10 @@ Upstream references: [LSPrivilege profile list](https://github.com/LSPosed/LSPri
 - LSPrivilege profiles are keyed on the full kernel release. Two devices that share a KMI can still differ in layout, and a MediaTek profile usually needs `kernel_phys_load` / `kernel_phys_offset` from the device's own boot image before it can run.
 - The Humane AI Pin repository is source-only and the product is discontinued. Treat it as an exploit reference, not a supported target.
 - For any of these devices, a bootloader-unlock or `fastboot` step is permanent root, not temporary root. See [Tools and managers](../guide.md#tools-and-managers).
+
+### Upstream refresh (2026-12-28)
+
+- [Shark-Moto v2.7.0](https://github.com/CYB3R0ID694/Shark-Moto/releases/tag/v2.7.0) is the current stable release and its supported-device table includes Motorola Signature and Edge 70 Pro (`merc`). The v2.6 notes also announce RMX5003, RMX3867, CPH2869 and V2514 profiles, but those four are absent from the v2.7.0 table, so they are not added as current stable profiles. The v2.5.3 hardware-verification wording for Edge 70 Pro and POCO M7 Pro is recorded without treating it as a substitute for an exact firmware/run report.
 
 ### Upstream refresh (2026-12-27)
 

@@ -70,7 +70,7 @@ Upstream reference: [Root My Pixel supported devices](https://github.com/alex193
 
 ## Compatibility notes
 
-Root My Pixel build matrix checked **2026-12-27**. Pixel 9 Pro (`caiman`), 9 Pro XL (`komodo`), and 9 Pro Fold (`comet`) on `CP2A.260705.006` use `android14-6.1` (upstream kernel prefix `6.1.157-android14-11`, full release not supplied in the matrix), not `android15-6.1`. The same matrix now spans Pixel 11 builds through `CD1A.261005.003.B1`, Pixel 10 builds through `CP2A.260805.005`, and lists newer Pixel 10/11 `CP4A` builds as patched; those patched builds are not added as supported. Build counts and payload availability are upstream claims.
+Root My Pixel build matrix checked **2026-12-27**. Pixel 9 Pro (`caiman`), 9 Pro XL (`komodo`), and 9 Pro Fold (`comet`) on `CP2A.260705.006` use `android14-6.1` (upstream kernel prefix `6.1.157-android14-11`, full release not supplied in the matrix), not `android15-6.1`. The same matrix now spans Pixel 11 builds through `CD1A.261005.003.B1`, Pixel 10 builds through `CP2A.260805.005`, and lists newer Pixel 10/11 `CP4A` builds as patched for Chillet's GhostLock path. [Root My Pixel v2.0-pre](https://github.com/alex193a/Root-My-Pixel/releases/tag/v2.0-pre) separately ships standalone `CVE-2026-98260` timer payloads for some of those builds; that pre-release has no hardware runs and does not change those QEMU/patch classifications. Build counts and payload availability are upstream claims.
 
 - Root My Pixel reports the exploit is unreliable. Many users needed more than 20 attempts, and a failed attempt can reboot the phone.
 - [LSPrivilege](https://github.com/LSPosed/LSPrivilege) also has Pixel 6, 7, 9a, 9 Pro, and 9 Pro Fold profiles, but those are candidates, not confirmed targets.
@@ -83,6 +83,10 @@ Root My Pixel build matrix checked **2026-12-27**. Pixel 9 Pro (`caiman`), 9 Pro
 - The [Pixel 9 (`tokay_beta`) Chillet's Laboratory report](https://github.com/fynks/awesome-temporary-root/issues/52) used a custom `.conf` for `6.1.176-android14-11-g6d8630162a37-ab16707926` with offsets extracted from `boot.img`, pushed to `/data/local/tmp` before preparing the binary in the app. The reporter waits five minutes after reboot and usually succeeds on the first try; a failed attempt does not panic the kernel, and a retry without rebooting can reach root but is not recommended. SukiSU is late-loaded and modules work; some Zygisk and SUSFS combinations, plus SELinux permissive without KernelSU, break Play Integrity while the full flow leaves it unaffected. Treat it as one user report on that beta build, not verification of other Pixel 9 builds.
 - Chillet's Laboratory (formerly TimerRoot) is a fork of [osamaassolimany-ui/TimerRoot](https://github.com/osamaassolimany-ui/TimerRoot). Its rolling `timer-p7a` beta assets were refreshed 2026-11-24; `v0.40` was a build label.
 - [LSPromise](https://github.com/LSPosed/LSPromise) chains `CVE-2026-49881` (Telecom `InCallController` logic bug, fixed in Android SPL `2026-09-01`) into `CVE-2026-43284` (DirtyFrag) from an unprivileged app; upstream confirms Pixel 10 Android 17 initial release and notes Pixel 6a (`6.1.xxx-android14`) fails.
+
+### Upstream refresh (2026-12-28)
+
+- [Root My Pixel v2.0-pre](https://github.com/alex193a/Root-My-Pixel/releases/tag/v2.0-pre) (2026-12-26, prerelease) adds standalone `CVE-2026-98260` timer payloads for `husky` `CP3A.261005.005`; `tokay`/`caiman`/`komodo`/`comet`/`tegu` `CP4A.261205.008.B2`; `stallion` `.B4`; `frankel`/`blazer`/`mustang`/`rango` `.B3`; and `cubs`/`grizzly`/`kodiak`/`yogi` `.A2`/`.B2`. It also switches the root manager to KernelSU Next. Upstream explicitly calls this a test build, not a stable release, and asks for device reports; no hardware runs are documented, so these payloads are not new `Tested` rows and do not overturn Chillet's QEMU-only or GhostLock-patched labels.
 
 ### Upstream refresh (2026-12-27)
 
