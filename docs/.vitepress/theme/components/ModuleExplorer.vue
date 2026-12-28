@@ -32,6 +32,10 @@ const visible = computed(() => filtered.value.slice(0, limit.value))
 watch(state, () => { limit.value = 30 })
 const clearAll = (): void => { for (const key of Object.keys(state) as (keyof typeof state)[]) state[key] = '' }
 const clear = (key: string): void => { state[key as keyof typeof state] = '' }
+const clearSearch = (): void => {
+  state.q = ''
+  searchInput.value?.focus()
+}
 
 /** The filter chips shown for the facets that are actually set. */
 const active = computed(() => [
@@ -43,19 +47,33 @@ const active = computed(() => [
 
 <template>
   <div class="explorer">
-    <div class="explorer-controls module-controls">
-      <label class="explorer-search">
-        <span>Search modules and apps <kbd class="hotkey" aria-hidden="true">/</kbd></span>
-        <input
-          ref="searchInput"
-          v-model="state.q"
-          type="search"
-          placeholder="Name, category or note"
-          autocomplete="off"
-          enterkeyhint="search"
-          @keydown.esc="state.q = ''"
-        >
-      </label>
+    <div class="explorer-controls module-controls" role="search" aria-label="Module and app search and filters">
+      <div class="explorer-search">
+        <label for="module-search" class="explorer-label">Search modules and apps <kbd class="hotkey" aria-hidden="true">/</kbd></label>
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input
+            id="module-search"
+            ref="searchInput"
+            v-model="state.q"
+            type="search"
+            placeholder="Name, category or note"
+            autocomplete="off"
+            enterkeyhint="search"
+            aria-describedby="module-search-hint"
+            @keydown.esc="state.q = ''"
+          >
+          <button
+            v-if="state.q"
+            type="button"
+            class="search-clear"
+            aria-label="Clear module and app search"
+            @click="clearSearch"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+      </div>
       <FacetSelect
         v-for="facet in FACETS"
         :key="facet.key"
@@ -66,6 +84,9 @@ const active = computed(() => [
         @update:model-value="state[facet.key] = $event"
       />
     </div>
+    <p id="module-search-hint" class="search-hint">
+      Matches name, category, status and compatibility notes. Filters live in the URL.
+    </p>
     <FilterChips :active="active" @remove="clear" @clear="clearAll" />
     <p class="result-count" role="status" aria-live="polite">
       {{ filtered.length }} matching {{ filtered.length === 1 ? 'entry' : 'entries' }}

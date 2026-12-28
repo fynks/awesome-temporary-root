@@ -88,6 +88,10 @@ const active = computed(() => [
 
 const clear = (key: string): void => { state[key as keyof typeof state] = '' }
 const clearAll = (): void => { for (const key of Object.keys(state) as (keyof typeof state)[]) state[key] = '' }
+const clearSearch = (): void => {
+  state.q = ''
+  searchInput.value?.focus()
+}
 
 const ADB_COMMANDS = [
   'adb shell \'for p in ro.product.model ro.product.device ro.build.display.id ro.build.version.release ro.build.version.security_patch ro.vendor.build.version.release; do echo "$p=$(getprop $p)"; done; echo "uname -r=$(uname -r)"; echo "PAGE_SIZE=$(getconf PAGE_SIZE)"\'',
@@ -217,12 +221,13 @@ const topBrands = computed(() => {
 
 <template>
   <div class="explorer">
-    <div class="explorer-controls">
-      <label class="explorer-search">
-        <span>Search devices <kbd class="hotkey" aria-hidden="true">/</kbd></span>
-        <span class="search-field">
+    <div class="explorer-controls" role="search" aria-label="Device search and filters">
+      <div class="explorer-search">
+        <label for="device-search" class="explorer-label">Search devices <kbd class="hotkey" aria-hidden="true">/</kbd></label>
+        <div class="search-field">
           <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input
+            id="device-search"
             ref="searchInput"
             v-model="state.q"
             type="search"
@@ -237,13 +242,13 @@ const topBrands = computed(() => {
             v-if="state.q"
             type="button"
             class="search-clear"
-            aria-label="Clear search"
-            @click="state.q = ''"
+            aria-label="Clear device search"
+            @click="clearSearch"
           >
             <span aria-hidden="true">×</span>
           </button>
-        </span>
-      </label>
+        </div>
+      </div>
       <FacetSelect
         v-for="facet in FACETS"
         :key="facet.key"
