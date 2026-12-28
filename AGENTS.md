@@ -6,8 +6,8 @@ VitePress 2 documentation site and GitHub reference for temporary Android root o
 
 ## Source of Truth
 
-- `README.md`: Canonical guide source (includes tools, quick start, FAQ, and links to subpages).
-- `docs/guide.md`: Generated from `README.md` by `scripts/sync-readme.ts` (do not edit manually; content inside `<!-- web-app-link:start -->` ... `<!-- web-app-link:end -->` is stripped).
+- `README.md`: Canonical GitHub guide (tools, quick start, FAQ, and links to subpages).
+- `docs/guide.md`: Generated subset of `README.md` by `scripts/sync-readme.ts` (do not edit manually). The site guide keeps the setup path (what temporary root is, verify, tools, quick start, FAQ). Device catalogs, module tables, and CVE write-ups stay on their own pages; the script links those instead of copying them. The GitHub-only header (`<!-- web-app-link:start -->` ... `<!-- web-app-link:end -->`) is not copied.
 - `docs/devices/*.md`: Uncollapsed brand device tables and status definitions.
 - `docs/modules/index.md`: Uncollapsed module and app compatibility tables.
 - `docs/index.md` and `docs/.vitepress/`: Home page, navigation, PWA, and `llms.txt` config. The device and module explorers derive their indexes at build time from the Markdown tables; do not maintain a separate database. The `docs/.vitepress/data/*.data.ts` loaders use `createContentLoader` with the indexers in `devices.ts` and `modules.ts` beside them; `createContentLoader` throws outside a VitePress process, so tests import the indexers. Table parsing lives in `docs/.vitepress/data/markdown-table.ts` (escaped pipes, code spans, header validation, HTML sanitization); search and filter logic lives in `docs/.vitepress/theme/filters.ts`.
@@ -38,7 +38,7 @@ Run these from the repository root after any content change, in this order: `bun
 ## Content Rules
 
 - Use `and` instead of `&` in headings, navigation, and prose.
-- Keep relative links in `README.md` (`docs/devices/*.md`, `docs/modules/index.md`) working on both GitHub and VitePress.
+- Keep relative links in `README.md` (`docs/devices/*.md`, `docs/modules/index.md`) working on GitHub. The interactive device finder is a web app: README links `https://awesome-temporary-root.pages.dev/devices/#find-a-device`, and the generated guide rewrites that to `/devices/#find-a-device` so preview and production stay on the same origin.
 - Do not hardcode listed entry counts; device and module tables change frequently. Quote counts only in pull request bodies and other dated summaries.
 - Never self-assign `Maintainer Verified`; preserve exact kernel (`uname -r`) and build uncertainty.
 - Escape `|` inside a table cell as `\|`, keep code spans tight, and re-read a row after editing it. `scripts/test.ts` fails when a row does not parse, and a broad text substitution can silently invert a row's meaning.

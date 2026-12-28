@@ -105,6 +105,33 @@ assert.equal(highlightHtml('<a href="/devices/samsung#SM-S928B">notes</a>', 'SM-
 assert.equal(highlightHtml('SM-S928B', 'S928'), 'SM-S928B', 'a term inside a longer code is not painted')
 assert.equal(escapeHtml('<b>Galaxy</b>'), '&lt;b&gt;Galaxy&lt;/b&gt;', 'plain text is escaped before highlighting')
 
+// The site guide is a subset of README.md: setup path plus links, not a second catalog.
+const guide = await Bun.file('docs/guide.md').text()
+assert(guide.includes('## What is temporary root?'), 'guide keeps the intro')
+assert(guide.includes('## Tools and managers'), 'guide keeps the tools catalog')
+assert(guide.includes('## Quick start'), 'guide keeps quick start')
+assert(guide.indexOf('## Quick start') < guide.indexOf('## Tools and managers'), 'quick start comes before the tools catalog')
+assert(!guide.includes('How the loaders work'), 'guide does not copy CVE route tables')
+assert(!guide.includes('Widely used engines'), 'guide does not copy the engines jump list')
+assert(guide.includes('## Troubleshooting and FAQ'), 'guide keeps FAQ')
+assert(guide.includes('](/devices/#find-a-device)'), 'guide links the in-app device finder')
+assert(!guide.includes('](https://awesome-temporary-root.pages.dev/devices/'), 'guide finder links stay same-origin')
+const readme = await Bun.file('README.md').text()
+assert(readme.includes('](https://awesome-temporary-root.pages.dev/devices/#find-a-device)'), 'README finder links go to the public site')
+assert(readme.includes('[Device finder ↗]'), 'README marks the web finder as off-page')
+assert(readme.includes('[Modules and apps ↗]'), 'README marks the modules page as off-page')
+assert(readme.includes('[Samsung Galaxy ↗](docs/devices/samsung.md)'), 'README marks brand pages as off-page')
+assert(!readme.includes('[Quick start ↗]'), 'same-page quick start has no off-page mark')
+assert(guide.includes('[device finder ↗](/devices/#find-a-device)'), 'guide marks the finder as off-page')
+assert(guide.includes('](/modules/)'), 'guide links module tables instead of copying them')
+assert(guide.includes('[Modules and apps ↗](/modules/)'), 'guide marks the modules page as off-page')
+assert(guide.includes('](/vulnerabilities)'), 'guide links CVE write-ups instead of copying patch floors')
+assert(guide.includes('[vulnerabilities and methods ↗](/vulnerabilities)'), 'guide marks CVE write-ups as off-page')
+assert(guide.includes('[Google Pixel ↗](/devices/pixel)'), 'guide rewrites brand notes to site paths')
+assert(!guide.includes('Browse by brand'), 'guide does not copy the README brand loader column')
+assert(!guide.includes('web-app-link'), 'guide does not copy the GitHub web-app card')
+assert(!guide.includes('As seen on YouTube'), 'guide does not copy the YouTube blurb')
+
 // Page smoke, only when a build output is present.
 if (await Bun.file('dist/devices/index.html').exists()) {
   const html = await Bun.file('dist/devices/index.html').text()
