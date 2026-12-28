@@ -256,6 +256,13 @@ export default withPwa(
       plugins: [
         llmstxt({
           domain: site.hostname,
+          // 1.16 skips the {baseUrl} template variable whenever `domain` is
+          // set, which leaked the literal token into llms.txt. Supply the
+          // resolved v2.1 line ourselves: absolute links via `domain` plus
+          // an explicit Base URL for parsers that resolve relative links.
+          customTemplateVariables: {
+            baseUrl: `Base URL: ${site.hostname}/`,
+          },
           sidebar: [
             { text: 'Overview', items: [{ text: 'Complete Guide', link: '/guide' }, { text: 'Modules and Apps', link: '/modules/' }] },
             { text: 'Supported Devices', items: deviceSidebarItems },
