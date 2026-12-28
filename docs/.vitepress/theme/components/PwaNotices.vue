@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { useRegisterSW } from 'virtual:pwa-register/vue'
 import { useWindowEvents } from './useWindowEvents.ts'
 
@@ -7,6 +7,14 @@ import { useWindowEvents } from './useWindowEvents.ts'
 // `registerType: 'prompt'`, so a new version never reloads the page on its
 // own: the user decides when to reload.
 const { needRefresh, offlineReady, updateServiceWorker } = useRegisterSW()
+// The offline-ready toast fires on every visit once the service worker is
+// cached, so honour a previous dismissal instead of re-showing it forever.
+const OFFLINE_READY_KEY = 'atr-offline-ready-seen'
+watch(offlineReady, (ready) => {
+  if (!ready) return
+  if (localStorage.getItem(OFFLINE_READY_KEY)) offlineReady.value = false
+  else localStorage.setItem(OFFLINE_READY_KEY, '1')
+})
 
 const isOnline = ref(true)
 const updating = ref(false)

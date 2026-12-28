@@ -8,9 +8,7 @@ description: Temporary-root basics, safety, supported devices, tools, modules, q
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="/images/ghost-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="/images/ghost-dark.svg">
-  <img src="/images/ghost-light.svg" alt="Awesome Temporary Root ghost logo: a ghost silhouette with a hash symbol cut out of its body" width="96" height="96">
+      <img src="/images/ghost-dark.svg" alt="Awesome Temporary Root ghost logo: a ghost silhouette with a hash symbol cut out of its body" width="96" height="96">
 </picture>
 
 # Awesome Temporary Root
@@ -135,7 +133,7 @@ adb shell uname -r
 adb shell getconf PAGE_SIZE
 ```
 
-Match the market name, exact model, codename, full firmware build, Android/vendor OS version, security patch, full kernel release (`uname -r`) and page size. A matching kernel version alone does not prove compatibility — two phones on the same Android release can differ in kernel build, page size and vendor hardening. If a value is missing, treat it as unknown. Never share serial numbers or IMEIs when reporting results.
+Match the market name, exact model, codename, full firmware build, Android/vendor OS version, security patch, full kernel release (`uname -r`) and page size. A matching kernel version alone does not prove compatibility. Two phones on the same Android release can differ in kernel build, page size and vendor hardening. If a value is missing, treat it as unknown. Never share serial numbers or IMEIs when reporting results.
 
 | Method family | What it gives | Typical outcome |
 | --- | --- | --- |
@@ -688,7 +686,7 @@ The exploit likely completed and the late-load failed. Check that you installed 
 
 <br>
 
-That banner is a UAPI match check between the manager and the late-loaded driver, not a notice that a newer app exists. The driver is the module the loader staged for this boot, so it cannot change without a fresh root run, and a newer manager release can require a newer driver than the loader ships. Install a manager build whose UAPI matches the staged driver — many loaders pin one, and KernelSU-Next publishes development builds through its [Build Manager CI](https://github.com/KernelSU-Next/KernelSU-Next/actions/workflows/build-manager-ci.yml). Then open the manager and confirm the backend works before testing `su`. Re-rooting does not clear the banner, a `manager-spoofed` artifact uses a different package ID, and CI artifacts expire, so prefer the loader's link or the project's own repository.
+That banner is a UAPI match check between the manager and the late-loaded driver, not a notice that a newer app exists. The driver is the module the loader staged for this boot, so it cannot change without a fresh root run, and a newer manager release can require a newer driver than the loader ships. Install a manager build whose UAPI matches the staged driver. Many loaders pin one, and KernelSU-Next publishes development builds through its [Build Manager CI](https://github.com/KernelSU-Next/KernelSU-Next/actions/workflows/build-manager-ci.yml). Then open the manager and confirm the backend works before testing `su`. Re-rooting does not clear the banner, a `manager-spoofed` artifact uses a different package ID, and CI artifacts expire, so prefer the loader's link or the project's own repository.
 
 </details><br>
 
@@ -727,7 +725,7 @@ Open an issue or pull request with the exact model, build, full `uname -r`, Andr
 
 ## Contributing and disclaimer
 
-Read [CONTRIBUTING.md](https://github.com/fynks/awesome-temporary-root/blob/main/CONTRIBUTING.md) before opening an issue or pull request. Use the concise device-report, module-report, or correction template.
+Read [CONTRIBUTING.md](https://github.com/fynks/awesome-temporary-root/blob/main/CONTRIBUTING.md) before opening an issue or pull request. Use the concise [device-report, module-report, or correction issue form](https://github.com/fynks/awesome-temporary-root/issues/new/choose).
 
 - Maintainer Verified is reserved for results supplied or directly confirmed by this repository's maintainer, with a linked report.
 - User Reported identifies community evidence that the maintainer has not independently verified. Accepting a report does not promote it to maintainer verification.

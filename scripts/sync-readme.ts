@@ -9,6 +9,12 @@ const body: string = readme
   .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "")
   .replace(/<!--\s*web-app-link:start\s*-->[\s\S]*?<!--\s*web-app-link:end\s*-->\r?\n?/g, "")
   .replaceAll("docs/public/images/", "/images/")
+  // The site is dark-only, so collapse scheme-adaptive pictures to their dark
+  // asset. README itself stays adaptive because GitHub renders it with its
+  // own light/dark theme.
+  .replace(/<source media="\(prefers-color-scheme: light\)" srcset="\/images\/ghost-light\.svg">\r?\n/g, "")
+  .replace(/<source media="\(prefers-color-scheme: dark\)" srcset="\/images\/ghost-dark\.svg">\r?\n/g, "")
+  .replaceAll('src="/images/ghost-light.svg"', 'src="/images/ghost-dark.svg"')
   .replaceAll("](docs/", "](")
   .replaceAll("](./docs/", "](")
   .replaceAll("](LICENSE)", "](https://github.com/fynks/awesome-temporary-root/blob/main/LICENSE)")

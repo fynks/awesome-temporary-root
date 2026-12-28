@@ -78,7 +78,7 @@ const active = computed(() => [
           <strong v-html="entry.name"></strong>
           <div class="module-meta">{{ entry.kind }} · {{ entry.category }}</div>
         </div>
-        <span class="status-label">{{ entry.status }}</span>
+        <span class="status-label" :data-status="entry.status">{{ entry.status }}</span>
         <div v-if="entry.notes && entry.status === 'Not recommended'" class="module-warning" v-html="entry.notes"></div>
         <details v-else-if="entry.notes">
           <summary>Compatibility notes</summary>

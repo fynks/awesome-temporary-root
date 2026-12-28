@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { withPwa } from '@vite-pwa/vitepress'
 import { defineConfig, type DefaultTheme, type HeadConfig } from 'vitepress'
-import llmstxt, { copyOrDownloadAsMarkdownButtons } from 'vitepress-plugin-llms'
+import llmstxt from 'vitepress-plugin-llms'
 
 const site = {
   title: 'Awesome Temporary Root',
@@ -58,7 +58,7 @@ const BRANDS = [
   ['Nothing', 'nothing'],
   ['Honor', 'honor'],
   ['HMD and Nokia', 'nokia'],
-  ['Amazon, NVIDIA, Meta, Meizu, Rokid, and TCL', 'other'],
+  ['Amazon, NVIDIA, Meta and others', 'other'],
   ['Other Brands', 'other-brands'],
 ] as const
 
@@ -176,6 +176,7 @@ export default withPwa(
     title: site.title,
     description: site.description,
     cleanUrls: true,
+    appearance: 'force-dark',
     // The offline service worker already caches the site; avoid additional
     // viewport-driven requests for every visible sidebar and brand link.
     router: { prefetchLinks: false },
@@ -186,10 +187,7 @@ export default withPwa(
     },
     head: [
       ...FAVICONS,
-      // `media` comes first so VitePress' head de-duplication (keyed on the
-      // first non-content attribute) keeps both light and dark theme colors.
-      meta('theme-color', '#ffffff', { media: '(prefers-color-scheme: light)' }),
-      meta('theme-color', '#0b0f19', { media: '(prefers-color-scheme: dark)' }),
+      meta('theme-color', '#0b0f19'),
       meta('mobile-web-app-capable', 'yes'),
       meta('apple-mobile-web-app-capable', 'yes'),
       meta('apple-mobile-web-app-status-bar-style', 'black-translucent'),
@@ -254,15 +252,17 @@ export default withPwa(
         ['script', { type: 'application/ld+json' }, JSON.stringify(schema).replace(/</g, '\\u003c')],
       ]
     },
-    markdown: {
-      config(md) {
-        md.use(copyOrDownloadAsMarkdownButtons)
-      },
-    },
     vite: {
       plugins: [
         llmstxt({
           domain: site.hostname,
+          // 1.16 skips the {baseUrl} template variable whenever `domain` is
+          // set, which leaked the literal token into llms.txt. Supply the
+          // resolved v2.1 line ourselves: absolute links via `domain` plus
+          // an explicit Base URL for parsers that resolve relative links.
+          customTemplateVariables: {
+            baseUrl: `Base URL: ${site.hostname}/`,
+          },
           sidebar: [
             { text: 'Overview', items: [{ text: 'Complete Guide', link: '/guide' }, { text: 'Modules and Apps', link: '/modules/' }] },
             { text: 'Supported Devices', items: deviceSidebarItems },
@@ -278,8 +278,7 @@ export default withPwa(
     },
     themeConfig: {
       logo: {
-        light: '/images/ghost-light.svg',
-        dark: '/images/ghost-dark.svg',
+        src: '/images/ghost-dark.svg',
         alt: 'Awesome Temporary Root ghost emblem',
       },
       search: {
