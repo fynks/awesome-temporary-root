@@ -380,3 +380,37 @@ input:disabled,
 /* Brand cells lost their number line with the numbering removed, so the old
    min-height only bought empty space. Size to the two lines that remain. */
 .vp-doc .brand-grid a { min-height: 82px; }
+
+/* Tables: the theme zebra (bg-soft) is nearly invisible in light mode, so
+   even rows get a slightly deeper tint, and a hover tint helps the eye track
+   across columns in long brand tables. */
+.vp-doc tr:nth-child(2n) { background-color: color-mix(in srgb, var(--vp-c-text-1) 3.5%, var(--vp-c-bg)); }
+.vp-doc td { transition: background-color 0.15s ease; }
+.vp-doc tbody tr:hover td { background-color: color-mix(in srgb, var(--vp-c-brand-1) 8%, var(--vp-c-bg)); }
+
+/* Tables on small screens: borders switch to the separate model so the
+   first column (device name) can stick to the left edge while the kernel
+   and notes columns scroll sideways beneath it. Sticky cells repaint their
+   row background (zebra, header, hover) so nothing shows through. */
+@media (max-width: 900px) {
+  .vp-doc table { border-collapse: separate; border-spacing: 0; }
+  .vp-doc th, .vp-doc td {
+    font-size: 12.5px;
+    padding: 7px 8px;
+    border: 0;
+    border-right: 1px solid var(--vp-c-divider);
+    border-bottom: 1px solid var(--vp-c-divider);
+  }
+  .vp-doc thead th { border-top: 1px solid var(--vp-c-divider); }
+  .vp-doc th:first-child, .vp-doc td:first-child {
+    border-left: 1px solid var(--vp-c-divider);
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background-color: var(--vp-c-bg);
+    box-shadow: 4px 0 8px -4px color-mix(in srgb, var(--vp-c-text-1) 30%, transparent);
+  }
+  .vp-doc thead th:first-child { background-color: var(--vp-c-bg-soft); }
+  .vp-doc tbody tr:nth-child(2n) td:first-child { background-color: color-mix(in srgb, var(--vp-c-text-1) 3.5%, var(--vp-c-bg)); }
+  .vp-doc tbody tr:hover td:first-child { background-color: color-mix(in srgb, var(--vp-c-brand-1) 8%, var(--vp-c-bg)); }
+}
