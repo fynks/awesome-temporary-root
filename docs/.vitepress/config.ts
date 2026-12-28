@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { withPwa } from '@vite-pwa/vitepress'
 import { defineConfig, type DefaultTheme, type HeadConfig } from 'vitepress'
-import llmstxt, { copyOrDownloadAsMarkdownButtons } from 'vitepress-plugin-llms'
+import llmstxt from 'vitepress-plugin-llms'
 
 const site = {
   title: 'Awesome Temporary Root',
@@ -253,11 +253,6 @@ export default withPwa(
         ...socialMeta(title, description, url, image),
         ['script', { type: 'application/ld+json' }, JSON.stringify(schema).replace(/</g, '\\u003c')],
       ]
-    },
-    markdown: {
-      config(md) {
-        md.use(copyOrDownloadAsMarkdownButtons)
-      },
     },
     vite: {
       plugins: [
