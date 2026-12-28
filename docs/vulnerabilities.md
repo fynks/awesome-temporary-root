@@ -21,7 +21,7 @@ A vulnerability is not a root tool. A proof of concept may only demonstrate a bu
 <details>
 <summary>Technical details and sources</summary>
 
-The bug is in ESP-in-UDP handling: ESP input can decrypt in place over shared pipe pages instead of making a private copy. Linux stable fixes include 5.10.255, 5.15.205, 6.1.171, 6.6.138, 6.12.87 and 6.18.28 (verified against the [CVE record](https://www.cve.org/CVERecord?id=CVE-2026-43284), updated 2026-08-05). OEM backports can change applicability, and a stable floor does not decide whether a given Android firmware is vulnerable. See also the [guide patch table](./guide.md#what-is-temporary-root) and individual device reports. Risks include failed runs and reboots; a successful session can still leave files behind after reboot.
+The bug is in ESP-in-UDP handling: ESP input can decrypt in place over shared pipe pages instead of making a private copy. Linux stable fixes include 5.10.255, 5.15.205, 6.1.171, 6.6.138, 6.12.87 and 6.18.28 (verified against the [CVE record](https://www.cve.org/CVERecord?id=CVE-2026-43284), updated 2026-08-05). OEM backports can change applicability, and a stable floor does not decide whether a given Android firmware is vulnerable. See individual device reports. Risks include failed runs and reboots; a successful session can still leave files behind after reboot.
 
 </details>
 
@@ -34,7 +34,7 @@ The bug is in ESP-in-UDP handling: ESP input can decrypt in place over shared pi
 <details>
 <summary>Technical details and sources</summary>
 
-The futex priority-inheritance issue is a use-after-free in `remove_waiter()`: it operates on `current` instead of `waiter::task` on the proxy-lock rollback path, leaving a dangling pointer. Linux stable fixes include 5.10.261, 5.15.212, 6.1.175, 6.6.140, 6.12.86 and 6.18.27 (verified against the [CVE record](https://www.cve.org/CVERecord?id=CVE-2026-43499), updated 2026-08-05). See the [original IonStack research](https://github.com/NebuSec/CyberMeowfia/tree/main/IonStack/CVE-2026-43499) and [guide patch table](./guide.md#what-is-temporary-root). Upstream stable versions and OEM backports are not device compatibility lists. A failed race can panic or reboot; a panic does not prove the kernel is patched.
+The futex priority-inheritance issue is a use-after-free in `remove_waiter()`: it operates on `current` instead of `waiter::task` on the proxy-lock rollback path, leaving a dangling pointer. Linux stable fixes include 5.10.261, 5.15.212, 6.1.175, 6.6.140, 6.12.86 and 6.18.27 (verified against the [CVE record](https://www.cve.org/CVERecord?id=CVE-2026-43499), updated 2026-08-05). See the [original IonStack research](https://github.com/NebuSec/CyberMeowfia/tree/main/IonStack/CVE-2026-43499). Upstream stable versions and OEM backports are not device compatibility lists. A failed race can panic or reboot; a panic does not prove the kernel is patched.
 
 </details>
 

@@ -50,7 +50,7 @@ Do not self-assign Maintainer Verified. Keep disputes and missing evidence visib
 ## Pull requests
 
 1. Keep changes focused and cite primary sources: upstream README/support data, release notes, CVE records, or a linked hardware report. Include the date checked when updating live information.
-2. Edit `README.md` for guide content, `docs/modules/index.md` for module and app tables, or `docs/devices/*.md` for brand device tables. Do not hand-edit `docs/guide.md`.
+2. Edit `README.md` for guide content, `docs/modules/index.md` for module and app tables, `docs/devices/*.md` for brand device tables, or `docs/vulnerabilities.md` for method write-ups. Do not hand-edit `docs/guide.md`; `bun run sync:readme` copies selected README sections and links the rest.
 3. Run `bun run sync:readme` and review the generated output. Use the Bun version in `.bun-version` and `package.json`, and the Node version in `.nvmrc`. Run `bun run lint`, `bun run check` and `bun run build`.
 4. Check links, table columns, and status wording. Keep the generated guide in sync. Run `bun run test`; it verifies that every table row reached the index and that ids stay unique, and the build itself reports the file and line of any malformed row.
 5. Explain what changed, link the evidence, and distinguish hardware verification from source-only checks.

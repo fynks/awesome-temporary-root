@@ -6,8 +6,8 @@ VitePress 2 documentation site and GitHub reference for temporary Android root o
 
 ## Source of Truth
 
-- `README.md`: Canonical guide source (includes tools, quick start, FAQ, and links to subpages).
-- `docs/guide.md`: Generated from `README.md` by `scripts/sync-readme.ts` (do not edit manually; content inside `<!-- web-app-link:start -->` ... `<!-- web-app-link:end -->` is stripped).
+- `README.md`: Canonical GitHub guide (tools, quick start, FAQ, and links to subpages).
+- `docs/guide.md`: Generated subset of `README.md` by `scripts/sync-readme.ts` (do not edit manually). The site guide keeps the setup path (what temporary root is, verify, tools, quick start, FAQ). Device catalogs, module tables, and CVE write-ups stay on their own pages; the script links those instead of copying them. The GitHub-only header (`<!-- web-app-link:start -->` ... `<!-- web-app-link:end -->`) is not copied.
 - `docs/devices/*.md`: Uncollapsed brand device tables and status definitions.
 - `docs/modules/index.md`: Uncollapsed module and app compatibility tables.
 - `docs/index.md` and `docs/.vitepress/`: Home page, navigation, PWA, and `llms.txt` config. The device and module explorers derive their indexes at build time from the Markdown tables; do not maintain a separate database. The `docs/.vitepress/data/*.data.ts` loaders use `createContentLoader` with the indexers in `devices.ts` and `modules.ts` beside them; `createContentLoader` throws outside a VitePress process, so tests import the indexers. Table parsing lives in `docs/.vitepress/data/markdown-table.ts` (escaped pipes, code spans, header validation, HTML sanitization); search and filter logic lives in `docs/.vitepress/theme/filters.ts`.
