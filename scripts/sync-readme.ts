@@ -46,8 +46,8 @@ const pixelWarning = h2("Supported devices").match(/> \[!WARNING\]\n(?:> .+\n)+/
 if (!pixelWarning) throw new Error("README.md is missing the Pixel 7a warning")
 
 const what = dropChrome(h2("What is temporary root?")).replace(
-  /See \[vulnerabilities and methods\]\([^)]+\) for evidence and limitations\.\n\n<details>\s*<summary><strong>How the loaders work<\/strong><\/summary>[\s\S]*?<\/details>\n*/,
-  "CVE routes, kernel patch floors, and method limits are on [Vulnerabilities and methods](/vulnerabilities).\n\n",
+  /See \[vulnerabilities and methods\]\([^)]+\) for evidence and limitations\./,
+  "CVE routes, kernel patch floors, and method limits are on [Vulnerabilities and methods](/vulnerabilities).",
 )
 
 const live = dropChrome(h3(h2("Supported devices"), "Live upstream tables")).replaceAll(
@@ -59,8 +59,6 @@ const finderApp = "/devices/#find-a-device"
 const finderRepo = "https://awesome-temporary-root.pages.dev/devices/#find-a-device"
 
 const devices = `## Supported devices
-
-Match the full kernel release, firmware build, and page size from [Verify your device](#verify-your-device-before-running-anything). A partial match is not enough. If a kernel or tool version is missing, treat it as unknown.
 
 Search reports in the [device finder](${finderApp}), which has status definitions and every brand page.
 
@@ -100,12 +98,12 @@ CVE records, KernelSU docs, and maintainer reports are cited on [Vulnerabilities
 const body: string = [
   important,
   what,
+  quick,
   devices,
   tools,
   modules,
   firmware,
   research,
-  quick,
   faq,
   contrib,
   sources,

@@ -21,6 +21,8 @@ Temporary root gives an app or an ADB shell root access for the **current boot o
 
 The loader that works depends on the device, its firmware build, and its kernel. Match all three. CVE routes, kernel patch floors, and method limits are on [Vulnerabilities and methods](/vulnerabilities).
 
+For 5.4 kernels, public upstream DirtyFrag research is considered infeasible because `MSG_SPLICE_PAGES` arrived in 6.5. One [5.4-qgki research report](https://github.com/Jean7z/temporary-root-samsung-5.4-research) ([correction #42](https://github.com/fynks/awesome-temporary-root/issues/42)) observed `uid=0` on one exact Galaxy S21 Ultra build with a hardened fork. It is User Reported, Experimental and does not establish general 5.4 support or an upstream-supported mechanism.
+
 | Term | Meaning |
 | --- | --- |
 | Soft reboot | Restarts Android services, not the kernel. Temporary root and module mounts remain. |
@@ -58,9 +60,31 @@ Match the market name, exact model, codename, full firmware build, Android/vendo
 
 ---
 
-## Supported devices
+## Quick start
 
-Match the full kernel release, firmware build, and page size from [Verify your device](#verify-your-device-before-running-anything). A partial match is not enough. If a kernel or tool version is missing, treat it as unknown.
+1. **Record the exact target.** Save the model, firmware build, Android version, security patch, and full kernel release from [Verify your device](#verify-your-device-before-running-anything) where you can read them after a reboot. Without a computer, the About phone page in Settings gives the model and build. `uname -r` in Termux gives the kernel.
+
+2. **Match the exact build upstream.** Use the [device finder](/devices/#find-a-device) for a confirmed starting point, then open the loader's own live table. If the project does not list your exact model, build, and kernel, stop. Do not try the closest one.
+
+3. **Back up and plan recovery.** Copy data you cannot lose, and know how to reach safe mode, download mode, or a service center for that model before you run anything.
+
+4. **Install the manager the loader names.** Open it once to register its services. Do not use its install, flash, or patch-boot-image actions. On Samsung with DirtyFrag, use diabl0w's KernelSU build.
+
+5. **Run the loader.** Install it from the upstream release page. Grant the permissions or transport it asks for. Confirm it detected the expected model and kernel, then start the run and keep it in the foreground. Do not start a second run while the first is still working.
+
+6. **Verify, then test modules one at a time.**
+
+   ```bash
+   adb shell su -c id
+   ```
+
+   Expected output starts with `uid=0(root)`. The SELinux context can differ. If `su` is missing, the exploit may have completed while the late-load failed. See [Troubleshooting](#troubleshooting-and-faq). Install one module, soft reboot, and test. A soft reboot keeps root. A full reboot clears it. Use the manager's soft-reboot action rather than `adb reboot`.
+
+Nothing in this workflow flashes, patches, or installs a boot image. If a guide asks you to, it is a permanent-root procedure.
+
+---
+
+## Supported devices
 
 Search reports in the [device finder](/devices/#find-a-device), which has status definitions and every brand page.
 
@@ -71,7 +95,8 @@ Search reports in the [device finder](/devices/#find-a-device), which has status
 
 These tables are maintained upstream and change more often than this index. Check your exact model, build, and `uname -r`. If they differ from this page, use the upstream table.
 
-<details><summary><strong>Upstream loader tables</strong></summary>
+<details>
+<summary><strong>Upstream loader tables</strong></summary>
 
 | Project | Devices | Live support data |
 | --- | --- | --- |
@@ -110,17 +135,6 @@ These tables are maintained upstream and change more often than this index. Chec
 ## Tools and managers
 
 A temporary root setup needs a loader, a KernelSU-compatible manager, and whatever transport the loader uses. Some apps bundle all three. Start with the [device finder](/devices/#find-a-device), then confirm the exact model, build, and `uname -r` in the loader's own table.
-
-Widely used engines:
-
-- [DirtyFrag](https://github.com/mitschud/DirtyFrag) ([v1.19](https://github.com/mitschud/DirtyFrag/releases/tag/v1.19)): on-device, no Shizuku
-- [DFRoot](https://github.com/diabl0w/DFRoot): broad, manager-agnostic, on-device
-- [LSPrivilege](https://github.com/LSPosed/LSPrivilege) (formerly GhostLock App): multi-brand `uname -r` profiles, plus experimental DirtyWrap
-- [Shark-en](https://github.com/kpgc10kai/Shark-en) / [Upstream releases](https://github.com/Yunnijian/Shark-Releases): 98260 / 99491 with hot manager switching
-- [Root My Galaxy](https://github.com/BuSung-dev/Root-My-Galaxy), [Root My Pixel](https://github.com/alex193a/Root-My-Pixel), [RootMyVivo](https://github.com/zenyxx-xd/RootMyVivo): brand apps with live payload feeds
-- [Root My Android](https://github.com/lyu323/android-multikernel-one-tap-root) and [DWRoot](https://github.com/Zektopic/DWRoot): one APK, several routes
-- [WrapGate](https://github.com/canc3s/WrapGate): DirtyWrap CLI with read-only preflight gates
-- [MuraByte](https://github.com/murordev/MuraByte): timer profiles, Pixel-first
 
 ### Root managers
 
@@ -461,30 +475,6 @@ Temporary root does not replace recovery or flash a boot image. Device-specific 
 ## Research resources
 
 Method write-ups, patch floors, and CVE evidence are on [Vulnerabilities and methods](/vulnerabilities). Porting notes and primary-source links stay in the [GitHub README](https://github.com/fynks/awesome-temporary-root#research-resources).
-
----
-
-## Quick start
-
-1. **Record the exact target.** Save the model, firmware build, Android version, security patch, and full kernel release from [Verify your device](#verify-your-device-before-running-anything) where you can read them after a reboot. Without a computer, the About phone page in Settings gives the model and build. `uname -r` in Termux gives the kernel.
-
-2. **Match the exact build upstream.** Use the [device finder](/devices/#find-a-device) for a confirmed starting point, then open the loader's own live table. If the project does not list your exact model, build, and kernel, stop. Do not try the closest one.
-
-3. **Back up and plan recovery.** Copy data you cannot lose, and know how to reach safe mode, download mode, or a service center for that model before you run anything.
-
-4. **Install the manager the loader names.** Open it once to register its services. Do not use its install, flash, or patch-boot-image actions. On Samsung with DirtyFrag, use diabl0w's KernelSU build.
-
-5. **Run the loader.** Install it from the upstream release page. Grant the permissions or transport it asks for. Confirm it detected the expected model and kernel, then start the run and keep it in the foreground. Do not start a second run while the first is still working.
-
-6. **Verify, then test modules one at a time.**
-
-   ```bash
-   adb shell su -c id
-   ```
-
-   Expected output starts with `uid=0(root)`. The SELinux context can differ. If `su` is missing, the exploit may have completed while the late-load failed. See [Troubleshooting](#troubleshooting-and-faq). Install one module, soft reboot, and test. A soft reboot keeps root. A full reboot clears it. Use the manager's soft-reboot action rather than `adb reboot`.
-
-Nothing in this workflow flashes, patches, or installs a boot image. If a guide asks you to, it is a permanent-root procedure.
 
 ---
 

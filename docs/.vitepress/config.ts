@@ -130,10 +130,10 @@ const deviceSidebarItems = [{ text: 'All Brands and Statuses', link: '/devices/'
 /** Guide sections, as anchor links on the generated guide page. */
 const GUIDE = [
   ['What Is Temporary Root?', 'what-is-temporary-root'],
+  ['Quick Start', 'quick-start'],
   ['Tools and Managers', 'tools-and-managers'],
   ['Firmware and Recovery', 'firmware-and-recovery-resources'],
   ['Research Resources', 'research-resources'],
-  ['Quick Start', 'quick-start'],
   ['Troubleshooting and FAQ', 'troubleshooting-and-faq'],
   ['Contributing and Disclaimer', 'contributing-and-disclaimer'],
   ['Sources', 'sources'],
