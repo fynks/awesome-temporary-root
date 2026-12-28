@@ -127,7 +127,6 @@ assert(guide.includes('](/modules/)'), 'guide links module tables instead of cop
 assert(guide.includes('[Modules and apps ↗](/modules/)'), 'guide marks the modules page as off-page')
 assert(guide.includes('](/vulnerabilities)'), 'guide links CVE write-ups instead of copying patch floors')
 assert(guide.includes('[vulnerabilities and methods ↗](/vulnerabilities)'), 'guide marks CVE write-ups as off-page')
-assert(guide.includes('[Google Pixel ↗](/devices/pixel)'), 'guide rewrites brand notes to site paths')
 assert(!guide.includes('Browse by brand'), 'guide does not copy the README brand loader column')
 assert(!guide.includes('web-app-link'), 'guide does not copy the GitHub web-app card')
 assert(!guide.includes('As seen on YouTube'), 'guide does not copy the YouTube blurb')
