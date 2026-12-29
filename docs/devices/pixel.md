@@ -45,6 +45,7 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | Pixel 7a (Chillet's Laboratory, November 2026)<br><kbd>Tested</kbd> | `CP4A.261105.040.A1`, `6.1.172-android14-11-g8d0115b07367-ab16385437` (SPL `2026-11-05`, 4 KB pages; hardware run 2026-11-16)<br>Loader: [Chillet's Laboratory](https://github.com/MVN123123123123123/chillets-laboratory) `6.1.172` 4K profile | `android14-6.1` |
 | Pixel 9a (Chillet's Laboratory)<br><kbd>Tested</kbd> | `CP3A.261005.005`, `6.1.162-android14-11-g9dd05ae3a1de-ab16261587` (4 KB pages; 16 KB images use the `-16k` profile)<br>Loader: [Chillet's Laboratory](https://github.com/MVN123123123123123/chillets-laboratory) `timer-p7a` beta; CVE-2026-98260 | `android14-6.1` |
 | Pixel 6, 6 Pro<br><kbd>Tested</kbd> | `CP2A.260705.006` | `android14-6.1` |
+| Pixel 4 XL<br><kbd>Tested</kbd> | `coral`, Android 13, `4.14.276`<br>Loader: [pixel4xl-cve143204](https://github.com/xkou/pixel4xl-cve143204) (`CVE-2026-143204` root shell; the author says the run was verified twice. No GKI KMI on this kernel) | not supplied |
 | Pixel 6a<br><kbd>Tested</kbd> | `CP2A.260705.006`, `CP1A.260405.005` | `android14-6.1` |
 | Pixel Fold<br><kbd>Tested</kbd> | `CP2A.260605.012`, `CP2A.260705.006` | `android14-6.1` |
 | Pixel Tablet<br><kbd>Tested</kbd> | `BP1A.250405.007`, `CP2A.260705.006` | `android14-6.1` |

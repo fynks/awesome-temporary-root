@@ -51,11 +51,39 @@ For CVE-2026-64560, the [CVE record ↗](https://www.cve.org/CVERecord?id=CVE-20
 
 </details>
 
+### tracefs histogram · CVE-2026-99235 and CVE-2026-97935
+
+**In plain language:** the tracefs histogram subsystem keeps per-field variable state that a compatible loader can free too early and reuse, and a second bug in the histogram trigger path can be chained after it. [ExtractKit ↗](https://github.com/Subtle-profound/ExtractKit) and [HonorTempRoot ↗](https://github.com/LJ6776/HonorTempRoot) run these chains on Honor/MagicOS targets. `CVE-2026-99235` (tracefs hist field-variable UAF) and `CVE-2026-97935` (histogram trigger) are **different bugs**; `CVE-2026-99163` (synthetic stacktrace fields) is used as the read-back gate in the chains but is not the privilege-escalation bug itself. Standalone references: [AwesomeHyper/CVE-2026-99235 ↗](https://github.com/AwesomeHyper/CVE-2026-99235) (clean-room Rust harness, verified on `6.12.58-android16-6-g142ddad31e60-abogki576095858-4k` from the shell) and [fvhfn-ai/CVE-2026-97935 ↗](https://github.com/fvhfn-ai/CVE-2026-97935) (`CVE-2026-97935` plus `CVE-2026-99163` on HONOR PTP-AN10, SELinux left Enforcing). The [橘子提权 port ↗](https://github.com/wmdhs12138/CVE-2026-99235-vivo-5.15.197) adapts `99235` to vivo/OPPO/OnePlus/realme `5.15.197` kernels and ships a QEMU regression environment.
+
+**What it permits:** a root shell, or a KernelSU late-load where the port stages a matching module. These are Honor/MagicOS and selected vivo-family chains, not a general Android method: match the exact `uname -r` and treat a profile alone as a candidate.
+
+<details>
+<summary>Technical details and sources</summary>
+
+All three records are published: [CVE-2026-99235 ↗](https://www.cve.org/CVERecord?id=CVE-2026-99235), [CVE-2026-97935 ↗](https://www.cve.org/CVERecord?id=CVE-2026-97935) and [CVE-2026-99163 ↗](https://www.cve.org/CVERecord?id=CVE-2026-99163). A port that uses `99163` as its read-back gate is not thereby a `99163` loader. Offsets and profiles are per-build; a profile from one firmware can write into the wrong object on another, and a failed run can panic or reboot.
+
+</details>
+
+### AF_UNIX garbage collection · CVE-2026-53361
+
+**In plain language:** a bug in the AF_UNIX socket garbage-collection path lets a compatible loader free an object too early and reclaim it with controlled data. It appears in [ExtractKit ↗](https://github.com/Subtle-profound/ExtractKit) and [HonorTempRoot ↗](https://github.com/LJ6776/HonorTempRoot) descriptions on Honor/MagicOS targets. The [AwesomeHyper/CVE-2026-53361 ↗](https://github.com/AwesomeHyper/CVE-2026-53361) clean-room Rust harness is a standalone reference.
+
+**What it permits:** a root shell or a KernelSU late-load where the port stages a matching module, on the exact builds the port documents. It is not a device-compatibility list, and a profile alone is not a hardware result.
+
+<details>
+<summary>Technical details and sources</summary>
+
+The [CVE-2026-53361 record ↗](https://www.cve.org/CVERecord?id=CVE-2026-53361) is published. Match the exact `uname -r` and page size, and stop if the loader's vulnerability check fails.
+
+</details>
+
 ### Wacom HID · CVE-2026-99491 and CVE-2026-98499
 
 **In plain language:** a stylus driver keeps a pointer to a sibling input device after that device is freed, and the freed slot can be reclaimed with attacker-controlled data. `/dev/uhid` lets the `shell` domain create the keyboard-and-stylus pair and supply every report, so both the free and the reuse are scriptable without root. A second bug, CVE-2026-98499, reads past a ToolSerial array and leaks the KASLR slide. [uhidroot ↗](https://github.com/aapplle/uhidroot), [1Root-S26 ↗](https://github.com/jonrazta89/1Root-S26), [diting-temp-root ↗](https://github.com/KrisTHL181/diting-temp-root) and the [6.18 port ↗](https://github.com/Yunnijian/CVE-2026-99491) build on the pair. These are **different bugs** from the timer and futex chains above; never mix their offsets.
 
 **What it permits:** a root shell, or a KernelSU late-load where the port stages a matching module. Several ports write only the fields they need: Yunnijian leaves `uid`/`euid` at 2000 and grants `CAP_SYS_MODULE` instead, because ColorOS's `oplus_secure_guard_new` reboots a tracked process that turns uid 0 without a setuid call.
+
+A separate Wacom bug, `CVE-2026-99490` (shared-to-pen UAF), is a different bug from the pair above; [VivoRoot ↗](https://github.com/aoxzh/cve-2026-98260-CVE-2026-99490-vivo-temproot) covers it on vivo targets, and standalone references are [mlc727/CVE-2026-99490 ↗](https://github.com/mlc727/CVE-2026-99490) (vivo family, adapted from the device's `boot.img`) and [AwesomeHyper/CVE-2026-99490 ↗](https://github.com/AwesomeHyper/CVE-2026-99490) (write-study harness). Never mix its offsets with the `99491`/`98499` chain.
 
 <details>
 <summary>Technical details and sources</summary>
@@ -73,7 +101,7 @@ For CVE-2026-64560, the [CVE record ↗](https://www.cve.org/CVERecord?id=CVE-20
 <details>
 <summary>Technical details and sources</summary>
 
-The trigger sequences `listen() + shutdown() + connect()` and `connect() + connect(AF_UNSPEC) + listen()` leave stale request-child state; the public Ubuntu PoC lands a use-after-free in the OOO queue. Upstream commit `8cc3aef0cb19` (2026-09-08) records the socket state at unhash time and rejects both transitions with `-EINVAL`. Fixed stable releases are `6.1.194`, `6.6.164`, `6.12.121`, `6.18.67` and `7.3.8`, so a kernel must also be at or above those floors to be considered patched. The sibling `CVE-2026-143466` removes `IPV6_ADDRFORM`; no published Android chain uses it. Hyunwoo Kim ([@v4bel ↗](https://github.com/V4bel)) reported the class and published the [UAR research repository ↗](https://github.com/V4bel/UAR); he also reported full root from `untrusted_app` on a Galaxy S26 Ultra (`SM-S948N`, `S948NKSU6ZZKU`, One UI 9.5 beta), but that Android exploit is withheld until Galaxy devices are patched, so it is not a target here. Ported runs are recorded per build: RebirthRoot on a Nothing Phone 2 `5.10.252`, the kpgc10kai port on `PD2618` `6.12.58` (22 race tries, 11/11 hits) and on `PYB110` `6.18.21` (verified 2026-12-17). A failed attempt can leave the kernel unstable and needs a reboot.
+The trigger sequences `listen() + shutdown() + connect()` and `connect() + connect(AF_UNSPEC) + listen()` leave stale request-child state; the public Ubuntu PoC lands a use-after-free in the OOO queue. Upstream commit `8cc3aef0cb19` (2026-09-08) records the socket state at unhash time and rejects both transitions with `-EINVAL`. Fixed stable releases are `6.1.194`, `6.6.164`, `6.12.121`, `6.18.67` and `7.3.8`, so a kernel must also be at or above those floors to be considered patched. The sibling `CVE-2026-143466` removes `IPV6_ADDRFORM`. [RebirthRoot ↗](https://github.com/xplicit-dev/RebirthRoot) v1.2.1 makes it the default method (no boot-settle or CPU-load gate), and it is ported on HONOR HES-W00 (`6.12.81`) and documented for the Nothing Phone 2; see the per-device rows for exact builds. Hyunwoo Kim ([@v4bel ↗](https://github.com/V4bel)) reported the class and published the [UAR research repository ↗](https://github.com/V4bel/UAR); he also reported full root from `untrusted_app` on a Galaxy S26 Ultra (`SM-S948N`, `S948NKSU6ZZKU`, One UI 9.5 beta), but that Android exploit is withheld until Galaxy devices are patched, so it is not a target here. Ported runs are recorded per build: RebirthRoot on a Nothing Phone 2 `5.10.252`, the kpgc10kai port on `PD2618` `6.12.58` (22 race tries, 11/11 hits) and on `PYB110` `6.18.21` (verified 2026-12-17). A failed attempt can leave the kernel unstable and needs a reboot.
 
 </details>
 
