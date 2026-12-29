@@ -83,7 +83,9 @@ The [CVE-2026-53361 record ↗](https://www.cve.org/CVERecord?id=CVE-2026-53361)
 
 **What it permits:** a root shell, or a KernelSU late-load where the port stages a matching module. Several ports write only the fields they need: Yunnijian leaves `uid`/`euid` at 2000 and grants `CAP_SYS_MODULE` instead, because ColorOS's `oplus_secure_guard_new` reboots a tracked process that turns uid 0 without a setuid call.
 
-A separate Wacom bug, `CVE-2026-99490` (shared-to-pen UAF), is a different bug from the pair above; [VivoRoot ↗](https://github.com/aoxzh/cve-2026-98260-CVE-2026-99490-vivo-temproot) covers it on vivo targets, and standalone references are [mlc727/CVE-2026-99490 ↗](https://github.com/mlc727/CVE-2026-99490) (vivo family, adapted from the device's `boot.img`) and [AwesomeHyper/CVE-2026-99490 ↗](https://github.com/AwesomeHyper/CVE-2026-99490) (write-study harness). Never mix its offsets with the `99491`/`98499` chain.
+A separate Wacom bug, `CVE-2026-99490` (shared-to-pen UAF), is a different bug from the pair above; [VivoRoot v3.10.0 ↗](https://github.com/aoxzh/cve-2026-98260-CVE-2026-99490-vivo-temproot/releases/tag/v3.10.0) covers it on vivo targets. Standalone references are [mlc727/CVE-2026-99490 ↗](https://github.com/mlc727/CVE-2026-99490) (vivo family, adapted from the device's `boot.img`) and [AwesomeHyper/CVE-2026-99490 ↗](https://github.com/AwesomeHyper/CVE-2026-99490) (write-study harness). Never mix its offsets with the `99491`/`98499` chain.
+
+VivoRoot v3.10.0 builds on v3.9.0's boot-image/official-OTA calibration and adds a built-in `CVE-2026-99491` chain for compatible 6.1 kernels, including `6.1.172-android14-11`. The app derives 99490 profiles from 6.6 images and 99491 profiles from 6.1 images using local boot images or official full OTA URLs. Upstream reports offline image and fixture checks, but the new 99491 chain and custom calibrated profiles have only been verified offline and have not yet been tested by the author on real devices; they remain `CUSTOM` candidates requiring an exact running-kernel match.
 
 <details>
 <summary>Technical details and sources</summary>
