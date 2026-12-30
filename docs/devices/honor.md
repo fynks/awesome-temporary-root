@@ -57,6 +57,7 @@ Status labels describe the evidence, not a guarantee. See [status definitions](.
 | HONOR GT Pro (GTPro-TempRoot)<br><kbd>Tested</kbd> | PPG-AN00 | MagicOS `11.0.0.125(SP1C00E125R104P1)`, `6.6.139-android15-8-g160d27909d27-abogki586174352-4k` (exact-`uname -r` gate)<br>Loader: [GTPro-TempRoot](https://github.com/xiaoyuyu6420/GTPro-TempRoot) (`CVE-2026-99491` Wacom UAF through Shizuku, official KernelSU LKM; upstream records 2026-12-07 and 2026-12-08 runs) |
 | HONOR X40 (GhostLock)<br><kbd>Tested</kbd> | RMO-AN00 | MagicOS 7.1 / Android 13, `5.4.295-qgki-g572a92298ad8`<br>Loader: [honor-x40-rmo-an00-kernelsu-guide](https://github.com/lilyco-42/honor-x40-rmo-an00-kernelsu-guide) (GhostLock, plus a KernelSU 3.3.2 / 32767 LKM rebuilt for this kernel and loaded with `kln=` and fake kallsyms; `su` works) |
 | HONOR Play3 (GhostLock)<br><kbd>Tested</kbd> | ASK-AL00x | Android 10, `4.14.116` (verified fingerprint `HONOR/ASK-AL00x/HWASK-H:10/HONORASK-AL00x/103.0.0.168C00`)<br>Loader: [ghostlock-play3](https://github.com/XSlimeWazReal/ghostlock-play3) (GhostLock/IonStack fops runtime root with an offset scan; source and scripts only, bound to this build) |
+| Honor 400<br><kbd>User Reported</kbd><br>[Source](https://github.com/fynks/awesome-temporary-root/issues/97) | DNY-NX9 / HNDNYX (EEA product DNY-NX9EEA) | MagicOS 10 / Android 16 build `10.0.0.211C430E5R2P3` (SPL `2026-09-01`), `5.15.180-android13-8-00018-g9b2308ac0ad6-ab14563692`, 4096-byte pages<br>Loader: [LSPrivilege 1.2 (632)](https://github.com/LSPosed/LSPrivilege/releases/tag/pre-release) with the PRIV1 profile for this exact kernel ([PR #994](https://github.com/LSPosed/LSPrivilege/pull/994)); ADB shell flow as `uid=2000(shell)`, no Shizuku, multicast_waiter `CVE-2026-43499`, then KernelSU-Next `v3.4.2` late-load with a `ksud --allow-shell` wrapper. Clean boot before each attempt, screen kept awake, pair `main=0 consumer=1`; no modules installed. Root is in-memory and lost on reboot; bootloader stays locked. Upstream reports 2 successful runs and 3 kernel panics in 5 attempts, with the panics at `rt_mutex_adjust_prio_chain`; failed attempts reboot the phone |
 
 Upstream reference: [ANB Root compatibility](https://github.com/Chuniex-0631/honor-anb-an00-root/blob/main/docs/COMPATIBILITY.md).
 
@@ -66,7 +67,6 @@ Upstream reference: [ANB Root compatibility](https://github.com/Chuniex-0631/hon
 
 | Device | Kernel (`uname -r`) |
 | --- | --- |
-| Honor 400 (DNY-NX9) | `5.15.180-android13-8-00018-g9b2308ac0ad6-ab14563692` |
 | Honor Magic V5 (10.0.0.164) | `6.6.89-android15-8-g42db9ecb036b-ab14487600-4k` |
 | Honor Magic V5 (9.0.1.160) | `6.6.89-android15-8-gb99b4586a3ee-ab13754593-4k` |
 | Honor Magic V5 (10.0.0.105) | `6.6.118-android15-8-g21be90ecfb5e-ab15480137-4k` |
@@ -80,7 +80,7 @@ HONOR 600 evidence checked **2026-12-11** against the [pinned Shark-en port log]
 - Huawei devices appear on [Other brands](./other-brands.md). Honor kernel profiles in LSPrivilege stay candidates until a hardware run is recorded here.
 - [ANB Root's compatibility table](https://github.com/Chuniex-0631/honor-anb-an00-root/blob/main/docs/COMPATIBILITY.md) pins KernelSU manager `v3.3.0` for the ANB-AN00 build, paired with its bundled Honor LKM. v2.4.1 accepts the four firmware spellings `R2P5`, `R2P5FE55`, `R4P5` and `R4P5FE55`; `FE55` is a LightUpdate suffix and may differ between the app reading and the About screen, so match `ro.build.display.id` and the kernel. A user confirmed on 2026-11-11 that root still works after the LightUpdate `26.11.0.115 (FE55)` push. That push contains app and feature components only, not a kernel, boot, or system image, and the confirmation does not extend to later OTAs or other builds.
 - [ANB Root v2.4.0](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/tag/v2.4.0) and [v2.4.1](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/tag/v2.4.1) each changed the release signing key. Versions 2.3.5 and earlier cannot update to 2.4.0 in place, and 2.4.0 cannot update directly to 2.4.1. Export diagnostics, fully reboot if root was restored or a recovery attempt was made this boot, then follow upstream's uninstall/reinstall and reauthorization steps. Shizuku and KernelSU do not need uninstalling. The supported device/build is unchanged; v2.4.1 only widens the firmware gate and did not rerun the native exploit.
-- [LSPrivilege](https://github.com/LSPosed/LSPrivilege/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) also lists Honor kernel profiles, which remain candidates until confirmed on hardware.
+- [LSPrivilege](https://github.com/LSPosed/LSPrivilege/blob/main/docs/kernel_profiles/SUPPORTED_DEVICES.md) also lists Honor kernel profiles. The Honor 400 `5.15.180` profile has a hardware report above; the remaining Honor profiles stay candidates until confirmed on hardware.
 
 ### Upstream refresh (2026-12-28)
 
