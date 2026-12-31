@@ -107,6 +107,19 @@ The trigger sequences `listen() + shutdown() + connect()` and `connect() + conne
 
 </details>
 
+### IPv6 fraggap · CVE-2026-53362
+
+**In plain language:** a UDPv6 socket using `MSG_SPLICE_PAGES` can make the kernel write 15 bytes past the end of an `sk_buff`'s linear area into `skb_shared_info`, and that write can be aimed at credential and SELinux state. [AwesomeHyper/CVE-2026-53362 ↗](https://github.com/AwesomeHyper/CVE-2026-53362) is a source-only full shell-domain chain for OnePlus 16 (`PYB110`, `6.18.21-android17-5-g5489049a8442-ab16881216-4k`) that ends in KernelSU late-load and restoring SELinux Enforcing. It is a **single-build** research chain, not a multi-device loader.
+
+**What it permits:** uid 0 with a KernelSU late-load where the exact offsets, shell-domain tracefs leak and manager module are available. The upstream run used FinaSU's `libksud.so` and required `oplus_secure_guard_new` to be unloaded first; a different kernel build or an app-domain start needs new offsets and a separate leak.
+
+<details>
+<summary>Technical details and sources</summary>
+
+The bug is in `__ip6_append_data()`'s paged allocation path (`net/ipv6/ip6_output.c`), introduced by `773ba4fe9104` and triggerable after `ce650a166335`; the [CVE record ↗](https://www.cve.org/CVERecord?id=CVE-2026-53362) lists fixed stable releases including `6.18.38`. The chain uses `IPV6_RTHDR` 320 B + `IPV6_MTU=1287` + `UDP_CORK` + `splice(919)` and `splice(20)` to overwrite `shinfo[8..14]` (`frag_list`), arm64 TBI1 to restore the top byte of the pointer, and five `sock_rmem_free` 32-bit writes to set all four cap sets to `0x7fffffff` and clear `selinux_state.enforcing`. Upstream records one clean boot ending in `/system/bin/su -c id` returning `uid=0(root)` with `u:r:ksu:s0` and `enforce=1`. Match the exact `uname -r`; do not reuse these constants on another build.
+
+</details>
+
 ### DirtyWrap · CVE-2026-145930
 
 **In plain language:** kTLS builds each record from copied memory plus spliced page-cache pages, and only a cursor left by the previous call keeps `send()` out of the spliced pages. By making `send()` start exactly where the last entry ends, an unprivileged process can make the kernel overwrite the cached copy of a file it may only read, for example a setuid binary. [LSPrivilege ↗](https://github.com/LSPosed/LSPrivilege) ships it as an experimental backend and [WrapGate ↗](https://github.com/canc3s/WrapGate) exposes it as a gated CLI. It is a **generic Linux** primitive, not a device-specific Android loader.
@@ -149,6 +162,10 @@ See the [original LSPromise writeup ↗](https://github.com/LSPosed/LSPromise), 
 ### Aftershock
 
 The [Aftershock preprint ↗](https://arxiv.org/abs/2611.31547) studies delayed Android kernel fixes. Its authors report 17 independently verified local privilege-escalation implementations in Cuttlefish and 12 successful trials out of 14 on Pixel 9 and Pixel 10 across nine CVEs. Those research results do not by themselves establish a publicly available temporary-root loader, manager integration, or compatibility with arbitrary firmware. See the [paper's tables ↗](https://arxiv.org/html/2611.31547) for the tested scope and limitations.
+
+### CVE-2026-80775 and UNNUM-769c88155844
+
+Two additional clean-room studies on OnePlus 16 (`PYB110`, `6.18.21-android17-5-g5489049a8442-ab16881216-4k`) show why a published exploit is not automatically a loader. [AwesomeHyper/CVE-2026-80775 ↗](https://github.com/AwesomeHyper/CVE-2026-80775) drives the `futex_hash_allocate()` initial-reference race (fixed by `ee9dce44362b` in 6.18.33); Stage A's `bpf(BPF_MAP_CREATE)` freeze needs existing root on this device, so its published no-su route first elevates through `CVE-2026-99491`'s tracefs cred patch. [AwesomeHyper/UNNUM-769c88155844 ↗](https://github.com/AwesomeHyper/UNNUM-769c88155844) uses a synthetic-event `long[]` 32-bit length wrap for a deterministic cross-page OOB write into a reclaimed PTE page, with on-device shell-domain LPE and KernelSU gate runs; it ships research tools rather than a packaged one-tap app. Both are pinned to `6.18.21` constants, and neither establishes support for another build.
 
 ### CVE-2026-55319
 
