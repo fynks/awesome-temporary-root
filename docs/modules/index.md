@@ -99,7 +99,7 @@ Entries are User Reported unless marked Maintainer Verified. Special-attention m
 | [Xtreme Battery Saver](https://github.com/Magisk-Modules-Alt-Repo/Xtreme-Battery-Saver) | Performance | Working | New. |
 | [MediaTek Mali GPU Governor](https://github.com/Seyud/Mediatek_Mali_GPU_Governor) | Performance | Device-dependent | New. |
 | [SnapPerf](https://github.com/aetherdev01/SnapPerf) | Performance | Device-dependent | New. |
-| [EnforceDoze](https://github.com/farfromrefug/EnforceDoze) | Performance | Working | New. |
+| [EnforceDoze](https://github.com/Akylas/EnforceDoze) | Performance | Working | New. |
 | [AshResXcue (AshLooper)](https://github.com/RipperHybrid/AshLooper) | Bootloop protection | Occasional issues | Uninstall other bootloop protectors first. |
 | [YetAnotherBootloopProtector](https://github.com/Magisk-Modules-Alt-Repo/YetAnotherBootloopProtector) | Bootloop protection | Occasional issues | May conflict with other bootloop protection modules; uninstall existing ones first. |
 | [abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) | Bootloop protection | Occasional issues | New; may conflict with other bootloop protection modules; uninstall existing ones first. |
@@ -135,7 +135,7 @@ Entries are User Reported unless marked Maintainer Verified. Special-attention m
 | [Tailscale module](https://github.com/anasfanani/magisk-tailscaled) | Network | Working | |
 | [Crond4Android](https://github.com/powerAn2020/crond4android) | Utilities | Needs testing | |
 | [pm-install-from-anywhere](https://github.com/1ndevelopment/pm-install-from-anywhere) | Utilities | Needs testing | |
-| [KernelNoSu](https://github.com/backslashxx/kernelnosu) | Utilities | Working | New. |
+| [KernelNoSu](https://github.com/fatalcoder524/kernelnosu) | Utilities | Working | New. |
 | [Auto USB](https://github.com/Shuos118/Auto-USB) | Utilities | Working | New. |
 
 </details>
@@ -253,11 +253,11 @@ Entries are User Reported unless marked Maintainer Verified. Special-attention m
 | [ReVancedXposed_Spotify](https://github.com/TheWinner02/ReVancedXposed_Spotify) | Other | Working | |
 | [SpotifyNext](https://github.com/Xposed-Modules-Repo/cc.meteormc.spotifynext) | Other | Working | |
 | [Eclipse 2](https://github.com/somilkhan/Eclipse-2) | Other | Working | New. |
-| [InstaEclipse](https://github.com/MocLG/InstaEclipse) | Other | Working | |
+| [InstaEclipse](https://github.com/Xposed-Modules-Repo/ps.reso.instaeclipse) | Other | Working | |
 | [TiktokPatchXposed](https://github.com/hik0w/TiktokPatchXposed) | Other | Working | |
-| [WA Enhancer](https://github.com/Dev4Mod/WaEnhancer) | Other | Working | |
+| [WA Enhancer](https://github.com/WaEnhancerX/WaEnhancer) | Other | Working | |
 | [WaDeepDark](https://github.com/Dhangofa/WaDeepDark) | Other | Working | |
-| [WaEnhancer X](https://github.com/WaEnhancerX/WaEnhancerX) | Other | Working | |
+| [WaEnhancer X](https://github.com/WaEnhancerX/WaEnhancerX) | Other | Needs testing | Duplicate listing for `WaEnhancerX/WaEnhancer`; install from that canonical repository. |
 | [WAPlusXposed](https://github.com/RevealedSoulEven/WAPlusXposed) | Other | Working | |
 | [YouTube ReVanced](https://github.com/Zy0x/YouTube-Revanced/) | Other | Working | Check reports before updating. |
 | [YouTubeAdAway](https://github.com/wanam/YouTubeAdAway) | Other | Working | Source repository is archived; the [Xposed-Modules-Repo listing](https://github.com/Xposed-Modules-Repo/ma.wanam.youtubeadaway) still serves releases. |
